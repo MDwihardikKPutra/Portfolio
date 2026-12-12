@@ -598,7 +598,7 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
         viewport={{ once: false, margin: "-18% 0px -18% 0px" }}
         transition={{ duration: 1.0, ease: editorialEase }}
         style={{ willChange: "transform, opacity" }}
-        className="w-full relative h-[500px] md:h-[650px] overflow-hidden bg-black border-t border-b border-neutral-800 flex flex-col justify-start pt-12"
+        className="w-full relative h-[500px] md:h-[650px] overflow-hidden bg-black flex flex-col justify-start pt-12"
       >
         {/* Floating Centered 120% Blurred Background Header */}
         <div className="absolute top-1/2 left-0 right-0 -translate-y-1/2 z-10 w-full flex flex-col items-center justify-center text-center px-4 pointer-events-none">

@@ -45,11 +45,8 @@ export const Navbar = ({ activeTab, setActiveTab }: NavbarProps) => {
     }
     
     if (location.pathname !== "/home" && location.pathname !== "/") {
+      if (setActiveTab) setActiveTab(id);
       navigate("/home");
-      setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element) element.scrollIntoView({ behavior: 'smooth' });
-      }, 500);
       return;
     }
 

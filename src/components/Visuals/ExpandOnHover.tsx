@@ -1,12 +1,10 @@
 import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { useAppContext } from "../../context/AppContext";
-import { galleryPhotos } from "../../utils/preloadImages";
+import { galleryPhotos, shufflePhotos } from "../../utils/preloadImages";
 
 export const ExpandOnHover = () => {
-  const images = useMemo(() => {
-    return [...galleryPhotos].sort(() => Math.random() - 0.5).slice(0, 7);
-  }, []);
+  const images = useMemo(() => shufflePhotos(galleryPhotos).slice(0, 7), []);
 
   const [expandedImage, setExpandedImage] = useState(3);
   const { language } = useAppContext();

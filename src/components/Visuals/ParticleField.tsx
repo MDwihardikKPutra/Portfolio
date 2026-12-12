@@ -6,10 +6,11 @@ export const ParticleField = memo(() => {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    const width = containerRef.current.clientWidth;
-    const height = containerRef.current.clientHeight;
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || window.innerHeight;
 
     const scene  = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(44, width / height, 0.1, 800);
@@ -17,15 +18,20 @@ export const ParticleField = memo(() => {
     camera.position.set(0, 1.2, 1.7); 
     camera.lookAt(0, 0, 0);
 
-    const renderer = new THREE.WebGLRenderer({ 
-      antialias: true, 
-      powerPreference: "high-performance",
-      alpha: true 
-    });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ 
+        antialias: true, 
+        powerPreference: "high-performance",
+        alpha: true 
+      });
+    } catch {
+      return;
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
-    containerRef.current.appendChild(renderer.domElement);
+    container.appendChild(renderer.domElement);
 
     // ── Controls (Zoom Only) ──────────────────────────────────────────────
     const controls = new OrbitControls(camera, renderer.domElement);
@@ -298,7 +304,9 @@ export const ParticleField = memo(() => {
     const mouse      = new THREE.Vector2();
     let isSucking    = false;
     let suckVal      = 0;
-    const targetMesh = new THREE.Mesh(new THREE.SphereGeometry(1.2, 16, 16), new THREE.MeshBasicMaterial({ visible: false }));
+    const targetGeo = new THREE.SphereGeometry(1.2, 16, 16);
+    const targetMat = new THREE.MeshBasicMaterial({ visible: false });
+    const targetMesh = new THREE.Mesh(targetGeo, targetMat);
     scene.add(targetMesh);
 
     const onBHClick = (e: MouseEvent) => {
@@ -311,14 +319,18 @@ export const ParticleField = memo(() => {
     };
     window.addEventListener('click', onBHClick);
 
-    let animId: number;
+    let animId = 0;
     let lastTime = performance.now() * 0.001;
     let isInView = false;
     const intersectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const wasInView = isInView;
           isInView = entry.isIntersecting;
-          if (isInView) tick();
+          if (isInView && !wasInView) {
+            lastTime = performance.now() * 0.001;
+            tick();
+          }
           
           if (entry.intersectionRatio < 0.99) {
             isSucking = false;
@@ -329,7 +341,7 @@ export const ParticleField = memo(() => {
         threshold: [0, 0.2, 0.5, 0.7, 0.9, 0.99, 1.0] 
       }
     );
-    if (containerRef.current) intersectionObserver.observe(containerRef.current);
+    intersectionObserver.observe(container);
 
     const tick = () => {
       if (!isInView) return;
@@ -373,11 +385,10 @@ export const ParticleField = memo(() => {
     };
     // tick(); // Handled by observer
 
-    const container = containerRef.current;
     const updateSize = () => {
       if (!container) return;
-      const width = container.clientWidth;
-      const height = container.clientHeight;
+      const width = container.clientWidth || window.innerWidth;
+      const height = container.clientHeight || window.innerHeight;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
@@ -395,14 +406,18 @@ export const ParticleField = memo(() => {
     };
     window.addEventListener('resize', onResize);
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId) cancelAnimationFrame(animId);
       window.removeEventListener('resize', onResize);
       window.removeEventListener('click', onBHClick);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('galaxy-zoom-trigger', onZoomTrigger);
       intersectionObserver.disconnect();
-      renderer.dispose(); tex.dispose(); geo.dispose(); mat.dispose();
-      if (container) container.innerHTML = '';
+      controls.dispose();
+      composer?.dispose();
+      renderer.dispose();
+      tex.dispose(); geo.dispose(); mat.dispose();
+      bhGeo.dispose(); bhMat.dispose(); targetGeo.dispose(); targetMat.dispose();
+      container.innerHTML = '';
     };
   }, []);
 

@@ -28,4 +28,13 @@ for (const file of files) {
 }
 
 assert.equal(missing.length, 0, `Missing public assets:\n${missing.join("\n")}`);
-console.log(`smoke-check passed (${files.length} source files checked, 0 missing assets)`);
+
+const trSource = fs.readFileSync(path.join(srcDir, "translations", "index.ts"), "utf8");
+const extractKeys = (blockName) => {
+  const m = trSource.match(new RegExp(`\\b${blockName}:\\s*\\{([\\s\\S]*?)\\n\\s*\\},`));
+  assert.ok(m, `Missing ${blockName} block in translations/index.ts`);
+  return [...m[1].matchAll(/^\s*(\w+)\s*:/gm)].map((x) => x[1]).sort();
+};
+assert.deepEqual(extractKeys("en"), extractKeys("id"), "en/id translation keys mismatch");
+
+console.log(`smoke-check passed (${files.length} source files checked, 0 missing assets, translation keys match)`);

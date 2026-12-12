@@ -289,6 +289,7 @@ export const ConstellationBg = memo(({
     };
 
     let isInView = false;
+    let lastTooltipLabel: string | null = null;
     let cachedRect = canvas.getBoundingClientRect();
     const updateRect = () => {
       cachedRect = canvas.getBoundingClientRect();
@@ -319,7 +320,7 @@ export const ConstellationBg = memo(({
         });
       }
 
-      let foundHover = false;
+      let hoveredParticle: { label: string; x: number; y: number } | null = null;
 
       // Update & Draw particles
       particles.forEach(p => {
@@ -327,25 +328,31 @@ export const ConstellationBg = memo(({
         p.draw();
 
         // Tooltip detection
-        if (p.label && !foundHover && showLabels) {
+        if (p.label && !hoveredParticle && showLabels) {
           const dx = mouse.x - p.x;
           const dy = mouse.y - p.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 32) {
-            setActiveTooltip({
-              label: p.label,
-              content: labelContents[p.label] || "",
-              x: p.x,
-              y: p.y
-            });
-            foundHover = true;
+            hoveredParticle = { label: p.label, x: p.x, y: p.y };
           }
         }
       });
 
       drawLines();
 
-      if (!foundHover) {
+      if (hoveredParticle) {
+        const { label, x, y } = hoveredParticle;
+        if (lastTooltipLabel !== label) {
+          lastTooltipLabel = label;
+          setActiveTooltip({
+            label,
+            content: labelContents[label] || "",
+            x,
+            y
+          });
+        }
+      } else if (lastTooltipLabel !== null) {
+        lastTooltipLabel = null;
         setActiveTooltip(null);
       }
 

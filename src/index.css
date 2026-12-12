@@ -41,10 +41,6 @@
     margin: 0;
   }
 
-  *, ::before, ::after {
-    border-color: transparent !important;
-  }
-
   #root {
     overflow: visible;
     width: 100%;
