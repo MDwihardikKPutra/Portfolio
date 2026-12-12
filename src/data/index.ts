@@ -163,11 +163,14 @@ export const getSkills = (language: Language): SkillSet[] => {
     {
       category: t.infrastructureCategory,
       items: [
-        "Linux Server Administration",
-        "MikroTik RouterOS",
-        "TrueNAS Scale",
-        "Cloud Services & Security",
-        "Server Management",
+        "Tencent Cloud & TKE (Kubernetes)",
+        "Docker & kubectl",
+        "TCOP, Grafana & Tencent CLS",
+        "SLA Governance (P0–P4) & SDMT TeleOWS",
+        "Linux Server Administration (Ubuntu / Debian)",
+        "MikroTik RouterOS (SNI QoS & VLAN)",
+        "TrueNAS Scale & ZFS Snapshots",
+        "Cloudflare Zero Trust Tunnel",
       ],
     },
   ];

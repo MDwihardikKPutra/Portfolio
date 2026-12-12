@@ -32,6 +32,13 @@ export interface Translations {
   informationTechnologyEngineer: string;
   pgeCompany: string;
   jun2025Present: string;
+  xlsmartCompany: string;
+  xlsmartPosition: string;
+  xlsmartDate: string;
+  xlsmartDesc1: string;
+  xlsmartDesc2: string;
+  xlsmartDesc3: string;
+  xlsmartDesc4: string;
   d4InformationTechnology: string;
   aug2020_2024: string;
   statePolytechnicMalang: string;
@@ -111,7 +118,7 @@ export const translations: Record<Language, Translations> = {
     education: "Education",
     whoAmI: "Who am I?",
     aboutText1:
-      "IT Infrastructure Engineer and Web Developer based in Bandung, Indonesia. My work focuses on building digital products, configuring server environments, and managing enterprise networks. I develop software architectures and IT infrastructures to support operational workflows, data accessibility, and system integrations.",
+      "Cloud Operations, IT Infrastructure, and Web Developer experienced in managing enterprise workloads on Tencent Cloud and Kubernetes (TKE), Linux servers, MikroTik networks, and SLA governance. I combine hands-on system administration, observability (TCOP, Grafana, Tencent CLS), and full-stack development to keep production services resilient.",
     contactMe: "Contact me",
     letsBuild: "Trying to do better",
     findings: "Findings",
@@ -132,13 +139,20 @@ export const translations: Record<Language, Translations> = {
     lastName: "Kusuma Putra",
     lightMode: "Light",
     darkMode: "Dark",
-    informationTechnologyEngineer: "IT Staff",
+    informationTechnologyEngineer: "IT Staff & Document Control",
     pgeCompany: "PT Puri Ganesha Engineering",
-    jun2025Present: "Jun 2025 - Present",
-    d4InformationTechnology: "D4, Information Technology",
-    aug2020_2024: "AUG 2020 - 2024",
+    jun2025Present: "Apr 2025 - Jun 2026",
+    xlsmartCompany: "PT XLSMART Telecom Sejahtera Tbk",
+    xlsmartPosition: "L1 Technical Support / Cloud Operations (BOT Project)",
+    xlsmartDate: "Jun 2026 - Present",
+    xlsmartDesc1: "Monitored production workloads on Tencent Cloud and Tencent Kubernetes Engine (TKE) via TCOP and Grafana, tracking CPU, memory, and disk utilization across enterprise services.",
+    xlsmartDesc2: "Investigated HTTP 5xx errors and success-rate drops using APM traces, Tencent CLS SQL log queries, and kubectl diagnostics to deliver actionable RCA for L2 and DevOps teams.",
+    xlsmartDesc3: "Managed monthly SLA governance and incident reconciliation across 100–120 tickets in SDMT TeleOWS (P0–P4 compliance, SLA pause reviews, IR & MOM authoring, and monthly ITSE reports).",
+    xlsmartDesc4: "Served as PIC leading the L0 operational handover to the Huawei team, standardizing cloud monitoring runbooks, SOPs, and knowledge transfer documentation.",
+    d4InformationTechnology: "D4, Informatics Engineering",
+    aug2020_2024: "2020 - 2024",
     statePolytechnicMalang: "State Polytechnic of Malang",
-    gpa: "GPA: 3.42",
+    gpa: "GPA: 3.47 / 4.00",
     expDesc1: "Developed and deployed internal web-based business applications, including a project monitoring dashboard and a human resources (HR) management system.",
     expDesc2: "Designed and implemented a centralized office server environment utilizing TrueNAS and Nextcloud on Linux-based systems to ensure secure data storage and streamlined file collaboration.",
     expDesc3: "Managed enterprise network infrastructure using MikroTik routers, implementing VLANs, Hotspots, and Firewall configurations to maintain network security.",
@@ -172,7 +186,7 @@ export const translations: Record<Language, Translations> = {
     systemAdmin: "System Administration",
     networkMgmt: "Network Management",
     cloudSecurity: "Cloud & Security",
-    copyright: "© 2025 Mokhamad Dwihardik Kusuma Putra / Diko Putra. All rights reserved.",
+    copyright: "© 2026 Mokhamad Dwihardik Kusuma Putra / Diko Putra. All rights reserved.",
     backToProjects: "Back to Projects",
     projectDetails: "Project Details",
     background: "Background",
@@ -228,7 +242,7 @@ export const translations: Record<Language, Translations> = {
     education: "Pendidikan",
     whoAmI: "Siapa saya?",
     aboutText1:
-      "IT Infrastructure Engineer dan Web Developer yang berbasis di Bandung, Indonesia. Pekerjaan saya berfokus pada pembangunan produk digital, konfigurasi lingkungan server, dan pengelolaan jaringan perusahaan. Saya mengembangkan arsitektur perangkat lunak dan infrastruktur IT untuk mendukung alur kerja operasional, aksesibilitas data, dan integrasi sistem.",
+      "Spesialis Cloud Operations, IT Infrastructure, dan Web Development yang berpengalaman mengelola workload enterprise di Tencent Cloud dan Kubernetes (TKE), server Linux, jaringan MikroTik, serta tata kelola SLA. Menggabungkan administrasi sistem, observability (TCOP, Grafana, Tencent CLS), dan pengembangan aplikasi web untuk menjaga keandalan layanan produksi.",
     contactMe: "Hubungi saya",
     letsBuild: "Mencoba untuk menjadi lebih baik",
     findings: "Temuan",
@@ -249,13 +263,20 @@ export const translations: Record<Language, Translations> = {
     lastName: "Kusuma Putra",
     lightMode: "Terang",
     darkMode: "Gelap",
-    informationTechnologyEngineer: "IT Staff",
+    informationTechnologyEngineer: "IT Staff & Document Control",
     pgeCompany: "PT Puri Ganesha Engineering",
-    jun2025Present: "Jun 2025 - Sekarang",
+    jun2025Present: "Apr 2025 - Jun 2026",
+    xlsmartCompany: "PT XLSMART Telecom Sejahtera Tbk",
+    xlsmartPosition: "L1 Technical Support / Cloud Operations (BOT Project)",
+    xlsmartDate: "Jun 2026 - Sekarang",
+    xlsmartDesc1: "Memantau workload produksi di Tencent Cloud dan Tencent Kubernetes Engine (TKE) menggunakan TCOP dan Grafana, memonitor utilisasi CPU, memori, dan disk pada layanan enterprise.",
+    xlsmartDesc2: "Menginvestigasi error HTTP 5xx dan penurunan success rate melalui APM trace, query log SQL Tencent CLS, serta diagnostik kubectl untuk menyusun RCA bagi tim L2 dan DevOps.",
+    xlsmartDesc3: "Mengelola tata kelola SLA bulanan dan rekonsiliasi insiden pada 100–120 tiket per bulan di SDMT TeleOWS (audit P0–P4, tinjauan SLA pause, penyusunan IR & MOM, dan laporan bulanan ke tim ITSE XLSmart).",
+    xlsmartDesc4: "Bertindak sebagai PIC dalam memimpin handover operasional L0 ke tim Huawei, menstandarisasi runbook monitoring cloud, SOP, dan dokumentasi transfer pengetahuan.",
     d4InformationTechnology: "D4, Teknik Informatika",
-    aug2020_2024: "AGU 2020 - 2024",
+    aug2020_2024: "2020 - 2024",
     statePolytechnicMalang: "Politeknik Negeri Malang",
-    gpa: "IPK: 3.42",
+    gpa: "IPK: 3.47 / 4.00",
     expDesc1: "Mengembangkan dan menerapkan aplikasi bisnis berbasis web internal, termasuk dashboard monitoring proyek dan sistem manajemen sumber daya manusia (SDM).",
     expDesc2: "Merancang dan menerapkan lingkungan server kantor terpusat menggunakan TrueNAS dan Nextcloud pada sistem berbasis Linux untuk memastikan penyimpanan data yang aman dan kolaborasi file.",
     expDesc3: "Mengelola infrastruktur jaringan perusahaan menggunakan router MikroTik, menerapkan VLAN, Hotspot, dan konfigurasi Firewall untuk menjaga keamanan jaringan.",
@@ -290,7 +311,7 @@ export const translations: Record<Language, Translations> = {
     networkMgmt: "Manajemen Jaringan",
     cloudSecurity: "Cloud & Keamanan",
     copyright:
-      "© 2025 Mokhamad Dwihardik Kusuma Putra / Diko Putra. Hak cipta dilindungi.",
+      "© 2026 Mokhamad Dwihardik Kusuma Putra / Diko Putra. Hak cipta dilindungi.",
     backToProjects: "Kembali ke Proyek",
     projectDetails: "Detail Proyek",
     background: "Latar Belakang",

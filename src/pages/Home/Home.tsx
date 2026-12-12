@@ -220,7 +220,7 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
               transition={{ duration: 0.2, ease: "easeOut" }}
               className="text-[15px] md:text-[16px] leading-relaxed font-normal tracking-tight text-text-primary/40 group-hover:text-text-primary/70 transition-colors duration-300 origin-right inline-block"
             >
-              Infrastructure & Web Development
+              Cloud Operations, Infrastructure & Web
             </motion.span>
             <motion.div 
               animate={{ rotate: openSections.profile ? 180 : 0 }}
@@ -273,7 +273,7 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
                     transition={{ duration: 0.2 }}
                     className="text-[15px] md:text-[16px] leading-relaxed font-normal text-text-primary origin-left inline-block"
                   >
-                    {language === 'id' ? "Menjembatani sistem & perangkat lunak." : "Bridging software & system operations."}
+                    {language === 'id' ? "Menjembatani cloud, infrastruktur & software." : "Bridging cloud, infrastructure & software."}
                   </motion.h3>
                 </div>
                 <div className="col-span-12 lg:col-span-5 mt-4 lg:mt-0">
@@ -283,8 +283,8 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
                     className="text-editorial-body text-text-primary font-light origin-left block"
                   >
                     {language === 'id' 
-                      ? "Web developer spesialis infrastruktur yang menjembatani aplikasi web dan sistem bare-metal. Saya merekayasa perangkat lunak internal kustom, konfigurasi server Linux tangguh, dan merancang jaringan perusahaan yang aman — membangun produk digital untuk hardware tempat mereka berjalan."
-                      : "An infrastructure-oriented web developer bridging web applications and bare-metal systems. I build custom internal software, configure resilient Linux servers, and deploy secure enterprise networks — creating digital products designed for the hardware they run on."
+                      ? "Spesialis Cloud Operations, IT Infrastructure, dan Web Development. Saat ini menangani operasional cloud enterprise untuk XLSmart di Tencent Cloud (TKE, TCOP, Grafana, Tencent CLS) beserta tata kelola SLA P0–P4 dan analisis RCA 5xx — dengan latar belakang membangun server Linux tangguh, private cloud TrueNAS + Cloudflare Zero Trust, jaringan MikroTik, dan aplikasi web internal."
+                      : "Cloud Operations, IT Infrastructure, and Web specialist managing enterprise workloads for XLSmart on Tencent Cloud (TKE, TCOP, Grafana, Tencent CLS), P0–P4 SLA governance, and 5xx root cause analysis — backed by hands-on experience engineering Linux servers, TrueNAS private clouds with Cloudflare Zero Trust, MikroTik networks, and custom internal web applications."
                     }
                   </motion.p>
                 </div>
@@ -311,14 +311,14 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
                   </motion.h3>
                 </div>
                 <div className="col-span-12 lg:col-span-5 mt-4 lg:mt-0 space-y-6">
-                  {/* Category 1: Infrastructure */}
+                  {/* Category 1: Cloud Operations & Governance */}
                   <div className="space-y-2.5">
                     <motion.span 
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.2 }}
                       className="text-[11px] md:text-[12px] font-normal text-text-primary/40 block origin-left w-fit"
                     >
-                      Infrastructure
+                      {language === 'id' ? "Cloud Operations & Tata Kelola SLA" : "Cloud Operations & SLA Governance"}
                     </motion.span>
                     <motion.div 
                       variants={staggerParentVariants}
@@ -328,10 +328,12 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
                       className="flex flex-wrap gap-2"
                     >
                       {[
-                        "Linux Server Administration",
-                        "MikroTik Networking",
-                        "VLAN & Firewall Management",
-                        "Self-Hosted Storage (TrueNAS)"
+                        "Tencent Cloud & TKE (Kubernetes)",
+                        "Docker & kubectl",
+                        "TCOP, Grafana & Tencent CLS",
+                        "5xx RCA & APM Trace Analysis",
+                        "SLA Governance (P0–P4)",
+                        "SDMT TeleOWS & L0 Handover"
                       ].map((pill) => (
                         <motion.span
                           key={pill}
@@ -347,14 +349,51 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
                     </motion.div>
                   </div>
 
-                  {/* Category 2: Development */}
+                  {/* Category 2: Infrastructure & Networking */}
                   <div className="space-y-2.5">
                     <motion.span 
                       whileHover={{ scale: 1.05 }}
                       transition={{ duration: 0.2 }}
                       className="text-[11px] md:text-[12px] font-normal text-text-primary/40 block origin-left w-fit"
                     >
-                      Development
+                      {language === 'id' ? "Infrastruktur & Jaringan" : "Infrastructure & Networking"}
+                    </motion.span>
+                    <motion.div 
+                      variants={staggerParentVariants}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true }}
+                      className="flex flex-wrap gap-2"
+                    >
+                      {[
+                        "Linux Server (Ubuntu / Debian)",
+                        "MikroTik SNI QoS & VLAN",
+                        "Cloudflare Zero Trust Tunnel",
+                        "TrueNAS Scale & ZFS Snapshots",
+                        "aaPanel, Nginx & Apache"
+                      ].map((pill) => (
+                        <motion.span
+                          key={pill}
+                          variants={staggerChildVariants}
+                          whileHover={{ scale: 1.08, y: -2 }}
+                          whileTap={{ scale: 0.95 }}
+                          transition={{ type: "spring", stiffness: 300, damping: 15 }}
+                          className="pill-blue cursor-default text-xs"
+                        >
+                          {pill}
+                        </motion.span>
+                      ))}
+                    </motion.div>
+                  </div>
+
+                  {/* Category 3: Development & Automation */}
+                  <div className="space-y-2.5">
+                    <motion.span 
+                      whileHover={{ scale: 1.05 }}
+                      transition={{ duration: 0.2 }}
+                      className="text-[11px] md:text-[12px] font-normal text-text-primary/40 block origin-left w-fit"
+                    >
+                      Development & Automation
                     </motion.span>
                     <motion.div 
                       variants={staggerParentVariants}
@@ -366,12 +405,9 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
                       {[
                         "TypeScript & React",
                         "Laravel & PHP",
-                        "Next.js & Node.js",
-                        "PostgreSQL & MySQL",
-                        "Custom Web Platforms",
-                        "API Systems & Integrations",
-                        "Interface Implementation",
-                        "Spatial & Minimalist UI"
+                        "Bash & Python Scripting",
+                        "PostgreSQL, MySQL & Redis",
+                        "ESP32 IoT & Google Workspace API"
                       ].map((pill) => (
                         <motion.span
                           key={pill}
@@ -406,39 +442,115 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
                     transition={{ duration: 0.2 }}
                     className="text-[15px] md:text-[16px] leading-relaxed font-normal text-text-primary origin-left inline-block"
                   >
-                    {language === 'id' ? "Rekayasa sistem perusahaan." : "Enterprise systems and operations."}
+                    {language === 'id' ? "Rekam jejak cloud & infrastruktur." : "Cloud, infrastructure & SLA track record."}
                   </motion.h3>
                 </div>
-                <div className="col-span-12 lg:col-span-5 mt-4 lg:mt-0 space-y-6">
-                  <motion.p 
-                    whileHover={{ scale: 1.01 }}
-                    transition={{ duration: 0.2 }}
-                    className="text-editorial-body text-text-primary origin-left block"
-                  >
-                    {language === 'id'
-                      ? "Latar belakang profesional saya berfokus pada pengembangan aplikasi web dan operasional sistem secara langsung. Saya mengonfigurasi instansi server Linux tangguh, mengoptimalkan database relasional, dan mengelola infrastruktur jaringan perusahaan berbasis MikroTik."
-                      : "My professional background focuses on web application development and hands-on system operations. I configure resilient Linux server instances, optimize relational databases, and manage corporate network infrastructures powered by MikroTik."
-                    }
-                  </motion.p>
-                  <motion.p 
-                    whileHover={{ scale: 1.01 }}
-                    transition={{ duration: 0.2 }}
-                    className="text-editorial-body text-text-primary origin-left block"
-                  >
-                    {language === 'id'
-                      ? "Selain itu, saya merekayasa lingkungan penyimpanan self-hosted (TrueNAS, Nextcloud) and merancang solusi web kustom untuk mengoptimalkan alur kerja operasional internal bisnis kecil dan menengah."
-                      : "Additionally, I engineer self-hosted storage environments (TrueNAS, Nextcloud) and deploy custom web solutions designed to optimize internal operational workflows for small and medium-sized businesses."
-                    }
-                  </motion.p>
-                  <div className="pt-4">
+                <div className="col-span-12 lg:col-span-5 mt-4 lg:mt-0 space-y-8">
+                  {/* Role 1: PT XLSMART Telecom Sejahtera Tbk */}
+                  <div className="space-y-3 pb-6 border-b border-white/10">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                      <h4 className="text-[15px] md:text-[16px] font-normal text-text-primary">
+                        L1 Technical Support / Cloud Operations (BOT Project)
+                      </h4>
+                      <span className="text-[11px] font-mono text-text-primary/45 shrink-0">
+                        {language === 'id' ? "Jun 2026 – Sekarang" : "Jun 2026 – Present"}
+                      </span>
+                    </div>
+                    <p className="text-[12px] font-mono text-text-primary/50">
+                      PT XLSMART Telecom Sejahtera Tbk · Jakarta
+                    </p>
+                    <ul className="space-y-2 text-editorial-body text-text-primary/85 font-light list-disc pl-4">
+                      <li>
+                        {language === 'id'
+                          ? "Monitoring Cloud & Kubernetes (24/7): Memantau workload produksi di Tencent Cloud dan Tencent Kubernetes Engine (TKE) lewat TCOP dan Grafana (CPU, memori, dan disk)."
+                          : "Cloud & Kubernetes Monitoring: Monitor production workloads on Tencent Cloud and Tencent Kubernetes Engine (TKE) via TCOP and Grafana, tracking CPU, memory, and disk utilization."}
+                      </li>
+                      <li>
+                        {language === 'id'
+                          ? "RCA 5xx & Eskalasi: Menginvestigasi error HTTP 5xx dan penurunan success rate memakai APM trace, query log SQL Tencent CLS, dan diagnostik kubectl untuk menyusun RCA bagi tim L2 dan DevOps."
+                          : "5xx Root Cause Analysis & Escalation: Investigate success-rate drops and HTTP 5xx errors via APM traces, Tencent CLS SQL log queries, and kubectl diagnostics to deliver actionable RCA for L2 and DevOps."}
+                      </li>
+                      <li>
+                        {language === 'id'
+                          ? "Tata Kelola SLA & Rekonsiliasi: Mengaudit kepatuhan SLA P0–P4 untuk 100–120 tiket/bulan di SDMT TeleOWS, menyiapkan tinjauan SLA pause berbasis bukti, laporan bulanan tim ITSE XLSmart, serta menyusun Incident Report (IR) & MOM."
+                          : "SLA Governance & Incident Reconciliation: Manage monthly SLA reconciliation across 100–120 tickets/month in SDMT TeleOWS (P0–P4 auditing, evidence-backed SLA pause reviews, IR & MOM authoring, and monthly ITSE reports)."}
+                      </li>
+                      <li>
+                        {language === 'id'
+                          ? "PIC Handover Operasional L0: Memimpin handover operasional L0 ke tim Huawei, menstandarisasi runbook monitoring cloud, SOP, dan sesi transfer pengetahuan."
+                          : "Operational Handover PIC: Lead the L0 operational handover to the Huawei team, standardizing cloud monitoring runbooks, SOPs, and knowledge transfer documentation."}
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Role 2: PT Puri Ganesha Engineering */}
+                  <div className="space-y-3 pb-6 border-b border-white/10">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                      <h4 className="text-[15px] md:text-[16px] font-normal text-text-primary">
+                        IT Staff & Document Control
+                      </h4>
+                      <span className="text-[11px] font-mono text-text-primary/45 shrink-0">
+                        Apr 2025 – Jun 2026
+                      </span>
+                    </div>
+                    <p className="text-[12px] font-mono text-text-primary/50">
+                      PT Puri Ganesha Engineering · Jakarta
+                    </p>
+                    <ul className="space-y-2 text-editorial-body text-text-primary/85 font-light list-disc pl-4">
+                      <li>
+                        {language === 'id'
+                          ? "Private Cloud & Zero Trust: Merancang server file internal (TrueNAS Scale, Nextcloud, PostgreSQL, Redis) di balik Cloudflare Zero Trust Tunnel tanpa port terbuka serta snapshot ZFS harian otomatis."
+                          : "Private Cloud & Zero Trust: Architected an on-premise TrueNAS Scale and Nextcloud file server (PostgreSQL, Redis) exposed via Cloudflare Zero Trust Tunnel with zero open inbound ports and automated daily ZFS snapshots."}
+                      </li>
+                      <li>
+                        {language === 'id'
+                          ? "Deployment Aplikasi Internal: Membangun dan men-deploy dua aplikasi internal (dashboard monitoring proyek & sistem HR) di server Ubuntu 24.04 menggunakan aaPanel."
+                          : "Internal Web App Deployment: Developed and deployed two internal web applications (project monitoring dashboard and HR management system) on an Ubuntu 24.04 server managed with aaPanel."}
+                      </li>
+                      <li>
+                        {language === 'id'
+                          ? "Jaringan MikroTik, QoS & IoT: Mengimplementasikan klasifikasi traffic berbasis SNI dan three-tier QoS, isolasi VLAN, blokir DNS WAN, whitelisting WinBox, serta hub manajemen kunci biometrik ESP32 dengan logging Google Sheets."
+                          : "Edge Traffic, Security & IoT: Implemented MikroTik SNI-based traffic classification and three-tier QoS, VLAN isolation, WAN DNS blocking, WinBox whitelisting, and an ESP32 biometric key hub with real-time Google Sheets logging."}
+                      </li>
+                      <li>
+                        {language === 'id'
+                          ? "Document Control Proyek Energi & Migas: Mengelola kontrol dokumen dan pengarsipan untuk relokasi PLTG Payo Selincah Unit #1 ke PT CNI Kolaka serta Proyek Pengembangan Gas Tungkal (Dredolf / SKK Migas / MontD'Or Oil Tungkal Limited)."
+                          : "Infrastructure Project Control: Managed technical document control and version archiving for the PLTG Payo Selincah Unit #1 relocation (PT CNI Kolaka) and Tungkal Gas Development Project (Dredolf / SKK Migas / MontD'Or Oil Tungkal Limited)."}
+                      </li>
+                    </ul>
+                  </div>
+
+                  {/* Education */}
+                  <div className="space-y-1">
+                    <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                      <h4 className="text-[14px] md:text-[15px] font-normal text-text-primary">
+                        {language === 'id'
+                          ? "D4 Teknik Informatika — Politeknik Negeri Malang"
+                          : "B.A.Sc. (D4) Informatics Engineering — State Polytechnic of Malang"}
+                      </h4>
+                      <span className="text-[11px] font-mono text-text-primary/45 shrink-0">
+                        2020 – 2024 · GPA 3.47 / 4.00
+                      </span>
+                    </div>
+                    <p className="text-[12px] text-text-primary/60 font-light">
+                      {language === 'id'
+                        ? "Skripsi: Sistem Content-Based Image Retrieval (CBIR) berbasis Deep Learning menggunakan Inception V3 CNN dan Cosine Similarity."
+                        : "Undergraduate Thesis: Deep Learning-based Content-Based Image Retrieval (CBIR) system using Inception V3 CNN and Cosine Similarity."}
+                    </p>
+                  </div>
+
+                  <div className="pt-2">
                     <Magnetic>
-                      <motion.button
+                      <motion.a
+                        href="https://www.linkedin.com/in/mokhamad-dwihardik-kusuma-putra-470854190/"
+                        target="_blank"
+                        rel="noopener noreferrer"
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         className="pill-blue block w-fit"
                       >
-                        {language === 'id' ? "Jelajahi Resume Lengkap" : "Explore Full Resume"}
-                      </motion.button>
+                        {language === 'id' ? "Lihat Profil LinkedIn Lengkap" : "Explore Full Resume on LinkedIn"}
+                      </motion.a>
                     </Magnetic>
                   </div>
                 </div>
