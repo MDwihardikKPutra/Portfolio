@@ -132,13 +132,13 @@ export const getProjects = (language: Language): Project[] => {
 export const projects = getProjects('en');
 
 export const contactInfo = {
-  email: "ddiko105@gmail.com",
+  email: "dikokusumaputra@gmail.com",
   phone: "+62 878 5632 4656",
   whatsapp: "https://wa.me/6287856324656",
   linkedinName: "Mokhamad Dwihardik Kusuma Putra / Diko Putra",
   githubName: "MDwihardikKPutra",
   copyright: "© 2026 Mokhamad Dwihardik Kusuma Putra / Diko Putra",
-  location: "Bandung, West Java",
+  location: "Jakarta, Indonesia",
   zone: "Indonesia / SEA Zone"
 };
 

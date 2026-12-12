@@ -8,7 +8,7 @@ interface ConstellationBgProps {
 }
 
 const DEFAULT_LABELS: Record<string, string> = {
-  "Presence": "Diko Putra — Based in Bandung, Indonesia.",
+  "Presence": "Diko Putra — Based in Jakarta, Indonesia.",
   "Mantra": "Making things work, then making them disappear.",
   "Orbit": "Haruki Murakami's book.",
   "Routine": "Reading in transit, observing routines, and organizing personal spaces.",
