@@ -77,11 +77,12 @@ void main(void) {
 const useShaderBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const animationFrameRef = useRef<number>();
-  const rendererRef = useRef<any>(null);
-  const pointersRef = useRef<any>(null);
 
   useEffect(() => {
-    if (!canvasRef.current) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const glContext = canvas.getContext('webgl2');
+    if (!glContext) return;
 
     class WebGLRenderer {
       canvas: HTMLCanvasElement;
@@ -96,6 +97,7 @@ const useShaderBackground = () => {
       mouseCoords: [number, number] = [0, 0];
       pointerCoords = [0, 0];
       nbrOfPointers = 0;
+      uniforms: Record<string, WebGLUniformLocation | null> = {};
 
       vertexSrc = `#version 300 es
 precision highp float;
@@ -104,11 +106,11 @@ void main(){gl_Position=position;}`;
 
       vertices = [-1, 1, -1, -1, 1, 1, 1, -1];
 
-      constructor(canvas: HTMLCanvasElement, scale: number) {
-        this.canvas = canvas;
+      constructor(targetCanvas: HTMLCanvasElement, gl: WebGL2RenderingContext, scale: number) {
+        this.canvas = targetCanvas;
         this.scale = scale;
-        this.gl = canvas.getContext('webgl2')!;
-        this.gl.viewport(0, 0, canvas.width * scale, canvas.height * scale);
+        this.gl = gl;
+        this.gl.viewport(0, 0, targetCanvas.width * scale, targetCanvas.height * scale);
         
         // Detect mobile viewports to reduce loops in shader
         const isMobile = window.innerWidth < 768;
@@ -213,12 +215,14 @@ void main(){gl_Position=position;}`;
         gl.enableVertexAttribArray(position);
         gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
-        (program as any).resolution = gl.getUniformLocation(program, 'resolution');
-        (program as any).time = gl.getUniformLocation(program, 'time');
-        (program as any).move = gl.getUniformLocation(program, 'move');
-        (program as any).touch = gl.getUniformLocation(program, 'touch');
-        (program as any).pointerCount = gl.getUniformLocation(program, 'pointerCount');
-        (program as any).pointers = gl.getUniformLocation(program, 'pointers');
+        this.uniforms = {
+          resolution: gl.getUniformLocation(program, 'resolution'),
+          time: gl.getUniformLocation(program, 'time'),
+          move: gl.getUniformLocation(program, 'move'),
+          touch: gl.getUniformLocation(program, 'touch'),
+          pointerCount: gl.getUniformLocation(program, 'pointerCount'),
+          pointers: gl.getUniformLocation(program, 'pointers'),
+        };
       }
 
       render(now = 0) {
@@ -232,12 +236,12 @@ void main(){gl_Position=position;}`;
         gl.useProgram(program);
         gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
         
-        gl.uniform2f((program as any).resolution, this.canvas.width, this.canvas.height);
-        gl.uniform1f((program as any).time, now * 1e-3);
-        gl.uniform2f((program as any).move, ...this.mouseMove);
-        gl.uniform2f((program as any).touch, ...this.mouseCoords);
-        gl.uniform1i((program as any).pointerCount, this.nbrOfPointers);
-        gl.uniform2fv((program as any).pointers, this.pointerCoords);
+        gl.uniform2f(this.uniforms.resolution, this.canvas.width, this.canvas.height);
+        gl.uniform1f(this.uniforms.time, now * 1e-3);
+        gl.uniform2f(this.uniforms.move, this.mouseMove[0], this.mouseMove[1]);
+        gl.uniform2f(this.uniforms.touch, this.mouseCoords[0], this.mouseCoords[1]);
+        gl.uniform1i(this.uniforms.pointerCount, this.nbrOfPointers);
+        gl.uniform2fv(this.uniforms.pointers, this.pointerCoords);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
     }
@@ -311,28 +315,21 @@ void main(){gl_Position=position;}`;
       }
     }
 
-    const canvas = canvasRef.current;
     const dpr = Math.max(1, 0.5 * window.devicePixelRatio);
+    const renderer = new WebGLRenderer(canvas, glContext, dpr);
+    const pointers = new PointerHandler(canvas, dpr);
     
-    rendererRef.current = new WebGLRenderer(canvas, dpr);
-    pointersRef.current = new PointerHandler(canvas, dpr);
-    
-    rendererRef.current.setup();
-    rendererRef.current.init();
+    renderer.setup();
+    renderer.init();
 
     const resize = () => {
-      const cvs = canvasRef.current;
-      if (!cvs) return;
-      const parent = cvs.parentElement;
+      const parent = canvas.parentElement;
       if (!parent) return;
       const currentDpr = Math.max(1, 0.5 * window.devicePixelRatio);
       
-      cvs.width = parent.clientWidth * currentDpr;
-      cvs.height = parent.clientHeight * currentDpr;
-      
-      if (rendererRef.current) {
-        rendererRef.current.updateScale(currentDpr);
-      }
+      canvas.width = parent.clientWidth * currentDpr;
+      canvas.height = parent.clientHeight * currentDpr;
+      renderer.updateScale(currentDpr);
     };
 
     let isInView = false;
@@ -351,26 +348,21 @@ void main(){gl_Position=position;}`;
 
     const loop = (now: number) => {
       if (!isInView) return;
-      if (!rendererRef.current || !pointersRef.current) return;
-      
-      rendererRef.current.updateMouse(pointersRef.current.first);
-      rendererRef.current.updatePointerCount(pointersRef.current.count);
-      rendererRef.current.updatePointerCoords(pointersRef.current.coords);
-      rendererRef.current.updateMove(pointersRef.current.move);
-      rendererRef.current.render(now);
+      renderer.updateMouse(pointers.first);
+      renderer.updatePointerCount(pointers.count);
+      renderer.updatePointerCoords(pointers.coords);
+      renderer.updateMove(pointers.move);
+      renderer.render(now);
       animationFrameRef.current = requestAnimationFrame(loop);
     };
     
     resize();
     
-    if (rendererRef.current.test(rendererRef.current.shaderSource) === null) {
-      rendererRef.current.updateShader(rendererRef.current.shaderSource);
+    if (renderer.test(renderer.shaderSource) === null) {
+      renderer.updateShader(renderer.shaderSource);
     }
     
-    if (canvas) {
-      observer.observe(canvas);
-    }
-    
+    observer.observe(canvas);
     window.addEventListener('resize', resize);
     
     return () => {
@@ -379,9 +371,7 @@ void main(){gl_Position=position;}`;
       if (animationFrameRef.current) {
         cancelAnimationFrame(animationFrameRef.current);
       }
-      if (rendererRef.current) {
-        rendererRef.current.reset();
-      }
+      renderer.reset();
     };
   }, []);
 
@@ -398,18 +388,3 @@ export const NebulaFooterBackground = () => {
     />
   );
 };
-
-const GLSLHills = () => {
-  const canvasRef = useShaderBackground();
-
-  return (
-    <div className="w-full h-[200px] relative overflow-hidden bg-black">
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full object-cover touch-none"
-      />
-    </div>
-  );
-};
-
-export default GLSLHills;

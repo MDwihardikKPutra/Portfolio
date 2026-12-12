@@ -8,10 +8,10 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json"
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
+    "test": "node scripts/smoke-check.mjs"
   },
   "dependencies": {
-    "@fontsource/inter": "^5.2.8",
     "@types/three": "^0.184.1",
     "framer-motion": "^12.23.25",
     "lucide-react": "^0.344.0",

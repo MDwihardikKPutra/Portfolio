@@ -5,7 +5,7 @@ import { useAppContext } from "../../context/AppContext";
 import { GooeyText } from "../../components/Visuals/GooeyText";
 import { NebulaFooterBackground } from "../../components/Visuals/GLSLHills";
 import { EngineeringLog } from "../../components/Visuals/EngineeringLog";
-import { getProjects } from "../../data";
+import { getProjects, type Language } from "../../data";
 import { PortfolioGallery } from "../../components/Visuals/PortfolioGallery";
 import { ConstellationBg } from "../../components/Visuals/ConstellationBg";
 import { SystemStatus } from "../../components/Visuals/SystemStatus";
@@ -76,7 +76,7 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
   const heroText = "Making things work, then making them matter.";
 
   // Fetch and format real portfolio projects dynamically in active language
-  const rawProjects = getProjects(language as any);
+  const rawProjects = getProjects(language as Language);
   const galleryItems = rawProjects.map(proj => ({
     id: proj.title.toLowerCase().replace(/\s+/g, "-"),
     title: proj.title,
@@ -563,13 +563,7 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
 
       {/* SECTION 5.5: GOOEY TEXT TRANSITION SPACE (Sleek Dark Theme Background) */}
       <div className="py-6 md:py-8 px-4 md:px-8 lg:px-12 w-full bg-bg-primary flex items-center justify-start overflow-hidden border-t border-border-primary">
-        <GooeyText 
-          texts={[
-            "Making things work,",
-            "then making them matter."
-          ]}
-          morphTime={1.5}
-          cooldownTime={0.8}
+        <GooeyText
           textClassName="text-[9.5vw] sm:text-[7.5vw] md:text-[5.8vw] lg:text-[5.2vw] xl:text-[5.1vw] whitespace-nowrap font-medium tracking-tighter font-helvetica text-text-primary"
         />
       </div>
@@ -644,10 +638,6 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
       >
         <PortfolioGallery
           title={language === 'id' ? "Karya Terpilih" : "Selected Works"}
-          archiveButton={{
-            text: language === 'id' ? "Lihat Semua Proyek" : "View All Projects",
-            href: "/projects"
-          }}
           images={(() => {
             const base = galleryItems.map(item => ({
               src: item.image,

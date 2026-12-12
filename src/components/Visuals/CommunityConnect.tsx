@@ -1,4 +1,4 @@
-import { Github, Linkedin, Instagram, FileText } from "lucide-react";
+import { Github, Linkedin, Instagram, FileText, type LucideIcon } from "lucide-react";
 import { useAppContext } from "../../context/AppContext";
 
 export default function CommunityConnect() {
@@ -8,7 +8,7 @@ export default function CommunityConnect() {
     label: string;
     value: string;
     url: string;
-    icon: React.ComponentType<any>;
+    icon: LucideIcon;
     avatarUrl: string;
   }
 

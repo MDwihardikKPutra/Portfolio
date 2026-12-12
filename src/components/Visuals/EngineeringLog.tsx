@@ -72,7 +72,7 @@ export const EngineeringLog = () => {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as any }}
+            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] as const }}
             className="text-[4.75vw] sm:text-[3.75vw] md:text-[2.9vw] lg:text-[2.6vw] xl:text-[2.55vw] font-medium tracking-tighter font-helvetica text-text-primary"
           >
             Log
@@ -88,7 +88,7 @@ export const EngineeringLog = () => {
                 initial: { opacity: 0, y: 15 },
                 whileInView: { opacity: 1, y: 0 },
                 viewport: { once: true, margin: "-10% 0px -10% 0px" },
-                transition: { duration: 0.6, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] as any },
+                transition: { duration: 0.6, delay: i * 0.05, ease: [0.22, 1, 0.36, 1] as const },
                 className: "group flex flex-col sm:flex-row items-start sm:items-center justify-between py-5 md:py-6 border-b border-border-primary hover:bg-surface/50 transition-colors duration-300 cursor-pointer"
               };
 

@@ -11,17 +11,11 @@ function cn(...inputs: (string | undefined | null | boolean)[]) {
 interface GooeyTextProps {
   className?: string;
   textClassName?: string;
-  texts?: string[];
-  morphTime?: number;
-  cooldownTime?: number;
 }
 
 export function GooeyText({
   className = "",
   textClassName = "",
-  texts: _texts,
-  morphTime: _morphTime,
-  cooldownTime: _cooldownTime,
 }: GooeyTextProps) {
   const words = ["Making", "things", "work,", "then", "making", "them", "matter."];
 
@@ -53,7 +47,7 @@ export function GooeyText({
       y: 0,
       transition: {
         duration: 0.6,
-        ease: [0.16, 1, 0.3, 1] as any // Premium easeOutQuart
+        ease: [0.16, 1, 0.3, 1] as const
       }
     }
   };

@@ -1,9 +1,16 @@
 import { motion } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
+import { useAppContext } from "../../context/AppContext";
 
-export const Navbar = ({ activeTab, setActiveTab }: any) => {
+interface NavbarProps {
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
+}
+
+export const Navbar = ({ activeTab, setActiveTab }: NavbarProps) => {
   const navigate = useNavigate();
   const location = useLocation();
+  const { language, toggleLanguage } = useAppContext();
 
   const navItems = [
     { id: "home", label: "Home" },
@@ -99,6 +106,15 @@ export const Navbar = ({ activeTab, setActiveTab }: any) => {
                   )}
                 </button>
              ))}
+             <button
+               onClick={toggleLanguage}
+               aria-label="Toggle language"
+               className={`transition-all text-[10px] font-mono uppercase tracking-wider pb-1 opacity-60 hover:opacity-100 ${
+                 isJournalPage ? "text-black" : "text-white"
+               }`}
+             >
+               {language.toUpperCase()}
+             </button>
           </div>
         </div>
       </div>

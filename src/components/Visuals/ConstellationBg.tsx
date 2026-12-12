@@ -110,7 +110,7 @@ export const ConstellationBg = memo(({
 
         // Draw label text
         if (this.label && showLabels) {
-          const isJapanese = /[^\x00-\x7F]/.test(this.label);
+          const isJapanese = Array.from(this.label).some((ch) => ch.charCodeAt(0) > 127);
           const fontStack = isJapanese ? '"Noto Sans JP", sans-serif' : '"Plus Jakarta Sans", sans-serif';
           
           const fontSize = this.isPinned 

@@ -9,11 +9,7 @@ function cn(...inputs: (string | undefined | null | boolean)[]) {
 
 interface PortfolioGalleryProps {
   title?: string;
-  archiveButton?: {
-    text: string;
-    href: string;
-  };
-  images?: Array<{
+  images: Array<{
     src: string;
     alt: string;
     title?: string;
@@ -31,11 +27,7 @@ interface PortfolioGalleryProps {
 
 export function PortfolioGallery({
   title = "Browse my library",
-  archiveButton: _archiveButton = {
-    text: "View gallery",
-    href: "/projects"
-  },
-  images: customImages,
+  images,
   className = "",
   maxHeight = 120,
   spacing = "-space-x-72 md:-space-x-80",
@@ -43,51 +35,6 @@ export function PortfolioGallery({
   pauseOnHover = true
 }: PortfolioGalleryProps) {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-  
-  const defaultImages = [
-    {
-      src: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop&q=80",
-      alt: "SaaS Dashboard Design",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop&q=80",
-      alt: "Web Development",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1553028826-f4804a6dba3b?w=800&h=600&fit=crop&q=80",
-      alt: "E-Commerce Platform",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&h=600&fit=crop&q=80",
-      alt: "Mobile App Design",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&h=600&fit=crop&q=80",
-      alt: "Brand Identity",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=800&h=600&fit=crop&q=80",
-      alt: "Marketing Campaign",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=800&h=600&fit=crop&q=80",
-      alt: "Product Photography",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1542744094-3a31f272c490?w=800&h=600&fit=crop&q=80",
-      alt: "Packaging Design",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1553028826-f4804a6dba3b?w=800&h=600&fit=crop&q=80",
-      alt: "Tech Innovation",
-    },
-    {
-      src: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&h=600&fit=crop&q=80",
-      alt: "Future Vision",
-    },
-  ]
-  
-  const images = customImages || defaultImages
 
   return (
     <section

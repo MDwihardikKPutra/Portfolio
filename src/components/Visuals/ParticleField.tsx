@@ -373,10 +373,11 @@ export const ParticleField = memo(() => {
     };
     // tick(); // Handled by observer
 
+    const container = containerRef.current;
     const updateSize = () => {
-      if (!containerRef.current) return;
-      const width = containerRef.current.clientWidth;
-      const height = containerRef.current.clientHeight;
+      if (!container) return;
+      const width = container.clientWidth;
+      const height = container.clientHeight;
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height);
@@ -401,7 +402,7 @@ export const ParticleField = memo(() => {
       window.removeEventListener('galaxy-zoom-trigger', onZoomTrigger);
       intersectionObserver.disconnect();
       renderer.dispose(); tex.dispose(); geo.dispose(); mat.dispose();
-      if (containerRef.current) containerRef.current.innerHTML = '';
+      if (container) container.innerHTML = '';
     };
   }, []);
 

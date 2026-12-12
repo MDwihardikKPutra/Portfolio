@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import { useState, useEffect } from "react";
-import { getProjects } from "../../data";
+import { getProjects, type Language } from "../../data";
 import { useAppContext } from "../../context/AppContext";
 
 const editorialEase = [0.22, 1, 0.36, 1] as const;
 
 export const Projects = ({ isHome = false }: { isHome?: boolean }) => {
   const { language } = useAppContext();
-  const rawProjects = getProjects(language as any);
+  const rawProjects = getProjects(language as Language);
 
   // Filter projects by Home/Page requirements
   const displayProjects = isHome 
@@ -16,6 +16,7 @@ export const Projects = ({ isHome = false }: { isHome?: boolean }) => {
 
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -23,22 +24,18 @@ export const Projects = ({ isHome = false }: { isHome?: boolean }) => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  useEffect(() => {
+    if (!isHome) return;
+    const maxIndex = isMobile ? displayProjects.length - 1 : displayProjects.length - 3;
+    if (maxIndex <= 0) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [isHome, isMobile, displayProjects.length]);
+
   // HOME LAYOUT: Premium 3-column auto-sliding carousel
   if (isHome) {
-    const [currentIndex, setCurrentIndex] = useState(0);
-    
-    useEffect(() => {
-      const maxIndex = isMobile ? displayProjects.length - 1 : displayProjects.length - 3;
-      if (maxIndex <= 0) return;
-      const interval = setInterval(() => {
-        setCurrentIndex((prev) => {
-          if (prev >= maxIndex) return 0;
-          return prev + 1;
-        });
-      }, 4000);
-      return () => clearInterval(interval);
-    }, [isMobile, displayProjects.length]);
-
     const translation = -currentIndex * (isMobile ? 100 : 33.3333);
 
     return (
@@ -89,22 +86,9 @@ export const Projects = ({ isHome = false }: { isHome?: boolean }) => {
         {displayProjects.map((project, index) => {
           const imageSrc = project.image || (project.images && project.images[0]);
           const isHovered = hoveredIndex === index;
-
-          return (
-            <motion.a
-              key={project.title}
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              onMouseEnter={() => setHoveredIndex(index)}
-              onMouseLeave={() => setHoveredIndex(null)}
-              className="col-span-1 w-full flex flex-col cursor-pointer group overflow-hidden"
-              animate={{
-                scale: isHovered ? 1.025 : 1,
-                zIndex: isHovered ? 20 : 10,
-              }}
-              transition={{ duration: 0.4, ease: editorialEase }}
-            >
+          const hasLink = Boolean(project.link && project.link !== "#");
+          const cardContent = (
+            <>
               {/* Perfect 16:9 Website Screenshot Preview (strictly aspect-[16/9] matching 1920x1080) */}
               <div className="w-full aspect-[16/9] overflow-hidden bg-neutral-50 dark:bg-neutral-950 relative shadow-sm">
                 <img
@@ -128,7 +112,34 @@ export const Projects = ({ isHome = false }: { isHome?: boolean }) => {
                 </span> 
                 <span className="opacity-60 font-mono text-[10px] ml-1.5">{project.category}</span>
               </div>
+            </>
+          );
+
+          const sharedProps = {
+            onMouseEnter: () => setHoveredIndex(index),
+            onMouseLeave: () => setHoveredIndex(null),
+            className: `col-span-1 w-full flex flex-col group overflow-hidden ${hasLink ? "cursor-pointer" : "cursor-default"}`,
+            animate: {
+              scale: isHovered ? 1.025 : 1,
+              zIndex: isHovered ? 20 : 10,
+            },
+            transition: { duration: 0.4, ease: editorialEase },
+          };
+
+          return hasLink ? (
+            <motion.a
+              key={project.title}
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              {...sharedProps}
+            >
+              {cardContent}
             </motion.a>
+          ) : (
+            <motion.div key={project.title} {...sharedProps}>
+              {cardContent}
+            </motion.div>
           );
         })}
       </div>
