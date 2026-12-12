@@ -58,7 +58,7 @@ export const IoTKeyManagement = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/simulasi-iot.png" 
+                    src="/simulasi-iot.webp" 
                     alt="ESP32 IoT Key Management Hardware Simulation" 
                     className="w-full h-auto object-cover rounded"
                     loading="lazy"
@@ -115,7 +115,7 @@ export const IoTKeyManagement = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/IOT-LOG.png" 
+                    src="/IOT-LOG.webp" 
                     alt="Google Spreadsheet IoT Log Output" 
                     className="w-full h-auto object-cover rounded"
                     loading="lazy"

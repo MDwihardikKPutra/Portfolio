@@ -71,7 +71,7 @@ export const MikrotikQoS = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/Mikrotik/Screenshot 2026-01-14 101102.png" 
+                    src="/Mikrotik/Screenshot 2026-01-14 101102.webp" 
                     alt="MikroTik RAW Firewall SNI Rules" 
                     className="w-full h-auto object-cover rounded border border-neutral-200/40"
                     loading="lazy"
@@ -112,7 +112,7 @@ export const MikrotikQoS = () => {
                 <div className="flex flex-col gap-2">
                   <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                     <img 
-                      src="/Mikrotik/image copy.png" 
+                      src="/Mikrotik/image copy.webp" 
                       alt="QoS and Bandwidth Management Flowchart" 
                       className="w-full h-auto object-cover rounded border border-neutral-200/40"
                       loading="lazy"
@@ -128,7 +128,7 @@ export const MikrotikQoS = () => {
                 <div className="flex flex-col gap-2">
                   <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                     <img 
-                      src="/Mikrotik/Screenshot 2025-12-23 134414.png" 
+                      src="/Mikrotik/Screenshot 2025-12-23 134414.webp" 
                       alt="MikroTik Mangle Rules for QoS" 
                       className="w-full h-auto object-cover rounded border border-neutral-200/40"
                       loading="lazy"
@@ -169,7 +169,7 @@ export const MikrotikQoS = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/Mikrotik/Screenshot 2025-12-23 134423.png" 
+                    src="/Mikrotik/Screenshot 2025-12-23 134423.webp" 
                     alt="Active Connections in MikroTik" 
                     className="w-full h-auto object-cover rounded border border-neutral-200/40"
                     loading="lazy"
@@ -209,7 +209,7 @@ export const MikrotikQoS = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/Mikrotik/Screenshot 2026-01-13 140320.png" 
+                    src="/Mikrotik/Screenshot 2026-01-13 140320.webp" 
                     alt="MikroTik Firewall Filter Rules" 
                     className="w-full h-auto object-cover rounded border border-neutral-200/40"
                     loading="lazy"

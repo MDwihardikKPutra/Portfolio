@@ -67,7 +67,7 @@ export const UbuntuAAPanel = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/Linux-Ubuntu/Screenshot 2025-10-14 160607.png" 
+                    src="/Linux-Ubuntu/Screenshot 2025-10-14 160607.webp" 
                     alt="aaPanel Dashboard Overview" 
                     className="w-full h-auto object-cover rounded"
                     loading="lazy"
@@ -94,7 +94,7 @@ export const UbuntuAAPanel = () => {
                 <div className="flex flex-col gap-2">
                   <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                     <img 
-                      src="/Linux-Ubuntu/Screenshot 2025-10-14 164550.png" 
+                      src="/Linux-Ubuntu/Screenshot 2025-10-14 164550.webp" 
                       alt="Adding a new site in aaPanel" 
                       className="w-full h-auto object-cover rounded"
                       loading="lazy"
@@ -110,7 +110,7 @@ export const UbuntuAAPanel = () => {
                 <div className="flex flex-col gap-2">
                   <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                     <img 
-                      src="/Linux-Ubuntu/Screenshot 2025-10-14 164710.png" 
+                      src="/Linux-Ubuntu/Screenshot 2025-10-14 164710.webp" 
                       alt="Site creation success in aaPanel" 
                       className="w-full h-auto object-cover rounded"
                       loading="lazy"
@@ -137,7 +137,7 @@ export const UbuntuAAPanel = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/Linux-Ubuntu/Screenshot 2025-10-15 132219.png" 
+                    src="/Linux-Ubuntu/Screenshot 2025-10-15 132219.webp" 
                     alt="aaPanel Firewall and Port Rules" 
                     className="w-full h-auto object-cover rounded"
                     loading="lazy"
@@ -163,7 +163,7 @@ export const UbuntuAAPanel = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/Linux-Ubuntu/Screenshot 2025-10-29 164221.png" 
+                    src="/Linux-Ubuntu/Screenshot 2025-10-29 164221.webp" 
                     alt="PGE Employee Dashboard Interface" 
                     className="w-full h-auto object-cover rounded border border-neutral-200"
                     loading="lazy"

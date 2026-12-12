@@ -12,7 +12,6 @@ const UbuntuAAPanel = lazy(() => import("./pages/Journals/UbuntuAAPanel").then(m
 const MikrotikQoS = lazy(() => import("./pages/Journals/MikrotikQoS").then(m => ({ default: m.MikrotikQoS })));
 
 import { MainLayout } from "./components/Layout/MainLayout";
-import { preloadAll } from "./utils/preloadImages";
 
 import "./index.css";
 
@@ -90,11 +89,6 @@ const ScrollToTop = () => {
 };
 
 function App() {
-  useEffect(() => {
-    // Run preloading in background without blocking the UI
-    preloadAll();
-  }, []);
-
   return (
     <BrowserRouter>
       <ScrollToTop />

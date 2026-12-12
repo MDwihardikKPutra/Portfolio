@@ -10,7 +10,7 @@ export const SystemStatus = () => {
       desc: language === "id" 
         ? "Arsd — Desain editorial dan arsip portfolio studio arsitektur" 
         : "Arsd — Editorial design for high-end architectural practice portfolios",
-      image: "/Gallery/Archi-Studio/preview-1.png",
+      image: "/Gallery/Archi-Studio/preview-1.webp",
       link: "https://landing-page-archi-studio.vercel.app/"
     },
     finance: {
@@ -18,7 +18,7 @@ export const SystemStatus = () => {
       desc: language === "id"
         ? "Sftr — Analisis transaksi dan pelacak keuangan berdaya AI"
         : "Sftr — AI-powered personal financial transaction analytics engine",
-      image: "/Gallery/SmartFinance/1-smartfinance.png",
+      image: "/Gallery/SmartFinance/1-smartfinance.webp",
       link: "https://smart-finance-tracker-smoky.vercel.app/"
     },
     oceanus: {
@@ -26,7 +26,7 @@ export const SystemStatus = () => {
       desc: language === "id"
         ? "Ocen — Logistik energi maritim dan direktori operasional"
         : "Ocen — Sovereign maritime infrastructure & oil delivery portals",
-      image: "/Gallery/Oceanus.png",
+      image: "/Gallery/Oceanus.webp",
       link: "https://oceanusenergy.vercel.app/"
     }
   };

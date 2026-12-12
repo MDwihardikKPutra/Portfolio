@@ -82,7 +82,7 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
     title: proj.title,
     description: proj.description,
     href: proj.link,
-    image: proj.image || (proj.images && proj.images[0]) || "/placeholder-image.png"
+    image: proj.image || (proj.images && proj.images[0]) || "/placeholder.svg"
   }));
 
   // Accordion State
@@ -157,11 +157,11 @@ export const Home = memo(({ setActiveTab }: { setActiveTab?: (tab: string) => vo
         {/* Panoramic Hero Image - Majestic Shutter Opening Reveal */}
         <div className="w-full aspect-[1920/720] overflow-hidden relative group">
           <motion.img
-            initial={{ clipPath: "inset(45% 0% 45% 0%)", opacity: 0, scale: 1.05 }}
+            initial={{ clipPath: "inset(45% 0% 45% 0%)", opacity: 0, scale: 1.03 }}
             animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1, scale: 1 }}
-            transition={{ duration: 1.8, ease: editorialEase, delay: 0.6 }}
+            transition={{ duration: 0.8, ease: editorialEase, delay: 0.1 }}
             style={{ scale: heroScale, opacity: heroOpacity, willChange: "transform" }}
-            src="/Hero/5.png"
+            src="/Hero/5.webp"
             alt="Cinematic Portrait"
             className="w-full h-full object-cover"
           />

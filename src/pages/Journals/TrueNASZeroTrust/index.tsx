@@ -105,7 +105,7 @@ export const TrueNASZeroTrust = () => {
                 <div className="flex flex-col gap-2">
                   <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                     <img 
-                      src="/True-Nas/Screenshot 2025-09-22 122955.png" 
+                      src="/True-Nas/Screenshot 2025-09-22 122955.webp" 
                       alt="TrueNAS Scale Host Dashboard" 
                       className="w-full h-auto object-cover rounded"
                       loading="lazy"
@@ -117,7 +117,7 @@ export const TrueNASZeroTrust = () => {
                 <div className="flex flex-col gap-2">
                   <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                     <img 
-                      src="/True-Nas/Screenshot 2025-10-02 155437.png" 
+                      src="/True-Nas/Screenshot 2025-10-02 155437.webp" 
                       alt="ZFS pool and dataset hierarchy" 
                       className="w-full h-auto object-cover rounded"
                       loading="lazy"
@@ -170,7 +170,7 @@ export const TrueNASZeroTrust = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/True-Nas/Screenshot 2025-09-29 125259.png" 
+                    src="/True-Nas/Screenshot 2025-09-29 125259.webp" 
                     alt="TrueNAS Scale Installed Applications" 
                     className="w-full h-auto object-cover rounded"
                     loading="lazy"
@@ -187,7 +187,7 @@ export const TrueNASZeroTrust = () => {
               <div className="flex flex-col gap-2 pt-6">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/True-Nas/Screenshot 2025-09-26 160433.png" 
+                    src="/True-Nas/Screenshot 2025-09-26 160433.webp" 
                     alt="Nextcloud Web Dashboard" 
                     className="w-full h-auto object-cover rounded"
                     loading="lazy"
@@ -230,7 +230,7 @@ export const TrueNASZeroTrust = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/True-Nas/Screenshot 2025-09-26 161729.png" 
+                    src="/True-Nas/Screenshot 2025-09-26 161729.webp" 
                     alt="Cloudflare Zero Trust hostname route config" 
                     className="w-full h-auto object-cover rounded"
                     loading="lazy"
@@ -269,7 +269,7 @@ export const TrueNASZeroTrust = () => {
               <div className="flex flex-col gap-2 pt-6">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/True-Nas/Screenshot 2025-09-29 105625.png" 
+                    src="/True-Nas/Screenshot 2025-09-29 105625.webp" 
                     alt="Nextcloud Desktop Client Profile Manager" 
                     className="w-full h-auto object-cover rounded"
                     loading="lazy"
@@ -296,7 +296,7 @@ export const TrueNASZeroTrust = () => {
               <div className="flex flex-col gap-2 pt-4">
                 <div className="bg-[#fcfcfc] p-2.5 rounded border border-neutral-200/60 shadow-[0_1px_3px_rgba(0,0,0,0.01)]">
                   <img 
-                    src="/True-Nas/Screenshot 2025-10-02 155341.png" 
+                    src="/True-Nas/Screenshot 2025-10-02 155341.webp" 
                     alt="Nextcloud Web UI Files Manager" 
                     className="w-full h-auto object-cover rounded"
                     loading="lazy"

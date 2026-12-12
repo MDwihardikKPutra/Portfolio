@@ -25,21 +25,21 @@ export default function CommunityConnect() {
       value: "M. Dwihardik",
       url: "https://www.linkedin.com/in/mokhamad-dwihardik-kusuma-putra-470854190/",
       icon: Linkedin,
-      avatarUrl: "/profile-linkedin-diko.png", // Unique file name to prevent collision
+      avatarUrl: "/profile-linkedin-diko.webp", // Unique file name to prevent collision
     },
     {
       label: "Instagram",
       value: "@dykoputra_",
       url: "https://www.instagram.com/dykoputra_/",
       icon: Instagram,
-      avatarUrl: "/profile-instagram-diko.png", // Instagram profile is a solid color block
+      avatarUrl: "/profile-instagram-diko.webp", // Instagram profile is a solid color block
     },
     {
       label: "Medium",
       value: "@dykoputra",
       url: "https://medium.com/@dykoputra",
       icon: FileText,
-      avatarUrl: "/profile-medium-diko.jpg", // Medium profile photo
+      avatarUrl: "/profile-medium-diko.webp", // Medium profile photo
     },
   ];
 
@@ -63,7 +63,7 @@ export default function CommunityConnect() {
             {language === "id" ? "berkolaborasi & membangun" : "collaborate & build"}{" "}
             <span className="inline-flex align-middle mx-1.5 relative overflow-hidden sm:w-14 w-9 sm:h-14 h-9 origin-center transition-all duration-300 hover:scale-110 rounded-full border border-neutral-800">
               <img
-                src="/wasnevermeant.png"
+                src="/wasnevermeant.webp"
                 alt="Hardware servers concept"
                 className="object-cover w-full h-full"
               />

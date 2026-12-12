@@ -1,4 +1,3 @@
-// Preload gallery images
 export const galleryPhotos = [
   "/Gallery/Photography/imgi_440_2f7c22177718225.658c4f9026390.webp",
   "/Gallery/Photography/imgi_489_f2245c177718225.666eade4ca4bf.webp",
@@ -12,47 +11,3 @@ export const galleryPhotos = [
   "/Gallery/Photography/DSC06308.webp",
   "/Gallery/Photography/DSC06329.webp",
 ];
-
-// Home page images
-export const homeImages = [
-  "/Hero/5.png",
-  "/wasnevermeant.png",
-];
-
-// Project thumbnail images
-export const projectImages = [
-  "/Gallery/Archi-Studio/preview-1.png",
-  "/Gallery/SmartFinance/1-smartfinance.png",
-  "/Gallery/Oceanus.png",
-  "/pge-hero.png",
-];
-
-const chunkedPreload = async (srcArray: string[], chunkSize: number = 2) => {
-  for (let i = 0; i < srcArray.length; i += chunkSize) {
-    const chunk = srcArray.slice(i, i + chunkSize);
-    await Promise.all(
-      chunk.map((src) => {
-        return new Promise<void>((resolve) => {
-          const img = new Image() as HTMLImageElement;
-          img.src = src;
-          if (typeof img.decode === 'function') {
-            img.decode().then(() => resolve()).catch(() => resolve());
-          } else {
-            img.onload = () => resolve();
-            img.onerror = () => resolve();
-          }
-        });
-      })
-    );
-  }
-};
-
-/**
- * Preloads all assets across all pages. 
- * Chunked processing ensures main thread stability.
- */
-export const preloadAll = async () => {
-  await chunkedPreload(homeImages, 2);
-  await chunkedPreload(projectImages, 2);
-  await chunkedPreload(galleryPhotos, 2);
-};
