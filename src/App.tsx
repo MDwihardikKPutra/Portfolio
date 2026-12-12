@@ -1,8 +1,8 @@
-import { useLocation, Routes, Route, BrowserRouter, Navigate } from "react-router-dom";
+import { useLocation, Routes, Route, BrowserRouter } from "react-router-dom";
 import { useEffect, useState, useCallback, lazy, Suspense } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-// Components & Pages (Lazy loaded for high performance bundle splitting)
-const Home = lazy(() => import("./pages/Home/Home").then(m => ({ default: m.Home })));
+import { Home } from "./pages/Home/Home";
+// Secondary Pages (Lazy loaded for bundle splitting)
 const VisualArchive = lazy(() => import("./pages/Gallery/VisualArchive"));
 const ProjectsPage = lazy(() => import("./pages/Projects/ProjectsPage"));
 const Exp = lazy(() => import("./pages/Exp/Exp"));
@@ -47,18 +47,13 @@ const AppRoutes = () => {
           className="w-full flex flex-col"
         >
           <Routes location={location}>
-            <Route path="/" element={<Navigate to="/home" replace />} />
-
             <Route
               path="/*"
               element={
                 <MainLayout activeTab={activeTab} setActiveTab={handleSetActiveTab}>
-                  <Suspense fallback={
-                    <div className="w-full min-h-screen bg-white text-neutral-400 flex items-center justify-center font-mono text-[10px] tracking-[0.3em] uppercase">
-                      LOADING...
-                    </div>
-                  }>
+                  <Suspense fallback={<div className="w-full min-h-screen bg-bg-primary" />}>
                     <Routes>
+                      <Route path="/" element={<Home setActiveTab={handleSetActiveTab} />} />
                       <Route path="/home" element={<Home setActiveTab={handleSetActiveTab} />} />
                       <Route path="/visual-archive" element={<VisualArchive />} />
                       <Route path="/projects" element={<ProjectsPage />} />
