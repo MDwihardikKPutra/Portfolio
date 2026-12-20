@@ -4,21 +4,21 @@
 
 @layer base {
   :root {
-    --bg-primary: #000000;
-    --text-primary: #FFFFFF;
-    --text-secondary: #FFFFFF;
-    --border-primary: transparent;
+    --bg-primary: #0B0D10;
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --border-primary: #1F2630;
     --accent: #D9A066;
-    --surface: #111111;
+    --surface: #12161C;
   }
 
   .dark {
-    --bg-primary: #000000;
-    --text-primary: #FFFFFF;
-    --text-secondary: #FFFFFF;
-    --border-primary: transparent;
+    --bg-primary: #0B0D10;
+    --text-primary: #F3F4F6;
+    --text-secondary: #9CA3AF;
+    --border-primary: #1F2630;
     --accent: #D9A066;
-    --surface: #111111;
+    --surface: #12161C;
   }
 
 
