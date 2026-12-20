@@ -93,10 +93,6 @@ const useShaderBackground = () => {
       buffer: WebGLBuffer | null = null;
       scale: number;
       shaderSource: string;
-      mouseMove: [number, number] = [0, 0];
-      mouseCoords: [number, number] = [0, 0];
-      pointerCoords = [0, 0];
-      nbrOfPointers = 0;
       uniforms: Record<string, WebGLUniformLocation | null> = {};
 
       vertexSrc = `#version 300 es
@@ -119,29 +115,6 @@ void main(){gl_Position=position;}`;
           : defaultShaderSource;
       }
 
-      updateShader(source: string) {
-        this.reset();
-        this.shaderSource = source;
-        this.setup();
-        this.init();
-      }
-
-      updateMove(deltas: number[]) {
-        this.mouseMove = [deltas[0] || 0, deltas[1] || 0];
-      }
-
-      updateMouse(coords: number[]) {
-        this.mouseCoords = [coords[0] || 0, coords[1] || 0];
-      }
-
-      updatePointerCoords(coords: number[]) {
-        this.pointerCoords = coords;
-      }
-
-      updatePointerCount(nbr: number) {
-        this.nbrOfPointers = nbr;
-      }
-
       updateScale(scale: number) {
         this.scale = scale;
         this.gl.viewport(0, 0, this.canvas.width * scale, this.canvas.height * scale);
@@ -156,20 +129,6 @@ void main(){gl_Position=position;}`;
           const error = gl.getShaderInfoLog(shader);
           console.error('Shader compilation error:', error);
         }
-      }
-
-      test(source: string) {
-        let result = null;
-        const gl = this.gl;
-        const shader = gl.createShader(gl.FRAGMENT_SHADER)!;
-        gl.shaderSource(shader, source);
-        gl.compileShader(shader);
-
-        if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-          result = gl.getShaderInfoLog(shader);
-        }
-        gl.deleteShader(shader);
-        return result;
       }
 
       reset() {
@@ -218,10 +177,6 @@ void main(){gl_Position=position;}`;
         this.uniforms = {
           resolution: gl.getUniformLocation(program, 'resolution'),
           time: gl.getUniformLocation(program, 'time'),
-          move: gl.getUniformLocation(program, 'move'),
-          touch: gl.getUniformLocation(program, 'touch'),
-          pointerCount: gl.getUniformLocation(program, 'pointerCount'),
-          pointers: gl.getUniformLocation(program, 'pointers'),
         };
       }
 
@@ -238,86 +193,12 @@ void main(){gl_Position=position;}`;
         
         gl.uniform2f(this.uniforms.resolution, this.canvas.width, this.canvas.height);
         gl.uniform1f(this.uniforms.time, now * 1e-3);
-        gl.uniform2f(this.uniforms.move, this.mouseMove[0], this.mouseMove[1]);
-        gl.uniform2f(this.uniforms.touch, this.mouseCoords[0], this.mouseCoords[1]);
-        gl.uniform1i(this.uniforms.pointerCount, this.nbrOfPointers);
-        gl.uniform2fv(this.uniforms.pointers, this.pointerCoords);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-      }
-    }
-
-    class PointerHandler {
-      scale: number;
-      active = false;
-      pointers = new Map<number, number[]>();
-      lastCoords = [0, 0];
-      moves = [0, 0];
-
-      constructor(element: HTMLCanvasElement, scale: number) {
-        this.scale = scale;
-        
-        const map = (element: HTMLCanvasElement, scale: number, x: number, y: number) => 
-          [x * scale, element.height - y * scale];
-
-        element.addEventListener('pointerdown', (e) => {
-          this.active = true;
-          this.pointers.set(e.pointerId, map(element, this.getScale(), e.clientX, e.clientY));
-        });
-
-        element.addEventListener('pointerup', (e) => {
-          if (this.count === 1) {
-            this.lastCoords = this.first;
-          }
-          this.pointers.delete(e.pointerId);
-          this.active = this.pointers.size > 0;
-        });
-
-        element.addEventListener('pointerleave', (e) => {
-          if (this.count === 1) {
-            this.lastCoords = this.first;
-          }
-          this.pointers.delete(e.pointerId);
-          this.active = this.pointers.size > 0;
-        });
-
-        element.addEventListener('pointermove', (e) => {
-          if (!this.active) return;
-          this.lastCoords = [e.clientX, e.clientY];
-          this.pointers.set(e.pointerId, map(element, this.getScale(), e.clientX, e.clientY));
-          this.moves = [this.moves[0] + e.movementX, this.moves[1] + e.movementY];
-        });
-      }
-
-      getScale() {
-        return this.scale;
-      }
-
-      updateScale(scale: number) {
-        this.scale = scale;
-      }
-
-      get count() {
-        return this.pointers.size;
-      }
-
-      get move() {
-        return this.moves;
-      }
-
-      get coords() {
-        return this.pointers.size > 0 
-          ? Array.from(this.pointers.values()).flat() 
-          : [0, 0];
-      }
-
-      get first() {
-        return this.pointers.values().next().value || this.lastCoords;
       }
     }
 
     const dpr = Math.max(1, 0.5 * window.devicePixelRatio);
     const renderer = new WebGLRenderer(canvas, glContext, dpr);
-    const pointers = new PointerHandler(canvas, dpr);
     
     renderer.setup();
     renderer.init();
@@ -348,19 +229,11 @@ void main(){gl_Position=position;}`;
 
     const loop = (now: number) => {
       if (!isInView) return;
-      renderer.updateMouse(pointers.first);
-      renderer.updatePointerCount(pointers.count);
-      renderer.updatePointerCoords(pointers.coords);
-      renderer.updateMove(pointers.move);
       renderer.render(now);
       animationFrameRef.current = requestAnimationFrame(loop);
     };
     
     resize();
-    
-    if (renderer.test(renderer.shaderSource) === null) {
-      renderer.updateShader(renderer.shaderSource);
-    }
     
     observer.observe(canvas);
     window.addEventListener('resize', resize);
