@@ -23,53 +23,47 @@ const AppRoutes = () => {
   const location = useLocation();
 
   const pageVariants = {
-    initial: { opacity: 0 },
+    initial: { opacity: 0, y: 6 },
     animate: {
       opacity: 1,
-      transition: { duration: 0.4, ease: "easeInOut" as const },
+      y: 0,
+      transition: { duration: 0.28, ease: "easeOut" as const },
     },
     exit: {
       opacity: 0,
-      transition: { duration: 0.2, ease: "easeInOut" as const },
+      transition: { duration: 0.16, ease: "easeIn" as const },
     },
   };
 
   return (
-    <div className="min-h-screen selection:bg-accent selection:text-bg-primary">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={location.pathname}
-          variants={pageVariants}
-          initial="initial"
-          animate="animate"
-          exit="exit"
-          className="w-full flex flex-col"
-        >
-          <Routes location={location}>
-            <Route
-              path="/*"
-              element={
-                <MainLayout activeTab={activeTab} setActiveTab={handleSetActiveTab}>
-                  <Suspense fallback={<div className="w-full min-h-screen bg-bg-primary" />}>
-                    <Routes>
-                      <Route path="/" element={<Home setActiveTab={handleSetActiveTab} />} />
-                      <Route path="/home" element={<Home setActiveTab={handleSetActiveTab} />} />
-                      <Route path="/visual-archive" element={<VisualArchive />} />
-                      <Route path="/projects" element={<ProjectsPage />} />
-                      <Route path="/exp" element={<Exp />} />
-                      <Route path="/journal/iot-key-management" element={<IoTKeyManagement />} />
-                      <Route path="/journal/truenas-zero-trust" element={<TrueNASZeroTrust />} />
-                      <Route path="/journal/ubuntu-aapanel" element={<UbuntuAAPanel />} />
-                      <Route path="/journal/mikrotik-qos" element={<MikrotikQoS />} />
-                      <Route path="*" element={<Home setActiveTab={handleSetActiveTab} />} />
-                    </Routes>
-                  </Suspense>
-                </MainLayout>
-              }
-            />
-          </Routes>
-        </motion.div>
-      </AnimatePresence>
+    <div className="min-h-screen bg-bg-primary text-text-primary selection:bg-accent selection:text-bg-primary">
+      <MainLayout activeTab={activeTab} setActiveTab={handleSetActiveTab}>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={location.pathname}
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            className="w-full"
+          >
+            <Suspense fallback={<div className="w-full min-h-screen bg-bg-primary" />}>
+              <Routes location={location}>
+                <Route path="/" element={<Home setActiveTab={handleSetActiveTab} />} />
+                <Route path="/home" element={<Home setActiveTab={handleSetActiveTab} />} />
+                <Route path="/visual-archive" element={<VisualArchive />} />
+                <Route path="/projects" element={<ProjectsPage />} />
+                <Route path="/exp" element={<Exp />} />
+                <Route path="/journal/iot-key-management" element={<IoTKeyManagement />} />
+                <Route path="/journal/truenas-zero-trust" element={<TrueNASZeroTrust />} />
+                <Route path="/journal/ubuntu-aapanel" element={<UbuntuAAPanel />} />
+                <Route path="/journal/mikrotik-qos" element={<MikrotikQoS />} />
+                <Route path="*" element={<Home setActiveTab={handleSetActiveTab} />} />
+              </Routes>
+            </Suspense>
+          </motion.div>
+        </AnimatePresence>
+      </MainLayout>
     </div>
   );
 };
@@ -78,10 +72,9 @@ const ScrollToTop = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    // Delay scroll reset to run after AnimatePresence exit animation (exit duration: 200ms)
     const timer = setTimeout(() => {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-    }, 220);
+    }, 180);
     return () => clearTimeout(timer);
   }, [pathname]);
 
