@@ -165,12 +165,12 @@ const MAX_PROGRESS = SCENE_COUNT - 1;
 // Unique Swiss grid crosshair coordinate for every scroll scene
 const SCENE_CROSSHAIRS: { x: number; yVh: number; yPx: number }[] = [
   { x: 55.6, yVh: 59.8, yPx: 0 }, // 0: Home (asymmetric golden split)
-  { x: 29, yVh: 0, yPx: 112 },    // 1: About (editorial left rail)
-  { x: 22, yVh: 0, yPx: 112 },    // 2: Projects (wide 4x2 gallery)
-  { x: 34, yVh: 0, yPx: 124 },    // 3: Log (balanced field notes index)
-  { x: 20, yVh: 0, yPx: 112 },    // 4: Archive (wide horizontal filmstrip)
+  { x: 29, yVh: 0, yPx: 120 },    // 1: About (editorial left rail)
+  { x: 22, yVh: 0, yPx: 120 },    // 2: Projects (wide 4x2 gallery)
+  { x: 34, yVh: 0, yPx: 128 },    // 3: Log (balanced field notes index)
+  { x: 20, yVh: 0, yPx: 120 },    // 4: Archive (wide horizontal filmstrip)
   { x: 42, yVh: 0, yPx: 136 },    // 5: Process (split manifesto)
-  { x: 29, yVh: 0, yPx: 112 },    // 6: Contact (closing footer)
+  { x: 29, yVh: 0, yPx: 120 },    // 6: Contact (closing footer)
 ];
 
 function interpolateCrosshair(progress: number) {
@@ -505,14 +505,14 @@ export function BaselineHero() {
           </div>
         </div>
 
-        <div className="px-[28px] py-[20px] flex items-start justify-between gap-4 text-[13px] leading-[1.22] tracking-[-0.02em]">
-          <p className="font-normal shrink-0">
+        <div className="px-[20px] lg:px-[28px] py-[20px] flex items-start justify-between gap-3 text-[12px] lg:text-[13px] leading-[1.22] tracking-[-0.02em]">
+          <p className="hidden lg:block font-normal shrink-0">
             (Cloud Operations &amp;
             <br />
             Web Engineer)
           </p>
 
-          <nav aria-label="Primary" className="flex flex-wrap items-center gap-x-5 gap-y-1">
+          <nav aria-label="Primary" className="flex items-center gap-x-3.5 lg:gap-x-5">
             {navLinks.map((item) => {
               const active = scene === item.target;
               return (
@@ -764,7 +764,7 @@ export function BaselineHero() {
           <aside
             className="hidden md:flex flex-col justify-between h-full px-[26px] py-[28px]"
           >
-            <div className="relative flex-1 min-h-0 max-w-[300px] text-[14px] leading-[1.38] tracking-[-0.015em]">
+            <div className="relative flex-1 min-h-0 overflow-hidden max-w-[300px] text-[14px] leading-[1.38] tracking-[-0.015em]">
               <div
                 aria-hidden={scene !== 1}
                 className="absolute inset-x-0 top-0 space-y-4 pointer-events-none will-change-transform"
@@ -903,7 +903,7 @@ export function BaselineHero() {
             {/* SCENE 1: ABOUT & EXPERIENCE */}
             <section
               aria-hidden={scene !== 1}
-              className={`absolute inset-0 px-5 md:px-[36px] py-8 md:py-12 flex flex-col justify-between will-change-transform ${
+              className={`absolute inset-0 px-5 md:px-[36px] py-6 md:py-10 flex flex-col justify-between gap-6 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden will-change-transform ${
                 scene === 1 ? "pointer-events-auto" : "pointer-events-none"
               }`}
               style={{
@@ -955,7 +955,7 @@ export function BaselineHero() {
             {/* SCENE 2: PROJECTS */}
             <section
               aria-hidden={scene !== 2}
-              className={`absolute inset-0 px-5 md:px-[36px] py-6 md:py-10 flex flex-col justify-between will-change-transform ${
+              className={`absolute inset-0 px-5 md:px-[36px] py-6 md:py-8 flex flex-col justify-between gap-4 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden will-change-transform ${
                 scene === 2 ? "pointer-events-auto" : "pointer-events-none"
               }`}
               style={{
@@ -1020,10 +1020,10 @@ export function BaselineHero() {
               </div>
             </section>
 
-            {/* SCENE 3: ENGINEERING LOG (#ffffff) */}
+            {/* SCENE 3: ENGINEERING LOG (#f4f3ef) */}
             <section
               aria-hidden={scene !== 3}
-              className={`absolute inset-0 px-5 md:px-[36px] py-6 md:py-10 flex flex-col justify-between will-change-transform ${
+              className={`absolute inset-0 px-5 md:px-[36px] py-6 md:py-8 flex flex-col justify-between gap-4 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden will-change-transform ${
                 scene === 3 ? "pointer-events-auto" : "pointer-events-none"
               }`}
               style={{
@@ -1142,7 +1142,7 @@ export function BaselineHero() {
                       type="button"
                       onClick={() => setActivePlateIdx(index)}
                       aria-label={`Open ${plate.label} full screen`}
-                      className="group relative block h-[52dvh] w-[70vw] sm:w-[38vw] md:w-[24vw] overflow-hidden bg-[#f4f3ef]/5 text-left"
+                      className="group relative block h-[clamp(220px,50dvh,560px)] w-[70vw] sm:w-[38vw] md:w-[24vw] overflow-hidden bg-[#f4f3ef]/5 text-left"
                     >
                       <Image
                         src={plate.src}
@@ -1160,7 +1160,7 @@ export function BaselineHero() {
             {/* SCENE 5: PROCESS (#f4f3ef) */}
             <section
               aria-hidden={scene !== 5}
-              className={`absolute inset-0 px-5 md:px-[36px] py-10 md:py-12 flex flex-col justify-center gap-8 will-change-transform ${
+              className={`absolute inset-0 px-5 md:px-[36px] py-8 md:py-10 flex flex-col justify-center gap-6 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden will-change-transform ${
                 scene === 5 ? "pointer-events-auto" : "pointer-events-none"
               }`}
               style={{
@@ -1195,7 +1195,7 @@ export function BaselineHero() {
             {/* SCENE 6: CONTACT / FOOTER (#14140f) */}
             <section
               aria-hidden={scene !== 6}
-              className={`absolute inset-0 px-5 md:px-[36px] py-10 md:py-14 flex flex-col justify-between will-change-transform ${
+              className={`absolute inset-0 px-5 md:px-[36px] py-8 md:py-12 flex flex-col justify-between gap-6 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden will-change-transform ${
                 scene === 6 ? "pointer-events-auto" : "pointer-events-none"
               }`}
               style={{
