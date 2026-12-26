@@ -7,11 +7,11 @@
 }
 
 :root {
-  --surface-paper: #f4f3ef;
-  --surface-ink: #14140f;
-  --hairline: #14140f;
-  --ink-strong: #14140f;
-  --ink-muted: rgba(20, 20, 15, 0.65);
+  --surface-paper: #f2ede0;
+  --surface-ink: #0f2736;
+  --hairline: #0f2736;
+  --ink-strong: #0f2736;
+  --ink-muted: rgba(15, 39, 54, 0.65);
 }
 
 html,
@@ -23,41 +23,41 @@ body {
   scroll-behavior: smooth;
 }
 
-/* Tactile off-white paper grain matching dontlookup.app aesthetic */
+/* Tactile Kanagawa washi paper grain */
 .paper-grain {
-  background-image: radial-gradient(rgba(20, 20, 15, 0.08) 0.6px, transparent 0.6px);
+  background-image: radial-gradient(rgba(15, 39, 54, 0.07) 0.6px, transparent 0.6px);
   background-size: 6px 6px;
 }
 
 /* Tactile printed ink button press */
 .ink-press {
-  box-shadow: 3px 3px 0 #14140f;
+  box-shadow: 3px 3px 0 #0f2736;
   transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
 .ink-press:hover {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #14140f;
+  box-shadow: 1px 1px 0 #0f2736;
 }
 
 .ink-press:active {
   transform: translate(3px, 3px);
-  box-shadow: 0 0 0 #14140f;
+  box-shadow: 0 0 0 #0f2736;
 }
 
 .ink-press-dark {
-  box-shadow: 3px 3px 0 #f4f3ef;
+  box-shadow: 3px 3px 0 #f2ede0;
   transition: transform 140ms ease, box-shadow 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
 .ink-press-dark:hover {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0 #f4f3ef;
+  box-shadow: 1px 1px 0 #f2ede0;
 }
 
 .ink-press-dark:active {
   transform: translate(3px, 3px);
-  box-shadow: 0 0 0 #f4f3ef;
+  box-shadow: 0 0 0 #f2ede0;
 }
 
 button,

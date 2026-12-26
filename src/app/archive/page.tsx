@@ -3,27 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-
-interface ArchivePlate {
-  id: string;
-  label: string;
-  src: string;
-  alt: string;
-}
-
-const PLATES: ArchivePlate[] = [
-  { id: "01", label: "PLATE 01", src: "/images/portfolio/photography/photo-01.webp", alt: "Visual archive plate 01" },
-  { id: "02", label: "PLATE 02", src: "/images/portfolio/photography/photo-02.webp", alt: "Visual archive plate 02" },
-  { id: "03", label: "PLATE 03", src: "/images/portfolio/photography/photo-03.webp", alt: "Visual archive plate 03" },
-  { id: "04", label: "PLATE 04", src: "/images/portfolio/photography/photo-04.webp", alt: "Visual archive plate 04" },
-  { id: "05", label: "PLATE 05", src: "/images/portfolio/photography/photo-05.webp", alt: "Visual archive plate 05" },
-  { id: "06", label: "PLATE 06", src: "/images/portfolio/photography/photo-06.webp", alt: "Visual archive plate 06" },
-  { id: "07", label: "PLATE 07", src: "/images/portfolio/photography/photo-07.webp", alt: "Visual archive plate 07" },
-  { id: "08", label: "PLATE 08", src: "/images/portfolio/photography/photo-08.webp", alt: "Visual archive plate 08" },
-  { id: "09", label: "PLATE 09", src: "/images/portfolio/photography/photo-09.webp", alt: "Visual archive plate 09" },
-  { id: "10", label: "PLATE 10", src: "/images/portfolio/photography/photo-10.webp", alt: "Visual archive plate 10" },
-  { id: "11", label: "PLATE 11", src: "/images/portfolio/photography/photo-11.webp", alt: "Visual archive plate 11" },
-];
+import { ARCHIVE_PLATES as PLATES } from "@/lib/portfolio-data";
 
 export default function ArchivePage() {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -95,7 +75,7 @@ export default function ArchivePage() {
   const dotY = 50 + 34 * Math.sin((clock.angle * Math.PI) / 180);
 
   return (
-    <main className="h-[100dvh] w-screen overflow-hidden flex flex-col justify-between bg-[#14140f] text-[#f4f3ef]">
+    <main className="h-[100dvh] w-screen overflow-hidden flex flex-col justify-between bg-[#0f2736] text-[#f2ede0]">
       {/* Minimal upper top bar matching brandonyasin.com */}
       <header className="shrink-0 w-full px-4 md:px-6 pt-4 md:pt-5 flex items-start justify-between text-[10px] md:text-[11px] font-normal uppercase leading-[1.2] tracking-[0.04em]">
         {/* Far left stacked name */}
@@ -147,7 +127,7 @@ export default function ArchivePage() {
           </div>
           <svg
             viewBox="0 0 100 100"
-            className="w-9 h-9 md:w-10 md:h-10 shrink-0 text-[#f4f3ef]/75"
+            className="w-9 h-9 md:w-10 md:h-10 shrink-0 text-[#f2ede0]/75"
             aria-label={`Jakarta time ${clock.hh}:${clock.mm}`}
           >
             <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" strokeWidth="2.2" />
@@ -160,7 +140,7 @@ export default function ArchivePage() {
       {menuOpen && (
         <nav
           aria-label="Archive navigation"
-          className="fixed top-[68px] left-1/2 -translate-x-1/2 z-40 bg-[#14140f] border border-[#f4f3ef]/25 px-6 py-4 flex items-center gap-6 text-[11px] uppercase tracking-[0.06em]"
+          className="fixed top-[68px] left-1/2 -translate-x-1/2 z-40 bg-[#0f2736] border border-[#f2ede0]/25 px-6 py-4 flex items-center gap-6 text-[11px] uppercase tracking-[0.06em]"
         >
           <Link href="/" className="hover:opacity-60 transition-opacity">
             Portfolio
@@ -184,29 +164,22 @@ export default function ArchivePage() {
         className="w-full overflow-x-auto overflow-y-hidden flex items-end gap-[8px] px-0 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {PLATES.map((plate, index) => (
-          <figure
+          <button
             key={plate.id}
-            className="shrink-0 flex flex-col gap-2"
+            type="button"
+            onClick={() => setActiveIndex(index)}
+            aria-label={`Open archive photo ${plate.id} full screen`}
+            className="group relative shrink-0 block h-[56dvh] w-[72vw] sm:w-[40vw] md:w-[27vw] overflow-hidden bg-[#f2ede0]/5 text-left"
           >
-            <figcaption className="text-[10px] font-normal uppercase tracking-[0.05em] text-[#f4f3ef]/75 pl-0.5">
-              {plate.label}
-            </figcaption>
-            <button
-              type="button"
-              onClick={() => setActiveIndex(index)}
-              aria-label={`Open ${plate.label} full screen`}
-              className="group relative block h-[56dvh] w-[72vw] sm:w-[40vw] md:w-[27vw] overflow-hidden bg-[#f4f3ef]/5 text-left"
-            >
-              <Image
-                src={plate.src}
-                alt={plate.alt}
-                fill
-                unoptimized
-                priority={index < 4}
-                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-              />
-            </button>
-          </figure>
+            <Image
+              src={plate.src}
+              alt={plate.alt}
+              fill
+              unoptimized
+              priority={index < 4}
+              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+            />
+          </button>
         ))}
       </div>
 
@@ -215,21 +188,21 @@ export default function ArchivePage() {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={`${activePlate.label} full screen view`}
+          aria-label={`Archive photo ${activePlate.id} full screen view`}
           onClick={() => setActiveIndex(null)}
-          className="fixed inset-0 z-50 bg-[#14140f]/95 text-[#f4f3ef] p-5 md:p-10 flex flex-col justify-between"
+          className="fixed inset-0 z-50 bg-[#0f2736]/95 text-[#f2ede0] p-5 md:p-10 flex flex-col justify-between"
         >
           <div
             className="flex items-center justify-between text-[11px] font-normal uppercase tracking-[0.06em]"
             onClick={(e) => e.stopPropagation()}
           >
             <span className="tabular-nums">
-              {activePlate.label} / {String(PLATES.length).padStart(2, "0")}
+              {activePlate.id} / {String(PLATES.length).padStart(2, "0")}
             </span>
             <button
               type="button"
               onClick={() => setActiveIndex(null)}
-              className="min-h-[44px] px-4 border border-[#f4f3ef]/35 hover:bg-[#f4f3ef] hover:text-[#14140f] transition-colors"
+              className="min-h-[44px] px-4 border border-[#f2ede0]/35 hover:bg-[#f2ede0] hover:text-[#0f2736] transition-colors"
             >
               Close
             </button>
@@ -256,7 +229,7 @@ export default function ArchivePage() {
             <button
               type="button"
               onClick={() => stepLightbox(-1)}
-              className="min-h-[44px] px-4 border border-[#f4f3ef]/25 hover:border-[#f4f3ef] transition-colors"
+              className="min-h-[44px] px-4 border border-[#f2ede0]/25 hover:border-[#f2ede0] transition-colors"
             >
               &larr; Prev
             </button>
@@ -266,7 +239,7 @@ export default function ArchivePage() {
             <button
               type="button"
               onClick={() => stepLightbox(1)}
-              className="min-h-[44px] px-4 border border-[#f4f3ef]/25 hover:border-[#f4f3ef] transition-colors"
+              className="min-h-[44px] px-4 border border-[#f2ede0]/25 hover:border-[#f2ede0] transition-colors"
             >
               Next &rarr;
             </button>
