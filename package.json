@@ -3,25 +3,22 @@
   "version": "1.0.0",
   "private": true,
   "description": "Personal portfolio of Mokhamad Dwihardik Kusuma Putra (Dyko Putra) — Cloud Operations, IT Infrastructure & Web Engineer.",
-  "author": "JCodesMore",
+  "author": "Mokhamad Dwihardik Kusuma Putra (Dyko Putra)",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/JCodesMore/ai-website-cloner-template.git"
+    "url": "https://github.com/MDwihardikKPutra/Portfolio.git"
   },
-  "homepage": "https://github.com/JCodesMore/ai-website-cloner-template",
+  "homepage": "https://github.com/MDwihardikKPutra/Portfolio",
   "bugs": {
-    "url": "https://github.com/JCodesMore/ai-website-cloner-template/issues"
+    "url": "https://github.com/MDwihardikKPutra/Portfolio/issues"
   },
   "keywords": [
-    "claude-code",
-    "website-clone",
-    "reverse-engineering",
+    "portfolio",
     "nextjs",
-    "ai",
-    "template",
-    "tailwindcss",
-    "shadcn-ui"
+    "react",
+    "typescript",
+    "tailwindcss"
   ],
   "engines": {
     "node": ">=24"
