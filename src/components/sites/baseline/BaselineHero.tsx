@@ -381,17 +381,18 @@ export function BaselineHero() {
           {/* ================= VIEW 0: HOME + ABOUT MERGED (Zero Duplication) ================= */}
           <div aria-hidden={scene !== 0} className="contents">
             {/* Top-Left: Sea Photo (hero.webp) behind Headline & Bio */}
-            <section className={`${slotClass(scene === 0)} left-0 top-0 w-[32%] h-[50%] overflow-hidden bg-[#0f2736] px-7 py-6 flex flex-col justify-end`}>
+            <section className={`group ${slotClass(scene === 0)} left-0 top-0 w-[32%] h-[50%] overflow-hidden bg-[#0f2736] px-7 py-6 flex flex-col justify-end`}>
               <Image
                 src="/images/portfolio/hero.webp"
                 alt="M. Dwihardik Kusuma Putra overlooking the sea"
                 fill
                 priority
                 unoptimized
-                className="object-cover object-[22%_center]"
+                className="object-cover object-[22%_center] transition-transform duration-700 ease-out group-hover:scale-[1.05]"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2736]/85 via-[#0f2736]/40 to-[#0f2736]/15" />
-              <div className="relative z-10 space-y-2.5">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2736]/85 via-[#0f2736]/40 to-[#0f2736]/15 transition-opacity duration-300 group-hover:from-[#0f2736]/92" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[#b85c44] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-10" />
+              <div className="relative z-10 space-y-2.5 transition-transform duration-300 group-hover:-translate-y-0.5">
                 <h1 className="text-[clamp(24px,2.3vw,34px)] font-normal leading-[1.02] tracking-[-0.035em] text-[#f2ede0]/70">
                   Making things work,
                   <br />
@@ -408,7 +409,7 @@ export function BaselineHero() {
               <div className="space-y-3 text-[12px]">
                 <p className="text-[11px] text-[#0f2736]/55">Core Stack</p>
                 <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 leading-[1.4]">
-                  <div className="flex items-start gap-2">
+                  <div className="flex items-start gap-2 p-1.5 -m-1.5 hover:bg-[#0f2736]/[0.045] hover:translate-x-0.5 transition-all duration-200">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className="w-[15px] h-[15px] mt-0.5 shrink-0 text-[#b85c44]" aria-hidden="true">
                       <path d="M4.5 12h7.2a2.8 2.8 0 0 0 .3-5.58A3.8 3.8 0 0 0 4.8 5.2 2.9 2.9 0 0 0 4.5 12Z" strokeLinejoin="round" />
                     </svg>
@@ -417,7 +418,7 @@ export function BaselineHero() {
                       <p className="text-[#0f2736]/70">Tencent Cloud, TKE, TCOP, Grafana, APM, CLS SQL</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-2">
+                  <div className="flex items-start gap-2 p-1.5 -m-1.5 hover:bg-[#0f2736]/[0.045] hover:translate-x-0.5 transition-all duration-200">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className="w-[15px] h-[15px] mt-0.5 shrink-0 text-[#1b435c]" aria-hidden="true">
                       <rect x="2" y="2.5" width="12" height="4" rx="0.6" />
                       <rect x="2" y="9.5" width="12" height="4" rx="0.6" />
@@ -429,7 +430,7 @@ export function BaselineHero() {
                       <p className="text-[#0f2736]/70">Linux, TrueNAS, ZFS, Nextcloud, MikroTik, VLAN</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-2">
+                  <div className="flex items-start gap-2 p-1.5 -m-1.5 hover:bg-[#0f2736]/[0.045] hover:translate-x-0.5 transition-all duration-200">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className="w-[15px] h-[15px] mt-0.5 shrink-0 text-[#0f2736]" aria-hidden="true">
                       <path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3.5l-2 9" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -438,7 +439,7 @@ export function BaselineHero() {
                       <p className="text-[#0f2736]/70">Next.js, React, TypeScript, Laravel, Tailwind</p>
                     </div>
                   </div>
-                  <div className="flex items-start gap-2">
+                  <div className="flex items-start gap-2 p-1.5 -m-1.5 hover:bg-[#0f2736]/[0.045] hover:translate-x-0.5 transition-all duration-200">
                     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.35" className="w-[15px] h-[15px] mt-0.5 shrink-0 text-[#b85c44]" aria-hidden="true">
                       <path d="M8 1.8 13 3.8v3.9c0 3.2-2.1 5.6-5 6.5-2.9-.9-5-3.3-5-6.5V3.8L8 1.8Z" strokeLinejoin="round" />
                       <path d="m6 8 1.4 1.4L10.3 6.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -452,9 +453,17 @@ export function BaselineHero() {
 
                 <div className="pt-3.5 border-t border-[#0f2736]/15 space-y-2">
                   <p className="text-[11px] text-[#0f2736]/55">Full Tech Stack</p>
-                  <div className="text-[11.5px] leading-[1.7] text-[#0f2736]/80">
-                    {FULL_TECH_STACK.join(" · ")}
-                  </div>
+                  <dl className="space-y-1.5 text-[11px] leading-[1.45]">
+                    {FULL_TECH_STACK.map((row) => (
+                      <div
+                        key={row.group}
+                        className="grid grid-cols-[58px_1fr] gap-2 px-1.5 -mx-1.5 py-0.5 hover:bg-[#0f2736]/[0.04] transition-colors duration-150"
+                      >
+                        <dt className="text-[#b85c44] font-medium shrink-0">{row.group}</dt>
+                        <dd className="text-[#0f2736]/80">{row.items.join(" · ")}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2.5">
@@ -478,7 +487,7 @@ export function BaselineHero() {
 
             {/* Top-Center Brand Identity + Live Jakarta Clock */}
             <div className={`${slotClass(scene === 0)} left-[32%] top-0 w-[36%] h-[14%] px-4 flex flex-col items-center justify-center text-center gap-0.5`}>
-              <span className="text-[14px] font-medium tracking-[-0.02em] text-[#0f2736]">
+              <span className="text-[14px] font-medium tracking-[-0.02em] text-[#0f2736] hover:text-[#b85c44] transition-colors duration-200 cursor-default">
                 Dyko Putra
               </span>
               <span className="text-[11px] text-[#0f2736]/60">
@@ -497,7 +506,7 @@ export function BaselineHero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="p-1.5 hover:text-[#0f2736] hover:-translate-y-0.5 transition-all"
+                  className="p-1.5 hover:text-[#b85c44] hover:-translate-y-1 transition-all duration-200"
                 >
                   <UiIcon name="linkedin" className="w-[16px] h-[16px]" />
                 </a>
@@ -506,7 +515,7 @@ export function BaselineHero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="p-1.5 hover:text-[#0f2736] hover:-translate-y-0.5 transition-all"
+                  className="p-1.5 hover:text-[#b85c44] hover:-translate-y-1 transition-all duration-200"
                 >
                   <UiIcon name="github" className="w-[16px] h-[16px]" />
                 </a>
@@ -515,7 +524,7 @@ export function BaselineHero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="p-1.5 hover:text-[#0f2736] hover:-translate-y-0.5 transition-all"
+                  className="p-1.5 hover:text-[#b85c44] hover:-translate-y-1 transition-all duration-200"
                 >
                   <UiIcon name="whatsapp" className="w-[16px] h-[16px]" />
                 </a>
@@ -540,7 +549,7 @@ export function BaselineHero() {
 
             {/* Top-Right (0..78%): Work Experience — Current Role + Previous Role in ONE unified box */}
             <section className={`${slotClass(rightPanel === "default")} right-0 top-0 w-[32%] h-[78%] px-6 py-4 flex flex-col justify-between gap-2.5`}>
-              <div className="space-y-1.5">
+              <div className="space-y-1.5 pl-2 -ml-2 pr-1 py-1 -my-1 border-l-2 border-transparent hover:border-[#b85c44] hover:bg-[#0f2736]/[0.03] transition-all duration-200">
                 <div className="flex items-center justify-between text-[10.5px] text-[#0f2736]/55">
                   <span className="inline-flex items-center gap-1.5">
                     <UiIcon name="briefcase" className="w-[12.5px] h-[12.5px] text-[#b85c44]" />
@@ -563,25 +572,27 @@ export function BaselineHero() {
               </div>
 
               <div className="pt-3 border-t border-[#0f2736]/15 space-y-1.5">
-                <div className="flex items-center justify-between text-[10.5px] text-[#0f2736]/55">
-                  <span className="inline-flex items-center gap-1.5">
-                    <UiIcon name="briefcase" className="w-[12px] h-[12px] text-[#1b435c]" />
-                    <span>Previous Role</span>
-                  </span>
-                  <span>Apr 2025 - Jun 2026</span>
+                <div className="space-y-1.5 pl-2 -ml-2 pr-1 py-1 -my-1 border-l-2 border-transparent hover:border-[#1b435c] hover:bg-[#0f2736]/[0.03] transition-all duration-200">
+                  <div className="flex items-center justify-between text-[10.5px] text-[#0f2736]/55">
+                    <span className="inline-flex items-center gap-1.5">
+                      <UiIcon name="briefcase" className="w-[12px] h-[12px] text-[#1b435c]" />
+                      <span>Previous Role</span>
+                    </span>
+                    <span>Apr 2025 - Jun 2026</span>
+                  </div>
+                  <div className="space-y-0.5">
+                    <h2 className="text-[14.5px] font-medium tracking-[-0.02em] text-[#0f2736]">
+                      IT Staff &amp; Document Control
+                    </h2>
+                    <p className="text-[12px] text-[#0f2736]/80">PT Puri Ganesha Engineering</p>
+                  </div>
+                  <ul className="space-y-1 text-[11.5px] leading-[1.35] text-[#0f2736]/75">
+                    <li>&middot; TrueNAS Scale &amp; Nextcloud behind Cloudflare Zero Trust Tunnel</li>
+                    <li>&middot; Automated ZFS snapshots and Ubuntu 24.04 internal web apps</li>
+                    <li>&middot; MikroTik SNI QoS, VLAN isolation, and firewall hardening</li>
+                    <li>&middot; ESP32 biometric key cabinet with Google Sheets logging</li>
+                  </ul>
                 </div>
-                <div className="space-y-0.5">
-                  <h2 className="text-[14.5px] font-medium tracking-[-0.02em] text-[#0f2736]">
-                    IT Staff &amp; Document Control
-                  </h2>
-                  <p className="text-[12px] text-[#0f2736]/80">PT Puri Ganesha Engineering</p>
-                </div>
-                <ul className="space-y-1 text-[11.5px] leading-[1.35] text-[#0f2736]/75">
-                  <li>&middot; TrueNAS Scale &amp; Nextcloud behind Cloudflare Zero Trust Tunnel</li>
-                  <li>&middot; Automated ZFS snapshots and Ubuntu 24.04 internal web apps</li>
-                  <li>&middot; MikroTik SNI QoS, VLAN isolation, and firewall hardening</li>
-                  <li>&middot; ESP32 biometric key cabinet with Google Sheets logging</li>
-                </ul>
               </div>
 
               <div className="pt-3 border-t border-[#0f2736]/15 space-y-1.5">
@@ -590,7 +601,7 @@ export function BaselineHero() {
                   <button
                     type="button"
                     onClick={() => setRightPanel("log")}
-                    className="text-[#0f2736] hover:opacity-70 underline underline-offset-4"
+                    className="text-[#0f2736] hover:text-[#b85c44] underline underline-offset-4 transition-colors duration-150"
                   >
                     Open Log &rarr;
                   </button>
@@ -604,7 +615,7 @@ export function BaselineHero() {
                           setActiveJournal(journal.num);
                           setRightPanel("log");
                         }}
-                        className="w-full py-1 flex items-baseline justify-between gap-2 text-left hover:opacity-70 transition-opacity"
+                        className="w-full py-1.5 pl-0 pr-1 flex items-baseline justify-between gap-2 text-left border-l-2 border-transparent hover:border-[#b85c44] hover:bg-[#0f2736]/[0.05] hover:pl-2.5 transition-all duration-200"
                       >
                         <span className="text-[11px] text-[#0f2736] truncate">
                           <span className="text-[#0f2736]/45 tabular-nums mr-1.5">{journal.num}</span>
@@ -625,7 +636,7 @@ export function BaselineHero() {
                   <button
                     type="button"
                     onClick={() => setRightPanel("projects")}
-                    className="text-[#0f2736] hover:opacity-70 underline underline-offset-4"
+                    className="text-[#0f2736] hover:text-[#b85c44] underline underline-offset-4 transition-colors duration-150"
                   >
                     All {PROJECTS.length} &rarr;
                   </button>
@@ -644,11 +655,12 @@ export function BaselineHero() {
                         alt={`${archi.name} preview`}
                         fill
                         unoptimized
-                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.06]"
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2736]/85 via-[#0f2736]/15 to-transparent" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2736]/85 via-[#0f2736]/15 to-transparent transition-opacity duration-300 group-hover:from-[#0f2736]/92" />
+                      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-[#b85c44] origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out z-10" />
                       <div className="absolute inset-x-0 bottom-0 px-4 py-3 flex items-end justify-between gap-2 text-left">
-                        <div className="min-w-0">
+                        <div className="min-w-0 transition-transform duration-300 group-hover:translate-x-1">
                           <p className="text-[13px] font-medium tracking-[-0.015em] text-[#f2ede0] truncate">
                             {archi.name}
                           </p>
@@ -656,7 +668,7 @@ export function BaselineHero() {
                             {archi.tag}
                           </p>
                         </div>
-                        <ArrowUpRight className="w-3 h-3 shrink-0 text-[#f2ede0]/85 mb-0.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5 shrink-0 text-[#f2ede0]/85 mb-0.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#e87a5e]" />
                       </div>
                     </a>
                   );
@@ -665,7 +677,7 @@ export function BaselineHero() {
             </section>
 
             {/* Bottom-Right (78..100%): Education & Location */}
-            <section className={`${slotClass(scene === 0 && rightPanel === "default")} right-0 top-[78%] w-[32%] h-[22%] px-7 py-5 flex flex-col justify-start gap-2`}>
+            <section className={`${slotClass(scene === 0 && rightPanel === "default")} right-0 top-[78%] w-[32%] h-[22%] px-7 py-5 flex flex-col justify-start gap-2 hover:bg-[#0f2736]/[0.025] transition-colors duration-200`}>
               <div className="flex items-center justify-between text-[11px] text-[#0f2736]/55">
                 <span className="inline-flex items-center gap-1.5">
                   <UiIcon name="cap" className="w-[13px] h-[13px] text-[#1b435c]" />
@@ -705,7 +717,7 @@ export function BaselineHero() {
                         <button
                           type="button"
                           onClick={() => setRightPanel("default")}
-                          className="font-medium text-[#0f2736] underline underline-offset-4 hover:opacity-70"
+                          className="font-medium text-[#0f2736] underline underline-offset-4 hover:text-[#b85c44] transition-colors duration-150"
                         >
                           &larr; Back
                         </button>
@@ -788,7 +800,7 @@ export function BaselineHero() {
                 <button
                   type="button"
                   onClick={() => setRightPanel("default")}
-                  className="font-medium text-[#0f2736] underline underline-offset-4 hover:opacity-70"
+                  className="font-medium text-[#0f2736] underline underline-offset-4 hover:text-[#b85c44] transition-colors duration-150"
                 >
                   &larr; Back
                 </button>
@@ -805,15 +817,18 @@ export function BaselineHero() {
                         alt={`${project.name} preview`}
                         fill
                         unoptimized
-                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                        className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.07]"
                       />
-                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2736]/85 via-transparent to-transparent" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0f2736]/85 via-transparent to-transparent transition-opacity duration-300 group-hover:from-[#0f2736]/92" />
+                      <div className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-transparent group-hover:ring-[#b85c44] transition-all duration-200 z-10" />
                       <div className="absolute inset-x-0 bottom-0 p-2 flex items-end justify-between gap-1 text-left">
-                        <div className="min-w-0">
+                        <div className="min-w-0 transition-transform duration-300 group-hover:translate-x-0.5">
                           <p className="text-[11px] font-medium text-[#f2ede0] truncate">{project.name}</p>
                           <p className="text-[9.5px] text-[#f2ede0]/75 truncate">{project.tag}</p>
                         </div>
-                        {project.href && <ArrowUpRight className="w-2.5 h-2.5 shrink-0 text-[#f2ede0]/85 mb-0.5" />}
+                        {project.href && (
+                          <ArrowUpRight className="w-3 h-3 shrink-0 text-[#f2ede0]/85 mb-0.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#e87a5e]" />
+                        )}
                       </div>
                     </div>
                   );
@@ -834,7 +849,7 @@ export function BaselineHero() {
                 <button
                   type="button"
                   onClick={() => setRightPanel("default")}
-                  className="font-medium text-[#0f2736] underline underline-offset-4 hover:opacity-70"
+                  className="font-medium text-[#0f2736] underline underline-offset-4 hover:text-[#b85c44] transition-colors duration-150"
                 >
                   &larr; Back
                 </button>
@@ -858,8 +873,9 @@ export function BaselineHero() {
                       alt={plate.alt}
                       fill
                       unoptimized
-                      className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                      className="object-cover object-center brightness-[0.94] transition-all duration-500 ease-out group-hover:scale-[1.07] group-hover:brightness-100"
                     />
+                    <div className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-transparent group-hover:ring-[#b85c44] transition-all duration-200 z-10" />
                   </button>
                 ))}
               </div>
@@ -1036,9 +1052,14 @@ export function BaselineHero() {
               {/* Mobile Full Tech Stack */}
               <div className="space-y-2 pt-3 border-t border-[#0f2736]/15">
                 <p className="text-[11px] text-[#0f2736]/55">Full Tech Stack</p>
-                <p className="text-[12px] leading-[1.7] text-[#0f2736]/80">
-                  {FULL_TECH_STACK.join(" · ")}
-                </p>
+                <dl className="space-y-1.5 text-[11.5px] leading-[1.5]">
+                  {FULL_TECH_STACK.map((row) => (
+                    <div key={row.group} className="grid grid-cols-[64px_1fr] gap-2">
+                      <dt className="text-[#b85c44] font-medium">{row.group}</dt>
+                      <dd className="text-[#0f2736]/80">{row.items.join(" · ")}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
 
               {/* Mobile Social Icons */}

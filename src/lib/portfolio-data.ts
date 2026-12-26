@@ -66,38 +66,23 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
-export const FULL_TECH_STACK = [
-  "Tencent Cloud",
-  "TKE",
-  "TCOP",
-  "Grafana",
-  "APM",
-  "CLS SQL",
-  "Linux",
-  "Ubuntu 24.04",
-  "Docker",
-  "Nginx",
-  "aaPanel",
-  "TrueNAS Scale",
-  "ZFS",
-  "Nextcloud",
-  "Cloudflare Zero Trust",
-  "MikroTik",
-  "VLAN",
-  "SNI QoS",
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Tailwind CSS",
-  "Vite",
-  "Laravel 11",
-  "PHP",
-  "REST API",
-  "MySQL",
-  "PostgreSQL",
-  "Git",
-  "SSH",
-  "ESP32",
+export const FULL_TECH_STACK: { group: string; items: string[] }[] = [
+  {
+    group: "Cloud",
+    items: ["Tencent Cloud", "TKE", "TCOP", "Grafana", "APM", "CLS SQL"],
+  },
+  {
+    group: "Infra",
+    items: ["Linux", "Ubuntu 24.04", "Docker", "Nginx", "aaPanel", "TrueNAS Scale", "ZFS", "Nextcloud"],
+  },
+  {
+    group: "Network",
+    items: ["Cloudflare Zero Trust", "MikroTik", "VLAN", "SNI QoS", "SSH", "ESP32"],
+  },
+  {
+    group: "Web & DB",
+    items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vite", "Laravel 11", "PHP", "REST API", "MySQL", "PostgreSQL", "Git"],
+  },
 ];
 
 export const JOURNALS = [
