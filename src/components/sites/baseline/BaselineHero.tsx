@@ -17,24 +17,32 @@ import { IsometricSceneEmblem } from "./IsometricSceneEmblem";
 const SECTIONS: {
   idx: SceneIndex;
   label: string;
-  rightX: number;
-  rightY: number;
+  leftPct: number;
+  rightPct: number;
+  topPct: number;
+  bottomPct: number;
+  fullHoriz: boolean;
+  vertBottomPct: number;
+  leftSplitPct: number | null;
+  rightSplitPct: number | null;
 }[] = [
-  { idx: 0, label: "Home", rightX: 64, rightY: 46 },
-  { idx: 1, label: "About", rightX: 52, rightY: 32 },
-  { idx: 2, label: "Projects", rightX: 50, rightY: 22 },
-  { idx: 3, label: "Log", rightX: 46, rightY: 24 },
-  { idx: 4, label: "Archive", rightX: 30, rightY: 22 },
-  { idx: 5, label: "Process", rightX: 38, rightY: 28 },
-  { idx: 6, label: "Contact", rightX: 56, rightY: 42 },
+  { idx: 0, label: "Home", leftPct: 32, rightPct: 68, topPct: 14, bottomPct: 86, fullHoriz: false, vertBottomPct: 100, leftSplitPct: 54, rightSplitPct: 30 },
+  { idx: 1, label: "About", leftPct: 32, rightPct: 68, topPct: 20, bottomPct: 79, fullHoriz: true, vertBottomPct: 100, leftSplitPct: null, rightSplitPct: null },
+  { idx: 2, label: "Projects", leftPct: 32, rightPct: 68, topPct: 14, bottomPct: 86, fullHoriz: false, vertBottomPct: 100, leftSplitPct: null, rightSplitPct: null },
+  { idx: 3, label: "Log", leftPct: 32, rightPct: 68, topPct: 18, bottomPct: 86, fullHoriz: false, vertBottomPct: 100, leftSplitPct: 20, rightSplitPct: null },
+  { idx: 4, label: "Archive", leftPct: 31, rightPct: 69, topPct: 18, bottomPct: 79, fullHoriz: true, vertBottomPct: 79, leftSplitPct: null, rightSplitPct: null },
+  { idx: 5, label: "Process", leftPct: 32, rightPct: 68, topPct: 14, bottomPct: 86, fullHoriz: false, vertBottomPct: 100, leftSplitPct: 50, rightSplitPct: 74 },
+  { idx: 6, label: "Contact", leftPct: 32, rightPct: 68, topPct: 14, bottomPct: 86, fullHoriz: false, vertBottomPct: 100, leftSplitPct: 50, rightSplitPct: 50 },
 ];
 
-const PANE_TRANSITION =
+const GUIDE_TRANSITION =
   "transition-all duration-[650ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
-function paneLayer(active: boolean) {
-  return `absolute inset-0 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-opacity duration-300 ease-out ${
-    active ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+function slotClass(active: boolean) {
+  return `absolute overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden transition-all duration-300 ease-out ${
+    active
+      ? "opacity-100 translate-y-0 pointer-events-auto"
+      : "opacity-0 translate-y-1.5 pointer-events-none"
   }`;
 }
 
@@ -146,11 +154,11 @@ export function BaselineHero() {
         style={{ width: `${((scene + 1) / SECTIONS.length) * 100}%` }}
       />
 
-      {/* DESKTOP STUDIO: Single flush top bar + 100% STILL Left Box (PC + isometric switches together) + Right 2D gliding stage */}
+      {/* DESKTOP STUDIO: Centered still computer surrounded by varied Left/Right/Top/Bottom data cards */}
       <div className="hidden md:flex flex-col w-full h-full overflow-hidden">
-        {/* SINGLE FULL-WIDTH HEADER BAR — guarantees zero stepped horizontal border line */}
-        <div className="w-full h-[56px] shrink-0 border-b border-[#0f2736]/20 flex">
-          <div className="w-[40%] shrink-0 px-[24px] border-r border-[#0f2736]/20 flex items-center justify-between gap-4">
+        {/* TOP FULL-WIDTH HEADER BAR */}
+        <header className="w-full h-[52px] px-6 shrink-0 border-b border-[#0f2736]/20 flex items-center justify-between gap-4">
+          <div className="flex items-baseline gap-3 min-w-0">
             <button
               type="button"
               onClick={() => goTo(0)}
@@ -159,46 +167,128 @@ export function BaselineHero() {
             >
               Dyko Putra
             </button>
-            <span className="text-[11px] text-[#0f2736]/60 truncate">
+            <span className="hidden lg:inline text-[11px] text-[#0f2736]/55 truncate">
               Cloud Operations &amp; Web Engineer
             </span>
           </div>
 
-          <header className="flex-1 min-w-0 px-[28px] flex items-center justify-between gap-4">
-            <nav aria-label="Primary" className="flex items-center gap-x-4 lg:gap-x-5 text-[12px] lg:text-[13px]">
-              {SECTIONS.map((item) => {
-                const active = scene === item.idx;
-                return (
-                  <button
-                    key={item.label}
-                    type="button"
-                    onClick={() => goTo(item.idx)}
-                    aria-current={active ? "page" : undefined}
-                    className={`font-medium tracking-[-0.02em] whitespace-nowrap transition-opacity ${
-                      active ? "opacity-100 underline underline-offset-4" : "opacity-55 hover:opacity-100"
-                    }`}
-                  >
-                    {item.label}
-                  </button>
-                );
-              })}
-            </nav>
+          <nav aria-label="Primary" className="flex items-center gap-x-4 lg:gap-x-5 text-[12px] lg:text-[13px]">
+            {SECTIONS.map((item) => {
+              const active = scene === item.idx;
+              return (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => goTo(item.idx)}
+                  aria-current={active ? "page" : undefined}
+                  className={`font-medium tracking-[-0.02em] whitespace-nowrap transition-opacity ${
+                    active ? "opacity-100 underline underline-offset-4" : "opacity-55 hover:opacity-100"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
+          </nav>
 
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden xl:inline text-[11px] text-[#0f2736]/55 tabular-nums">
+              0{scene + 1} / 07
+            </span>
             <button
               type="button"
               onClick={() => setContactOpen(true)}
-              className="h-[30px] px-3.5 inline-flex items-center bg-[#0f2736] text-[#f2ede0] border-2 border-[#0f2736] text-[12px] tracking-[-0.02em] ink-press shrink-0"
+              className="h-[30px] px-3.5 inline-flex items-center bg-[#0f2736] text-[#f2ede0] border-2 border-[#0f2736] text-[12px] tracking-[-0.02em] ink-press"
             >
               Let&apos;s Talk
             </button>
-          </header>
-        </div>
+          </div>
+        </header>
 
-        {/* MAIN 2-COLUMN BODY */}
-        <div className="flex-1 min-h-0 flex w-full overflow-hidden">
-          {/* ================= LEFT 100% STILL SINGLE BOX: CRT + PC + 75% KEYBOARD + ISOMETRIC MACROPAD ================= */}
-          <aside className="relative w-[40%] shrink-0 h-full border-r border-[#0f2736]/20 px-6 py-4 flex flex-col items-center justify-center gap-3 overflow-hidden">
-            <div className="w-full max-w-[440px] xl:max-w-[490px]">
+        {/* CENTERED COMPUTER CANVAS WITH SURROUNDING SCATTERED ZONES */}
+        <main className="relative flex-1 min-h-0 w-full overflow-hidden">
+          {/* Two vertical guidelines flanking the centered computer */}
+          <div
+            aria-hidden="true"
+            style={{ left: `${currentSection.leftPct}%`, height: `${currentSection.vertBottomPct}%` }}
+            className={`pointer-events-none absolute top-0 w-px bg-[#0f2736]/15 z-10 ${GUIDE_TRANSITION}`}
+          />
+          <div
+            aria-hidden="true"
+            style={{ left: `${currentSection.rightPct}%`, height: `${currentSection.vertBottomPct}%` }}
+            className={`pointer-events-none absolute top-0 w-px bg-[#0f2736]/15 z-10 ${GUIDE_TRANSITION}`}
+          />
+
+          {/* Top & Bottom horizontal lines (span full width only when all 3 columns share that split) */}
+          <div
+            aria-hidden="true"
+            style={{
+              top: `${currentSection.topPct}%`,
+              left: currentSection.fullHoriz ? "0%" : `${currentSection.leftPct}%`,
+              right: currentSection.fullHoriz ? "0%" : `${100 - currentSection.rightPct}%`,
+            }}
+            className={`pointer-events-none absolute h-px bg-[#0f2736]/15 z-10 ${GUIDE_TRANSITION}`}
+          />
+          <div
+            aria-hidden="true"
+            style={{
+              top: `${currentSection.bottomPct}%`,
+              left: currentSection.fullHoriz ? "0%" : `${currentSection.leftPct}%`,
+              right: currentSection.fullHoriz ? "0%" : `${100 - currentSection.rightPct}%`,
+            }}
+            className={`pointer-events-none absolute h-px bg-[#0f2736]/15 z-10 ${GUIDE_TRANSITION}`}
+          />
+
+          {/* Per-wing gliding horizontal dividers (never cut across adjacent boxes) */}
+          {currentSection.leftSplitPct !== null && (
+            <div
+              aria-hidden="true"
+              style={{ top: `${currentSection.leftSplitPct}%`, width: `${currentSection.leftPct}%` }}
+              className={`pointer-events-none absolute left-0 h-px bg-[#0f2736]/15 z-10 ${GUIDE_TRANSITION}`}
+            />
+          )}
+          {currentSection.rightSplitPct !== null && (
+            <div
+              aria-hidden="true"
+              style={{
+                top: `${currentSection.rightSplitPct}%`,
+                left: `${currentSection.rightPct}%`,
+                right: 0,
+              }}
+              className={`pointer-events-none absolute h-px bg-[#0f2736]/15 z-10 ${GUIDE_TRANSITION}`}
+            />
+          )}
+
+          {/* Crosshair '+' markers at real line intersections */}
+          {[
+            { x: currentSection.leftPct, y: currentSection.topPct },
+            { x: currentSection.rightPct, y: currentSection.topPct },
+            { x: currentSection.leftPct, y: currentSection.bottomPct },
+            { x: currentSection.rightPct, y: currentSection.bottomPct },
+            ...(currentSection.leftSplitPct !== null
+              ? [{ x: currentSection.leftPct, y: currentSection.leftSplitPct }]
+              : []),
+            ...(currentSection.rightSplitPct !== null
+              ? [{ x: currentSection.rightPct, y: currentSection.rightSplitPct }]
+              : []),
+          ].map((pt, i) => (
+            <svg
+              key={i}
+              aria-hidden="true"
+              viewBox="0 0 15 15"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              style={{ left: `${pt.x}%`, top: `${pt.y}%` }}
+              className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 z-20 w-[15px] h-[15px] text-[#0f2736]/55 ${GUIDE_TRANSITION}`}
+            >
+              <path d="M7.5 1.5v12M1.5 7.5h12" />
+            </svg>
+          ))}
+
+          {/* ================= CENTER STILL COMPUTER HUB (NEVER MOVES) ================= */}
+          <div className="pointer-events-none absolute inset-x-[32%] top-[18%] bottom-[20%] z-20 flex flex-col items-center justify-center px-3">
+            <div className="pointer-events-auto w-full flex flex-col items-center gap-1.5">
               <IsometricVisual
                 active={activePlateIdx === null && !contactOpen}
                 sectionLabel={scene === 0 ? "hello." : activeLabel}
@@ -207,13 +297,8 @@ export function BaselineHero() {
                 talkOpen={contactOpen}
                 onOpenTalk={() => setContactOpen(true)}
               />
-            </div>
-
-            <div className="w-full max-w-[440px] xl:max-w-[490px] flex items-center justify-between text-[11px] text-[#0f2736]/60 px-1">
-              <span className="truncate tabular-nums">
-                Jakarta, Indonesia &middot; Alt+1..8 &middot; 0{scene + 1}/07
-              </span>
-              <div className="flex items-center gap-3 shrink-0">
+              <div className="flex items-center justify-center gap-4 text-[10.5px] text-[#0f2736]/55">
+                <span className="tabular-nums">Jakarta, Indonesia &middot; Alt+1..8</span>
                 <a href={`mailto:${CONTACT.email}`} className="hover:text-[#0f2736] inline-flex items-center gap-1">
                   <span>Email</span>
                   <ArrowUpRight />
@@ -229,545 +314,519 @@ export function BaselineHero() {
                 </a>
               </div>
             </div>
-          </aside>
+          </div>
 
-          {/* ================= RIGHT 4-QUADRANT 2D GLIDING STAGE ================= */}
-          <main className="relative flex-1 min-w-0 h-full flex flex-col overflow-hidden">
-            {/* Crosshair '+' gliding smoothly at exact (rightX%, rightY%) intersection */}
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 17 17"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.25"
-              style={{ left: `${currentSection.rightX}%`, top: `${currentSection.rightY}%` }}
-              className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 z-30 w-[17px] h-[17px] text-[#0f2736]/65 ${PANE_TRANSITION}`}
-            >
-              <path d="M8.5 1.5v14M1.5 8.5h14" />
-            </svg>
-
-            {/* ================= TOP ROW (HEIGHT GLIDES) ================= */}
-            <div
-              style={{ height: `${currentSection.rightY}%` }}
-              className={`relative w-full shrink-0 border-b border-[#0f2736]/20 flex overflow-hidden ${PANE_TRANSITION}`}
-            >
-              {/* TOP-LEFT QUADRANT (WIDTH GLIDES) */}
-              <div
-                style={{ width: `${currentSection.rightX}%` }}
-                className={`relative h-full shrink-0 border-r border-[#0f2736]/20 overflow-hidden ${PANE_TRANSITION}`}
-              >
-                {/* TL 0: HOME */}
-                <section aria-hidden={scene !== 0} className={`${paneLayer(scene === 0)} px-7 py-5 flex flex-col justify-between gap-3`}>
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <button
-                      type="button"
-                      onClick={() => goTo(2)}
-                      className="h-[34px] px-3.5 inline-flex items-center bg-[#0f2736] text-[#f2ede0] border-2 border-[#0f2736] text-[12px] tracking-[-0.02em] ink-press"
-                    >
-                      View selected projects
-                    </button>
-                    <a
-                      href={`mailto:${CONTACT.email}`}
-                      className="h-[34px] px-3.5 inline-flex items-center gap-1.5 bg-[#f2ede0] text-[#0f2736] border-2 border-[#0f2736] text-[12px] tracking-[-0.02em] ink-press"
-                    >
-                      <span>Send an email</span>
-                      <ArrowUpRight />
-                    </a>
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <h1 className="text-[clamp(24px,2.5vw,38px)] font-normal leading-[0.98] tracking-[-0.035em] text-[#0f2736]/55">
-                      Making things work,
-                      <br />
-                      <span className="text-[#0f2736]">then making them matter.</span>
-                    </h1>
-                    <p className="text-[12.5px] leading-[1.4] text-[#0f2736]/75 max-w-[44ch]">
-                      Mokhamad Dwihardik Kusuma Putra (Dyko). Cloud Operations, IT Infrastructure, and Web Engineer in Jakarta.
-                    </p>
-                  </div>
-                </section>
-
-                {/* TL 1: ABOUT */}
-                <section aria-hidden={scene !== 1} className={`${paneLayer(scene === 1)} px-7 py-5 flex items-center`}>
-                  <h2 className="text-[clamp(20px,2.1vw,30px)] font-normal leading-[1.08] tracking-[-0.03em] text-[#0f2736]/55">
-                    Keeping infrastructure steady,{" "}
-                    <span className="text-[#0f2736]">and building the tools on top.</span>
-                  </h2>
-                </section>
-
-                {/* TL 2: PROJECTS */}
-                <section aria-hidden={scene !== 2} className={`${paneLayer(scene === 2)} px-7 py-4 flex items-center`}>
-                  <h2 className="text-[clamp(20px,2vw,28px)] font-normal tracking-[-0.03em] text-[#0f2736]/55">
-                    Selected work.{" "}
-                    <span className="text-[#0f2736]">Web &amp; systems.</span>
-                  </h2>
-                </section>
-
-                {/* TL 3: LOG */}
-                <section aria-hidden={scene !== 3} className={`${paneLayer(scene === 3)} px-7 py-4 flex items-center`}>
-                  <h2 className="text-[clamp(20px,2vw,28px)] font-normal tracking-[-0.03em] text-[#0f2736]/55">
-                    Engineering log.{" "}
-                    <span className="text-[#0f2736]">Field notes.</span>
-                  </h2>
-                </section>
-
-                {/* TL 4: ARCHIVE */}
-                <section aria-hidden={scene !== 4} className={`${paneLayer(scene === 4)} px-6 py-4 flex items-center`}>
-                  <h2 className="text-[clamp(18px,1.8vw,24px)] font-normal tracking-[-0.03em] text-[#0f2736]/55">
-                    Visual archive.
-                  </h2>
-                </section>
-
-                {/* TL 5: PROCESS */}
-                <section aria-hidden={scene !== 5} className={`${paneLayer(scene === 5)} px-7 py-4 flex items-center`}>
-                  <h2 className="text-[clamp(20px,2.1vw,28px)] font-normal leading-[1.06] tracking-[-0.03em] text-[#0f2736]/55">
-                    Three steps.
-                  </h2>
-                </section>
-
-                {/* TL 6: CONTACT */}
-                <section aria-hidden={scene !== 6} className={`${paneLayer(scene === 6)} px-7 py-6 flex items-center`}>
-                  <h2 className="text-[clamp(22px,2.5vw,34px)] font-normal leading-[1.04] tracking-[-0.035em] text-[#0f2736]/55">
-                    Making things work,{" "}
-                    <span className="text-[#0f2736]">then making them matter.</span>
-                  </h2>
-                </section>
+          {/* ================= VIEW 0: HOME (Diagonal Top-Left + Bottom-Left + Top-Right + Bottom-Right Photo) ================= */}
+          <div aria-hidden={scene !== 0} className="contents">
+            {/* Top-Left: Headline & Bio */}
+            <section className={`${slotClass(scene === 0)} left-0 top-0 w-[32%] h-[54%] px-7 py-6 flex flex-col justify-between`}>
+              <span className="text-[11px] text-[#0f2736]/55 tabular-nums">01 / 07 &middot; Overview</span>
+              <div className="space-y-2.5">
+                <h1 className="text-[clamp(24px,2.4vw,36px)] font-normal leading-[0.98] tracking-[-0.035em] text-[#0f2736]/55">
+                  Making things work,
+                  <br />
+                  <span className="text-[#0f2736]">then making them matter.</span>
+                </h1>
+                <p className="text-[12.5px] leading-[1.45] text-[#0f2736]/75 max-w-[36ch]">
+                  Mokhamad Dwihardik Kusuma Putra (Dyko). Cloud Operations, IT Infrastructure, and Web Engineer in Jakarta.
+                </p>
               </div>
+            </section>
 
-              {/* TOP-RIGHT QUADRANT (FLEX-1) */}
-              <div className="relative flex-1 min-w-0 h-full overflow-hidden">
-                {/* TR 0: HOME */}
-                <section aria-hidden={scene !== 0} className={`${paneLayer(scene === 0)} px-6 py-5 flex flex-col justify-between text-[12px]`}>
-                  <div className="flex items-center justify-between text-[#0f2736]/60">
-                    <span>Index</span>
-                    <span className="tabular-nums">01 / 07</span>
-                  </div>
-                  <div className="space-y-1">
-                    <p className="text-[#0f2736] font-medium">Current Role</p>
-                    <p className="text-[#0f2736]/75 leading-relaxed">
-                      L1 Technical Support / Cloud Ops at PT XLSMART
-                    </p>
-                  </div>
-                  <p className="text-[11px] text-[#0f2736]/60">
-                    Type on the keyboard or pick an isometric object &larr;
-                  </p>
-                </section>
-
-                {/* TR 1: ABOUT */}
-                <section aria-hidden={scene !== 1} className={`${paneLayer(scene === 1)} px-6 py-4 flex items-center justify-between gap-4`}>
-                  <div className="space-y-1 min-w-0">
-                    <p className="text-[11px] text-[#0f2736]/60">Education</p>
-                    <p className="text-[13px] font-medium text-[#0f2736]">
-                      D4 Informatics Engineering
-                    </p>
-                    <p className="text-[12px] text-[#0f2736]/70">
-                      Politeknik Negeri Malang (2020–2024) · Deep Learning CBIR
-                    </p>
-                  </div>
-                  <div className="relative w-[72px] xl:w-[82px] aspect-square shrink-0 overflow-hidden border-2 border-[#0f2736] bg-[#0f2736]/5 shadow-[3px_3px_0_#0f2736]">
-                    <Image
-                      src="/images/portfolio/profile.webp"
-                      alt="Dyko Putra portrait"
-                      fill
-                      unoptimized
-                      className="object-cover object-center"
-                    />
-                  </div>
-                </section>
-
-                {/* TR 2: PROJECTS */}
-                <section aria-hidden={scene !== 2} className={`${paneLayer(scene === 2)} px-6 py-4 flex items-center justify-between gap-3`}>
-                  <p className="text-[12.5px] text-[#0f2736]/75">
-                    8 shipped apps &amp; internal platforms
-                  </p>
-                  <span className="text-[11.5px] text-[#0f2736]/60 shrink-0 tabular-nums">
-                    03 / 07
-                  </span>
-                </section>
-
-                {/* TR 3: LOG */}
-                <section aria-hidden={scene !== 3} className={`${paneLayer(scene === 3)} px-6 py-4 flex items-center justify-between gap-3`}>
-                  <p className="text-[12.5px] text-[#0f2736]/75">
-                    Click an entry below to inspect notes
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => goTo(4)}
-                    className="text-[12px] font-medium text-[#0f2736] underline underline-offset-4 hover:opacity-70 shrink-0"
-                  >
-                    Visual Archive &rarr;
-                  </button>
-                </section>
-
-                {/* TR 4: ARCHIVE */}
-                <section aria-hidden={scene !== 4} className={`${paneLayer(scene === 4)} px-6 py-4 flex items-center justify-between gap-4`}>
-                  <span className="text-[14px] text-[#0f2736]/75">
-                    Eleven frames · Full color filmstrip
-                  </span>
-                  <div className="flex items-center gap-2 text-[12px] text-[#0f2736] shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => archiveTrackRef.current?.scrollBy({ left: -340, behavior: "smooth" })}
-                      aria-label="Scroll archive left"
-                      className="min-w-[34px] min-h-[34px] border-2 border-[#0f2736] bg-[#f2ede0] text-[#0f2736] ink-press"
-                    >
-                      &larr;
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => archiveTrackRef.current?.scrollBy({ left: 340, behavior: "smooth" })}
-                      aria-label="Scroll archive right"
-                      className="min-w-[34px] min-h-[34px] border-2 border-[#0f2736] bg-[#f2ede0] text-[#0f2736] ink-press"
-                    >
-                      &rarr;
-                    </button>
-                  </div>
-                </section>
-
-                {/* TR 5: PROCESS */}
-                <section aria-hidden={scene !== 5} className={`${paneLayer(scene === 5)} px-6 py-4 flex items-center`}>
-                  <p className="text-[clamp(18px,2vw,26px)] font-normal tracking-[-0.025em] text-[#0f2736]">
-                    Clear from alert to handover.
-                  </p>
-                </section>
-
-                {/* TR 6: CONTACT */}
-                <section aria-hidden={scene !== 6} className={`${paneLayer(scene === 6)} px-6 py-6 flex flex-col justify-between gap-3`}>
-                  <span className="text-[11px] text-[#0f2736]/60">Direct Email</span>
-                  <a
-                    href={`mailto:${CONTACT.email}`}
-                    className="inline-block text-[clamp(16px,1.7vw,22px)] font-medium tracking-[-0.02em] text-[#0f2736] underline underline-offset-4 hover:opacity-75 break-all"
-                  >
-                    {CONTACT.email}
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setContactOpen(true)}
-                    className="self-start h-[32px] px-3.5 bg-[#b85c44] text-[#f2ede0] border-2 border-[#0f2736] text-[12px] ink-press"
-                  >
-                    Open Quick Contact
-                  </button>
-                </section>
+            {/* Bottom-Left: CTAs */}
+            <section className={`${slotClass(scene === 0)} left-0 top-[54%] w-[32%] h-[46%] px-7 py-6 flex flex-col justify-between`}>
+              <div className="space-y-2 text-[12.5px]">
+                <p className="text-[#0f2736]/55">Core Stack</p>
+                <p className="text-[#0f2736]/85 leading-relaxed">
+                  Tencent Cloud &amp; TKE &middot; Next.js &amp; Laravel &middot; MikroTik &amp; Linux
+                </p>
               </div>
-            </div>
-
-            {/* ================= BOTTOM ROW (FLEX-1) ================= */}
-            <div className="relative w-full flex-1 min-h-0 flex overflow-hidden">
-              {/* BOTTOM-LEFT QUADRANT (WIDTH GLIDES IN SYNC WITH TOP-LEFT!) */}
-              <div
-                style={{ width: `${currentSection.rightX}%` }}
-                className={`relative h-full shrink-0 border-r border-[#0f2736]/20 overflow-hidden ${PANE_TRANSITION}`}
-              >
-                {/* BL 0: HOME */}
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
-                  aria-hidden={scene !== 0}
-                  onClick={() => goTo(1)}
-                  className={`group ${paneLayer(scene === 0)} overflow-hidden bg-[#0f2736] flex flex-col items-start justify-end p-5 text-left`}
+                  onClick={() => goTo(2)}
+                  className="h-[36px] px-4 inline-flex items-center bg-[#0f2736] text-[#f2ede0] border-2 border-[#0f2736] text-[12px] tracking-[-0.02em] ink-press"
                 >
-                  <Image
-                    src="/images/portfolio/hero.webp"
-                    alt="M. Dwihardik Kusuma Putra overlooking the sea"
-                    fill
-                    priority
-                    unoptimized
-                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0f2736]/80 via-[#0f2736]/20 to-transparent" />
-                  <span className="relative z-10 text-[13px] tracking-[-0.02em] text-[#f2ede0]">
-                    M. Dwihardik Kusuma Putra
-                  </span>
-                  <span className="relative z-10 text-[11px] text-[#f2ede0]/80">
-                    Enter About &rarr;
-                  </span>
+                  View selected projects
                 </button>
-
-                {/* BL 1: ABOUT */}
-                <section aria-hidden={scene !== 1} className={`${paneLayer(scene === 1)} px-7 py-5 flex flex-col justify-between gap-4`}>
-                  <div className="space-y-1.5">
-                    <p className="text-[11px] text-[#0f2736]/60">Jun 2026 - Present</p>
-                    <h3 className="text-[17px] font-normal tracking-[-0.02em] text-[#0f2736]">
-                      L1 Technical Support / Cloud Operations
-                    </h3>
-                    <p className="text-[12.5px] text-[#0f2736]/80">PT XLSMART Telecom Sejahtera Tbk</p>
-                    <p className="text-[13px] leading-[1.55] text-[#0f2736]/65">
-                      Monitoring Tencent Cloud and TKE via TCOP and Grafana, HTTP 5xx RCA with APM traces and CLS SQL, P0 to P4 SLA audits (100 to 120 tickets/mo in SDMT TeleOWS), and L0 handover PIC to Huawei.
-                    </p>
-                  </div>
-
-                  <div className="border-t border-[#0f2736]/20 pt-3.5 grid grid-cols-2 gap-3 text-[12px]">
-                    {SKILL_GROUPS.slice(0, 2).map((group) => (
-                      <div key={group.category} className="space-y-1">
-                        <p className="text-[#0f2736]">{group.category}</p>
-                        <p className="text-[#0f2736]/65 leading-[1.4]">{group.items}</p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                {/* BL 2: PROJECTS (1-4) */}
-                <section aria-hidden={scene !== 2} className={`${paneLayer(scene === 2)} px-5 py-4 flex flex-col justify-center`}>
-                  <ProjectQuadGrid items={PROJECTS.slice(0, 4)} />
-                </section>
-
-                {/* BL 3: LOG LIST */}
-                <section aria-hidden={scene !== 3} className={`${paneLayer(scene === 3)} px-6 py-4`}>
-                  <ul>
-                    {JOURNALS.map((journal) => {
-                      const isActive = activeJournal === journal.num;
-                      return (
-                        <li key={journal.num} className="border-b border-[#0f2736]/20 last:border-b-0">
-                          <button
-                            type="button"
-                            onClick={() => setActiveJournal(journal.num)}
-                            className={`w-full py-3.5 px-2 flex flex-col gap-1 text-left transition-colors ${
-                              isActive ? "bg-[#0f2736]/[0.06]" : "hover:bg-[#0f2736]/[0.03]"
-                            }`}
-                          >
-                            <div className="flex items-center justify-between text-[11px] text-[#0f2736]/55 tabular-nums">
-                              <span>{journal.num}</span>
-                              <span>{journal.date}</span>
-                            </div>
-                            <span className={`text-[14px] tracking-[-0.02em] text-[#0f2736] ${isActive ? "font-medium" : "font-normal"}`}>
-                              {journal.title}
-                            </span>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </section>
-
-                {/* BL 4: ARCHIVE INDEX */}
-                <section aria-hidden={scene !== 4} className={`${paneLayer(scene === 4)} px-5 py-5 flex flex-col justify-between gap-4`}>
-                  <div className="space-y-2">
-                    <p className="text-[11px] text-[#0f2736]/60">Frames 01–11</p>
-                    <p className="text-[12.5px] leading-relaxed text-[#0f2736]/75">
-                      Click any frame on the right to inspect fullscreen, or jump directly:
-                    </p>
-                  </div>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {ARCHIVE_PLATES.map((plate, index) => (
-                      <button
-                        key={plate.id}
-                        type="button"
-                        onClick={() => setActivePlateIdx(index)}
-                        className="py-1.5 border border-[#0f2736]/25 text-[11px] tabular-nums hover:border-[#0f2736] hover:bg-[#0f2736] hover:text-[#f2ede0] transition-colors"
-                      >
-                        {plate.id}
-                      </button>
-                    ))}
-                  </div>
-                </section>
-
-                {/* BL 5: PROCESS NOTES */}
-                <section aria-hidden={scene !== 5} className={`${paneLayer(scene === 5)} px-6 py-5 flex flex-col justify-between gap-4`}>
-                  <div className="space-y-3 text-[13px] text-[#0f2736]/75 leading-relaxed">
-                    <p className="text-[11px] text-[#0f2736]/60">Methodology</p>
-                    <p>
-                      Every incident moves from signal correlation to permanent prevention without guesswork.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => goTo(6)}
-                    className="self-start h-[34px] px-4 border-2 border-[#0f2736] bg-[#f2ede0] text-[12px] text-[#0f2736] ink-press"
-                  >
-                    Proceed to Contact &rarr;
-                  </button>
-                </section>
-
-                {/* BL 6: CONTACT SOCIALS & LOCATION */}
-                <section aria-hidden={scene !== 6} className={`${paneLayer(scene === 6)} px-7 py-6 flex flex-col justify-between gap-4`}>
-                  <div className="grid grid-cols-2 gap-6 text-[13px]">
-                    <div className="space-y-2">
-                      <p className="text-[#0f2736]/60 font-medium">socials</p>
-                      <ul className="space-y-1.5 text-[#0f2736]">
-                        <li>
-                          <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
-                            LinkedIn
-                          </a>
-                        </li>
-                        <li>
-                          <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
-                            GitHub
-                          </a>
-                        </li>
-                        <li>
-                          <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
-                            WhatsApp
-                          </a>
-                        </li>
-                      </ul>
-                    </div>
-
-                    <div className="space-y-2">
-                      <p className="text-[#0f2736]/60 font-medium">location</p>
-                      <p className="text-[#0f2736]/90 leading-relaxed">
-                        Jakarta, Indonesia
-                        <br />
-                        {CONTACT.phone}
-                      </p>
-                    </div>
-                  </div>
-                  <p className="text-[12px] text-[#0f2736]/55">
-                    &copy; 2026 Mokhamad Dwihardik Kusuma Putra
-                  </p>
-                </section>
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="h-[36px] px-4 inline-flex items-center gap-1.5 bg-[#f2ede0] text-[#0f2736] border-2 border-[#0f2736] text-[12px] tracking-[-0.02em] ink-press"
+                >
+                  <span>Send an email</span>
+                  <ArrowUpRight />
+                </a>
               </div>
+            </section>
 
-              {/* BOTTOM-RIGHT QUADRANT (FLEX-1) */}
-              <div className="relative flex-1 min-w-0 h-full overflow-hidden">
-                {/* BR 0: HOME */}
-                <section aria-hidden={scene !== 0} className={`${paneLayer(scene === 0)} px-6 py-5 flex flex-col justify-between gap-4`}>
-                  <div className="space-y-2 text-[12.5px]">
-                    <p className="text-[#0f2736]/60">Core Stack</p>
-                    <ul className="space-y-1.5 text-[#0f2736]">
-                      <li>Tencent Cloud &amp; TKE</li>
-                      <li>Next.js · React · Laravel</li>
-                      <li>MikroTik · TrueNAS · Linux</li>
-                    </ul>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => goTo(1)}
-                    className="self-start text-[12px] font-medium text-[#0f2736] underline underline-offset-4 hover:opacity-70"
-                  >
-                    Explore About &rarr;
-                  </button>
-                </section>
-
-                {/* BR 1: ABOUT */}
-                <section aria-hidden={scene !== 1} className={`${paneLayer(scene === 1)} px-6 py-5 flex flex-col justify-between gap-4`}>
-                  <div className="space-y-1.5">
-                    <p className="text-[11px] text-[#0f2736]/60">Apr 2025 - Jun 2026</p>
-                    <h3 className="text-[17px] font-normal tracking-[-0.02em] text-[#0f2736]">
-                      IT Staff &amp; Document Control
-                    </h3>
-                    <p className="text-[12.5px] text-[#0f2736]/80">PT Puri Ganesha Engineering</p>
-                    <p className="text-[13px] leading-[1.55] text-[#0f2736]/65">
-                      TrueNAS Scale and Nextcloud behind Cloudflare Zero Trust Tunnel with automated ZFS snapshots, Ubuntu 24.04 internal web apps, MikroTik SNI QoS and VLAN isolation, and ESP32 biometric key hub.
-                    </p>
-                  </div>
-
-                  <div className="border-t border-[#0f2736]/20 pt-3.5 grid grid-cols-2 gap-3 text-[12px]">
-                    {SKILL_GROUPS.slice(2, 4).map((group) => (
-                      <div key={group.category} className="space-y-1">
-                        <p className="text-[#0f2736]">{group.category}</p>
-                        <p className="text-[#0f2736]/65 leading-[1.4]">{group.items}</p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                {/* BR 2: PROJECTS (5-8) */}
-                <section aria-hidden={scene !== 2} className={`${paneLayer(scene === 2)} px-5 py-4 flex flex-col justify-center`}>
-                  <ProjectQuadGrid items={PROJECTS.slice(4, 8)} />
-                </section>
-
-                {/* BR 3: LOG ACTIVE READER */}
-                <section aria-hidden={scene !== 3} className={`${paneLayer(scene === 3)} px-6 py-5 flex flex-col justify-between gap-4`}>
-                  <div className="space-y-3">
-                    <div className="relative w-full aspect-[16/9] overflow-hidden border-2 border-[#0f2736] bg-[#0f2736]/5 shadow-[4px_4px_0_#0f2736]">
-                      <Image
-                        src={activeJournalItem.image}
-                        alt={activeJournalItem.title}
-                        fill
-                        unoptimized
-                        className="object-cover object-center"
-                      />
-                    </div>
-                    <div className="flex items-center justify-between text-[11px] text-[#0f2736]/60 tabular-nums">
-                      <span>{activeJournalItem.num} · {activeJournalItem.date}</span>
-                      <span>{activeJournalItem.readTime}</span>
-                    </div>
-                    <h3 className="text-[18px] font-normal tracking-[-0.02em] text-[#0f2736]">
-                      {activeJournalItem.title}
-                    </h3>
-                    <p className="text-[13px] leading-relaxed text-[#0f2736]/75">
-                      {activeJournalItem.summary}
-                    </p>
-                  </div>
-                </section>
-
-                {/* BR 4: ARCHIVE FILMSTRIP */}
-                <section aria-hidden={scene !== 4} className={`${paneLayer(scene === 4)} flex items-stretch`}>
-                  <div
-                    ref={archiveTrackRef}
-                    className="w-full h-full overflow-x-auto overflow-y-hidden flex items-end gap-[8px] px-0 pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-                  >
-                    {ARCHIVE_PLATES.map((plate, index) => (
-                      <button
-                        key={plate.id}
-                        type="button"
-                        onClick={() => setActivePlateIdx(index)}
-                        aria-label={`Open archive photo ${plate.id} full screen`}
-                        className="group relative shrink-0 block h-full w-[30vw] lg:w-[21vw] overflow-hidden bg-[#0f2736]/5 text-left"
-                      >
-                        <Image
-                          src={plate.src}
-                          alt={plate.alt}
-                          fill
-                          unoptimized
-                          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.025]"
-                        />
-                      </button>
-                    ))}
-                  </div>
-                </section>
-
-                {/* BR 5: PROCESS STEPS */}
-                <section aria-hidden={scene !== 5} className={`${paneLayer(scene === 5)} px-6 py-4 flex flex-col justify-center`}>
-                  <div>
-                    {PROCESS_STEPS.map((step, i) => (
-                      <div
-                        key={step.num}
-                        className="grid grid-cols-12 gap-y-1.5 gap-x-4 py-4 border-b border-[#0f2736]/20 last:border-b-0 items-baseline"
-                      >
-                        <div className="col-span-2">
-                          <span
-                            className={`inline-flex items-center justify-center w-8 h-8 border-2 border-[#0f2736] text-[11px] shadow-[2px_2px_0_#0f2736] tabular-nums ${
-                              i === 0
-                                ? "bg-[#b85c44] text-[#f2ede0]"
-                                : "bg-[#f2ede0] text-[#0f2736]"
-                            }`}
-                          >
-                            {step.num}
-                          </span>
-                        </div>
-                        <h3 className="col-span-10 text-[16px] font-normal tracking-[-0.02em] text-[#0f2736]">
-                          {step.title}
-                        </h3>
-                        <p className="col-span-10 col-start-3 text-[12.5px] leading-[1.5] text-[#0f2736]/70">
-                          {step.detail}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </section>
-
-                {/* BR 6: CONTACT FOCUS & BACK TOP */}
-                <section aria-hidden={scene !== 6} className={`${paneLayer(scene === 6)} px-6 py-6 flex flex-col justify-between gap-4`}>
-                  <div className="space-y-2 text-[13px]">
-                    <p className="text-[#0f2736]/60 font-medium">focus</p>
-                    <p className="text-[#0f2736]/90 leading-relaxed">
-                      Tencent Cloud &amp; TKE
-                      <br />
-                      Linux · MikroTik · Web Apps
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => goTo(0)}
-                    className="self-start text-[12px] text-[#0f2736] font-medium hover:opacity-70"
-                  >
-                    Back to Home &uarr;
-                  </button>
-                </section>
-              </div>
+            {/* Top-Center Hint */}
+            <div className={`${slotClass(scene === 0)} left-[32%] top-0 w-[36%] h-[14%] px-4 flex items-center justify-center text-[11px] text-[#0f2736]/55`}>
+              Click a key on the macropad or type on the keyboard
             </div>
-          </main>
-        </div>
+
+            {/* Top-Right: Current Role */}
+            <section className={`${slotClass(scene === 0)} right-0 top-0 w-[32%] h-[30%] px-7 py-5 flex flex-col justify-between`}>
+              <span className="text-[11px] text-[#0f2736]/55">Current Role</span>
+              <div className="space-y-1">
+                <p className="text-[15px] font-medium tracking-[-0.02em] text-[#0f2736]">
+                  L1 Technical Support / Cloud Ops
+                </p>
+                <p className="text-[12.5px] text-[#0f2736]/70">
+                  PT XLSMART Telecom Sejahtera Tbk
+                </p>
+              </div>
+            </section>
+
+            {/* Bottom-Right: Full-Bleed Sea Photo */}
+            <button
+              type="button"
+              onClick={() => goTo(1)}
+              className={`group ${slotClass(scene === 0)} right-0 top-[30%] w-[32%] h-[70%] overflow-hidden bg-[#0f2736] flex flex-col items-start justify-end p-6 text-left`}
+            >
+              <Image
+                src="/images/portfolio/hero.webp"
+                alt="M. Dwihardik Kusuma Putra overlooking the sea"
+                fill
+                priority
+                unoptimized
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0f2736]/80 via-[#0f2736]/20 to-transparent" />
+              <span className="relative z-10 text-[13.5px] tracking-[-0.02em] text-[#f2ede0]">
+                M. Dwihardik Kusuma Putra
+              </span>
+              <span className="relative z-10 text-[11px] text-[#f2ede0]/80">
+                Enter About &rarr;
+              </span>
+            </button>
+          </div>
+
+          {/* ================= VIEW 1: ABOUT (Top 20% | Mid 59% | Bottom 21%) ================= */}
+          <div aria-hidden={scene !== 1} className="contents">
+            {/* Top-Left: Headline */}
+            <section className={`${slotClass(scene === 1)} left-0 top-0 w-[32%] h-[20%] px-7 py-3 flex items-center`}>
+              <h2 className="text-[clamp(18px,1.8vw,24px)] font-normal leading-[1.08] tracking-[-0.03em] text-[#0f2736]/55">
+                Keeping infrastructure steady,{" "}
+                <span className="text-[#0f2736]">and building the tools on top.</span>
+              </h2>
+            </section>
+
+            {/* Top-Center: Education */}
+            <section className={`${slotClass(scene === 1)} left-[32%] top-0 w-[36%] h-[20%] px-5 py-3 flex flex-col items-center justify-center text-center`}>
+              <span className="text-[10.5px] text-[#0f2736]/55">Education</span>
+              <p className="text-[12.5px] font-medium text-[#0f2736] mt-0.5">
+                D4 Informatics Engineering &middot; Polinema (2020–2024)
+              </p>
+              <p className="text-[11px] text-[#0f2736]/65">
+                Thesis: Deep Learning CBIR (Inception V3 CNN)
+              </p>
+            </section>
+
+            {/* Top-Right: Portrait */}
+            <section className={`${slotClass(scene === 1)} right-0 top-0 w-[32%] h-[20%] px-7 py-2.5 flex items-center justify-between gap-4`}>
+              <div className="space-y-0.5">
+                <p className="text-[10.5px] text-[#0f2736]/55">02 / 07 &middot; About</p>
+                <p className="text-[13px] text-[#0f2736]">Dyko Putra</p>
+                <p className="text-[11px] text-[#0f2736]/65">Jakarta, Indonesia</p>
+              </div>
+              <div className="relative w-[64px] xl:w-[74px] aspect-square shrink-0 overflow-hidden border-2 border-[#0f2736] bg-[#0f2736]/5 shadow-[3px_3px_0_#0f2736]">
+                <Image
+                  src="/images/portfolio/profile.webp"
+                  alt="Dyko Putra portrait"
+                  fill
+                  unoptimized
+                  className="object-cover object-center"
+                />
+              </div>
+            </section>
+
+            {/* Mid-Left: Experience 1 */}
+            <section className={`${slotClass(scene === 1)} left-0 top-[20%] w-[32%] h-[59%] px-7 py-5 flex flex-col justify-center gap-2`}>
+              <p className="text-[11px] text-[#0f2736]/60">Jun 2026 - Present</p>
+              <h3 className="text-[17px] font-normal tracking-[-0.02em] text-[#0f2736]">
+                L1 Technical Support / Cloud Operations
+              </h3>
+              <p className="text-[12.5px] text-[#0f2736]/80">PT XLSMART Telecom Sejahtera Tbk</p>
+              <p className="text-[12.5px] leading-[1.55] text-[#0f2736]/65">
+                Monitoring Tencent Cloud and TKE via TCOP and Grafana, HTTP 5xx RCA with APM traces and CLS SQL, P0 to P4 SLA audits (100 to 120 tickets/mo in SDMT TeleOWS), and L0 handover PIC to Huawei.
+              </p>
+            </section>
+
+            {/* Mid-Right: Experience 2 */}
+            <section className={`${slotClass(scene === 1)} right-0 top-[20%] w-[32%] h-[59%] px-7 py-5 flex flex-col justify-center gap-2`}>
+              <p className="text-[11px] text-[#0f2736]/60">Apr 2025 - Jun 2026</p>
+              <h3 className="text-[17px] font-normal tracking-[-0.02em] text-[#0f2736]">
+                IT Staff &amp; Document Control
+              </h3>
+              <p className="text-[12.5px] text-[#0f2736]/80">PT Puri Ganesha Engineering</p>
+              <p className="text-[12.5px] leading-[1.55] text-[#0f2736]/65">
+                TrueNAS Scale and Nextcloud behind Cloudflare Zero Trust Tunnel with automated ZFS snapshots, Ubuntu 24.04 internal web apps, MikroTik SNI QoS and VLAN isolation, and ESP32 biometric key hub.
+              </p>
+            </section>
+
+            {/* Bottom-Left: Skills 1-2 */}
+            <section className={`${slotClass(scene === 1)} left-0 top-[79%] w-[32%] h-[21%] px-7 py-3 grid grid-cols-2 gap-4 items-center text-[11.5px]`}>
+              {SKILL_GROUPS.slice(0, 2).map((group) => (
+                <div key={group.category} className="space-y-1">
+                  <p className="text-[#0f2736] font-medium">{group.category}</p>
+                  <p className="text-[#0f2736]/65 leading-[1.35]">{group.items}</p>
+                </div>
+              ))}
+            </section>
+
+            {/* Bottom-Right: Skills 3-4 */}
+            <section className={`${slotClass(scene === 1)} right-0 top-[79%] w-[32%] h-[21%] px-7 py-3 grid grid-cols-2 gap-4 items-center text-[11.5px]`}>
+              {SKILL_GROUPS.slice(2, 4).map((group) => (
+                <div key={group.category} className="space-y-1">
+                  <p className="text-[#0f2736] font-medium">{group.category}</p>
+                  <p className="text-[#0f2736]/65 leading-[1.35]">{group.items}</p>
+                </div>
+              ))}
+            </section>
+          </div>
+
+          {/* ================= VIEW 2: PROJECTS (4 Left + 4 Right + Top-Center Title + Bottom-Center Info) ================= */}
+          <div aria-hidden={scene !== 2} className="contents">
+            <section className={`${slotClass(scene === 2)} left-[32%] top-0 w-[36%] h-[14%] px-4 flex flex-col items-center justify-center text-center`}>
+              <h2 className="text-[clamp(18px,1.7vw,24px)] font-normal tracking-[-0.03em] text-[#0f2736]/55">
+                Selected work. <span className="text-[#0f2736]">Web &amp; systems.</span>
+              </h2>
+            </section>
+
+            <section className={`${slotClass(scene === 2)} left-0 top-0 w-[32%] h-full px-5 py-5 flex flex-col justify-center`}>
+              <ProjectQuadGrid items={PROJECTS.slice(0, 4)} />
+            </section>
+
+            <section className={`${slotClass(scene === 2)} right-0 top-0 w-[32%] h-full px-5 py-5 flex flex-col justify-center`}>
+              <ProjectQuadGrid items={PROJECTS.slice(4, 8)} />
+            </section>
+
+            <section className={`${slotClass(scene === 2)} left-[32%] bottom-0 w-[36%] h-[14%] px-4 flex items-center justify-center text-[11px] text-[#0f2736]/60 text-center`}>
+              03 / 07 &middot; Click any card with an arrow to open live site
+            </section>
+          </div>
+
+          {/* ================= VIEW 3: LOG (Top-Left Heading 20% + List 20..100% + Right Active Reader) ================= */}
+          <div aria-hidden={scene !== 3} className="contents">
+            <section className={`${slotClass(scene === 3)} left-[32%] top-0 w-[36%] h-[18%] px-4 flex items-center justify-between text-[11.5px]`}>
+              <span className="text-[#0f2736]/60">04 / 07 &middot; Engineering log</span>
+              <button
+                type="button"
+                onClick={() => goTo(4)}
+                className="font-medium text-[#0f2736] underline underline-offset-4 hover:opacity-70"
+              >
+                Open Visual Archive &rarr;
+              </button>
+            </section>
+
+            <section className={`${slotClass(scene === 3)} left-0 top-0 w-[32%] h-[20%] px-6 py-4 flex items-center`}>
+              <h2 className="text-[clamp(20px,2vw,28px)] font-normal leading-[1.05] tracking-[-0.03em] text-[#0f2736]/55">
+                Engineering log. <span className="text-[#0f2736]">Field write-ups.</span>
+              </h2>
+            </section>
+
+            <section className={`${slotClass(scene === 3)} left-0 top-[20%] w-[32%] h-[80%] px-6 py-5 pb-10 flex flex-col justify-center`}>
+              <ul className="border-t border-[#0f2736]/20">
+                {JOURNALS.map((journal) => {
+                  const isActive = activeJournal === journal.num;
+                  return (
+                    <li key={journal.num} className="border-b border-[#0f2736]/20">
+                      <button
+                        type="button"
+                        onClick={() => setActiveJournal(journal.num)}
+                        className={`w-full py-3.5 px-2.5 flex flex-col gap-1 text-left transition-colors ${
+                          isActive ? "bg-[#0f2736]/[0.07]" : "hover:bg-[#0f2736]/[0.03]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between text-[10.5px] text-[#0f2736]/55 tabular-nums">
+                          <span>{journal.num}</span>
+                          <span>{journal.date}</span>
+                        </div>
+                        <span className={`text-[13.5px] tracking-[-0.02em] text-[#0f2736] ${isActive ? "font-medium" : "font-normal"}`}>
+                          {journal.title}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+
+            <section className={`${slotClass(scene === 3)} right-0 top-[8%] w-[32%] h-[84%] px-7 py-5 flex flex-col justify-center gap-3.5`}>
+              <div className="relative w-full aspect-[16/9] overflow-hidden border-2 border-[#0f2736] bg-[#0f2736]/5 shadow-[4px_4px_0_#0f2736]">
+                <Image
+                  src={activeJournalItem.image}
+                  alt={activeJournalItem.title}
+                  fill
+                  unoptimized
+                  className="object-cover object-center"
+                />
+              </div>
+              <div className="flex items-center justify-between text-[11px] text-[#0f2736]/60 tabular-nums">
+                <span>{activeJournalItem.num} &middot; {activeJournalItem.date}</span>
+                <span>{activeJournalItem.readTime}</span>
+              </div>
+              <h3 className="text-[18px] font-normal tracking-[-0.02em] text-[#0f2736]">
+                {activeJournalItem.title}
+              </h3>
+              <p className="text-[13px] leading-relaxed text-[#0f2736]/75">
+                {activeJournalItem.summary}
+              </p>
+            </section>
+          </div>
+
+          {/* ================= VIEW 4: ARCHIVE (Top Controls + Left & Right Featured Plates + Bottom Filmstrip) ================= */}
+          <div aria-hidden={scene !== 4} className="contents">
+            <section className={`${slotClass(scene === 4)} left-0 top-0 w-[31%] h-[18%] px-6 py-3 flex flex-col justify-center`}>
+              <h2 className="text-[clamp(18px,1.9vw,26px)] font-normal tracking-[-0.03em] text-[#0f2736]/55">
+                Visual archive. <span className="text-[#0f2736]">Eleven frames.</span>
+              </h2>
+            </section>
+
+            <section className={`${slotClass(scene === 4)} left-[31%] top-0 w-[38%] h-[18%] px-4 flex items-center justify-center gap-3`}>
+              <button
+                type="button"
+                onClick={() => archiveTrackRef.current?.scrollBy({ left: -340, behavior: "smooth" })}
+                aria-label="Scroll archive left"
+                className="min-w-[34px] min-h-[34px] border-2 border-[#0f2736] bg-[#f2ede0] text-[#0f2736] ink-press text-[12px]"
+              >
+                &larr;
+              </button>
+              <span className="text-[11px] text-[#0f2736]/65">Click any frame for fullscreen</span>
+              <button
+                type="button"
+                onClick={() => archiveTrackRef.current?.scrollBy({ left: 340, behavior: "smooth" })}
+                aria-label="Scroll archive right"
+                className="min-w-[34px] min-h-[34px] border-2 border-[#0f2736] bg-[#f2ede0] text-[#0f2736] ink-press text-[12px]"
+              >
+                &rarr;
+              </button>
+            </section>
+
+            <section className={`${slotClass(scene === 4)} right-0 top-0 w-[31%] h-[18%] px-6 py-3 flex items-center justify-end gap-1.5 flex-wrap`}>
+              {ARCHIVE_PLATES.map((plate, index) => (
+                <button
+                  key={plate.id}
+                  type="button"
+                  onClick={() => setActivePlateIdx(index)}
+                  className="px-2 py-1 border border-[#0f2736]/25 text-[10.5px] tabular-nums hover:border-[#0f2736] hover:bg-[#0f2736] hover:text-[#f2ede0] transition-colors"
+                >
+                  {plate.id}
+                </button>
+              ))}
+            </section>
+
+            {/* Left Featured Photo — full-bleed inside left box (0..31%, 18..79%) */}
+            <button
+              type="button"
+              onClick={() => setActivePlateIdx(0)}
+              aria-label="Open featured archive photo 01"
+              className={`group ${slotClass(scene === 4)} left-0 top-[18%] bottom-[21%] w-[31%] overflow-hidden bg-[#0f2736]/5 p-0 border-0`}
+            >
+              <Image
+                src={ARCHIVE_PLATES[0].src}
+                alt={ARCHIVE_PLATES[0].alt}
+                fill
+                unoptimized
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+            </button>
+
+            {/* Right Featured Photo — full-bleed inside right box (69..100%, 18..79%) */}
+            <button
+              type="button"
+              onClick={() => setActivePlateIdx(4)}
+              aria-label="Open featured archive photo 05"
+              className={`group ${slotClass(scene === 4)} right-0 top-[18%] bottom-[21%] w-[31%] overflow-hidden bg-[#0f2736]/5 p-0 border-0`}
+            >
+              <Image
+                src={ARCHIVE_PLATES[4].src}
+                alt={ARCHIVE_PLATES[4].alt}
+                fill
+                unoptimized
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+            </button>
+
+            {/* Bottom Full-Width Horizontal Filmstrip — 100% flush edge-to-edge (79..100%) */}
+            <section
+              aria-hidden={scene !== 4}
+              className={`absolute left-0 right-0 top-[79%] bottom-0 overflow-hidden transition-all duration-300 ease-out ${
+                scene === 4
+                  ? "opacity-100 translate-y-0 pointer-events-auto"
+                  : "opacity-0 translate-y-1.5 pointer-events-none"
+              }`}
+            >
+              <div
+                ref={archiveTrackRef}
+                className="absolute inset-0 overflow-x-auto overflow-y-hidden flex items-stretch gap-0 p-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              >
+                {ARCHIVE_PLATES.map((plate, index) => (
+                  <button
+                    key={plate.id}
+                    type="button"
+                    onClick={() => setActivePlateIdx(index)}
+                    aria-label={`Open archive photo ${plate.id} full screen`}
+                    className="group relative shrink-0 block h-full w-[16vw] lg:w-[13vw] m-0 p-0 border-0 overflow-hidden bg-[#0f2736]/5 text-left"
+                  >
+                    <Image
+                      src={plate.src}
+                      alt={plate.alt}
+                      fill
+                      unoptimized
+                      className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  </button>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          {/* ================= VIEW 5: PROCESS (Aligned strictly to Left 50/50 & Right 74/26) ================= */}
+          <div aria-hidden={scene !== 5} className="contents">
+            <section className={`${slotClass(scene === 5)} left-[32%] top-0 w-[36%] h-[14%] px-4 flex items-center justify-center text-center`}>
+              <h2 className="text-[clamp(18px,1.7vw,24px)] font-normal tracking-[-0.03em] text-[#0f2736]/55">
+                Three steps. <span className="text-[#0f2736]">Alert to handover.</span>
+              </h2>
+            </section>
+
+            {/* Step 01 Left Top (0..50%) */}
+            <section className={`${slotClass(scene === 5)} left-0 top-0 w-[32%] h-[50%] px-7 py-5 flex flex-col justify-center gap-3`}>
+              <span className="inline-flex items-center justify-center w-9 h-9 border-2 border-[#0f2736] bg-[#b85c44] text-[#f2ede0] text-[12px] shadow-[2px_2px_0_#0f2736] tabular-nums">
+                {PROCESS_STEPS[0].num}
+              </span>
+              <h3 className="text-[19px] font-normal tracking-[-0.025em] text-[#0f2736]">
+                {PROCESS_STEPS[0].title}
+              </h3>
+              <p className="text-[13px] leading-[1.55] text-[#0f2736]/70">
+                {PROCESS_STEPS[0].detail}
+              </p>
+            </section>
+
+            {/* Step 02 Right Top (0..74%) */}
+            <section className={`${slotClass(scene === 5)} right-0 top-0 w-[32%] h-[74%] px-7 py-5 flex flex-col justify-center gap-3`}>
+              <span className="inline-flex items-center justify-center w-9 h-9 border-2 border-[#0f2736] bg-[#f2ede0] text-[#0f2736] text-[12px] shadow-[2px_2px_0_#0f2736] tabular-nums">
+                {PROCESS_STEPS[1].num}
+              </span>
+              <h3 className="text-[19px] font-normal tracking-[-0.025em] text-[#0f2736]">
+                {PROCESS_STEPS[1].title}
+              </h3>
+              <p className="text-[13px] leading-[1.55] text-[#0f2736]/70">
+                {PROCESS_STEPS[1].detail}
+              </p>
+            </section>
+
+            {/* Step 03 Left Bottom (50..100%) */}
+            <section className={`${slotClass(scene === 5)} left-0 top-[50%] w-[32%] h-[50%] px-7 py-5 flex flex-col justify-center gap-3`}>
+              <span className="inline-flex items-center justify-center w-9 h-9 border-2 border-[#0f2736] bg-[#f2ede0] text-[#0f2736] text-[12px] shadow-[2px_2px_0_#0f2736] tabular-nums">
+                {PROCESS_STEPS[2].num}
+              </span>
+              <h3 className="text-[19px] font-normal tracking-[-0.025em] text-[#0f2736]">
+                {PROCESS_STEPS[2].title}
+              </h3>
+              <p className="text-[13px] leading-[1.55] text-[#0f2736]/70">
+                {PROCESS_STEPS[2].detail}
+              </p>
+            </section>
+
+            {/* Bottom-Right Proceed CTA (74..100%) */}
+            <section className={`${slotClass(scene === 5)} right-0 top-[74%] w-[32%] h-[26%] px-7 py-5 flex items-center justify-between`}>
+              <span className="text-[11px] text-[#0f2736]/55 tabular-nums">06 / 07</span>
+              <button
+                type="button"
+                onClick={() => goTo(6)}
+                className="h-[34px] px-4 border-2 border-[#0f2736] bg-[#f2ede0] text-[12px] text-[#0f2736] ink-press"
+              >
+                Proceed to Contact &rarr;
+              </button>
+            </section>
+          </div>
+
+          {/* ================= VIEW 6: CONTACT (Aligned strictly to Left 50/50 & Right 50/50) ================= */}
+          <div aria-hidden={scene !== 6} className="contents">
+            <section className={`${slotClass(scene === 6)} left-[32%] top-0 w-[36%] h-[14%] px-4 flex items-center justify-center text-[11px] text-[#0f2736]/55 tabular-nums`}>
+              07 / 07 &middot; Contact
+            </section>
+
+            <section className={`${slotClass(scene === 6)} left-0 top-0 w-[32%] h-[50%] px-7 py-6 flex flex-col justify-center`}>
+              <h2 className="text-[clamp(22px,2.4vw,34px)] font-normal leading-[1.04] tracking-[-0.035em] text-[#0f2736]/55">
+                Making things work,{" "}
+                <span className="text-[#0f2736]">then making them matter.</span>
+              </h2>
+            </section>
+
+            <section className={`${slotClass(scene === 6)} right-0 top-0 w-[32%] h-[50%] px-7 py-6 flex flex-col justify-center items-start gap-4`}>
+              <span className="text-[11px] text-[#0f2736]/60">Direct Email</span>
+              <a
+                href={`mailto:${CONTACT.email}`}
+                className="inline-block text-[clamp(16px,1.7vw,22px)] font-medium tracking-[-0.02em] text-[#0f2736] border-b-2 border-[#0f2736] pb-1 hover:opacity-75 transition-opacity break-all"
+              >
+                {CONTACT.email}
+              </a>
+              <button
+                type="button"
+                onClick={() => setContactOpen(true)}
+                className="h-[34px] px-4 bg-[#b85c44] text-[#f2ede0] border-2 border-[#0f2736] text-[12px] ink-press"
+              >
+                Open Quick Contact
+              </button>
+            </section>
+
+            <section className={`${slotClass(scene === 6)} left-0 top-[50%] w-[32%] h-[50%] px-7 py-6 flex flex-col justify-between text-[13px]`}>
+              <div className="space-y-2">
+                <p className="text-[#0f2736]/60 font-medium">socials</p>
+                <ul className="space-y-1.5 text-[#0f2736]">
+                  <li>
+                    <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
+                      LinkedIn
+                    </a>
+                  </li>
+                  <li>
+                    <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
+                      GitHub
+                    </a>
+                  </li>
+                  <li>
+                    <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:opacity-70">
+                      WhatsApp
+                    </a>
+                  </li>
+                </ul>
+              </div>
+              <p className="text-[12px] text-[#0f2736]/55">
+                &copy; 2026 Mokhamad Dwihardik Kusuma Putra
+              </p>
+            </section>
+
+            <section className={`${slotClass(scene === 6)} right-0 top-[50%] w-[32%] h-[50%] px-7 py-6 flex flex-col justify-between text-[13px]`}>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <p className="text-[#0f2736]/60 font-medium">location</p>
+                  <p className="text-[#0f2736]/90 leading-relaxed">
+                    Jakarta, Indonesia
+                    <br />
+                    {CONTACT.phone}
+                  </p>
+                </div>
+                <div className="space-y-2">
+                  <p className="text-[#0f2736]/60 font-medium">focus</p>
+                  <p className="text-[#0f2736]/90 leading-relaxed">
+                    Tencent Cloud &amp; TKE
+                    <br />
+                    Linux &middot; MikroTik &middot; Web
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => goTo(0)}
+                className="self-start text-[12px] text-[#0f2736] font-medium hover:opacity-70"
+              >
+                Back to Home &uarr;
+              </button>
+            </section>
+          </div>
+        </main>
       </div>
 
       {/* ================= MOBILE SINGLE-PAGE STUDIO ================= */}

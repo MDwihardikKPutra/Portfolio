@@ -349,7 +349,7 @@ export function IsometricVisual({
     >
       <svg
         viewBox="46 -130 528 468"
-        className="w-full max-w-[440px] xl:max-w-[490px] h-auto overflow-visible"
+        className="w-full max-w-[430px] max-h-[48dvh] h-auto overflow-visible"
         aria-label="Interactive 2D isometric desktop setup with PC tower, CRT monitor, 75 percent mechanical keyboard, and 8-key shortcut macropad"
       >
         <defs>
