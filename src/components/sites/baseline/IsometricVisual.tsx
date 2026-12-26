@@ -216,13 +216,31 @@ interface MacroPadDef {
 
 const MACRO_PADS: MacroPadDef[] = [
   { id: "macro-01", num: "01", label: "HOME", col: 0, row: 0, scene: 0 },
-  { id: "macro-02", num: "02", label: "ABOUT", col: 1, row: 0, scene: 1 },
-  { id: "macro-03", num: "03", label: "PROJECTS", col: 0, row: 1, scene: 2 },
-  { id: "macro-04", num: "04", label: "LOG", col: 1, row: 1, scene: 3 },
-  { id: "macro-05", num: "05", label: "ARCHIVE", col: 0, row: 2, scene: 4 },
-  { id: "macro-06", num: "06", label: "PROCESS", col: 1, row: 2, scene: 5 },
-  { id: "macro-07", num: "07", label: "CONTACT", col: 0, row: 3, scene: 6 },
+  { id: "macro-02", num: "02", label: "PROJECTS", col: 1, row: 0, scene: 2 },
+  { id: "macro-03", num: "03", label: "LOG", col: 0, row: 1, scene: 3 },
+  { id: "macro-04", num: "04", label: "ARCHIVE", col: 1, row: 1, scene: 4 },
+  { id: "macro-05", num: "05", label: "EMAIL", col: 0, row: 2, isTalk: true },
+  { id: "macro-06", num: "06", label: "GITHUB", col: 1, row: 2, isTalk: true },
+  { id: "macro-07", num: "07", label: "LINKEDIN", col: 0, row: 3, isTalk: true },
   { id: "macro-08", num: "08", label: "TALK", col: 1, row: 3, isTalk: true },
+];
+
+const CODE_BY_CHAR = new Map<string, string>();
+CHAR_BY_CODE.forEach((ch, code) => {
+  CODE_BY_CHAR.set(ch.toLowerCase(), code);
+});
+CODE_BY_CHAR.set(" ", "Space");
+CODE_BY_CHAR.set("&", "Digit7");
+
+const PROFILE_LINES: { text: string; sub: string }[] = [
+  { text: "hi, i'm dyko", sub: "nice to meet u" },
+  { text: "based in jkt", sub: "indonesia" },
+  { text: "coffee & code", sub: "daily fuel" },
+  { text: "cloud & web", sub: "what i enjoy" },
+  { text: "make it work", sub: "then matter" },
+  { text: "stay curious", sub: "keep learning" },
+  { text: "let's build", sub: "something neat" },
+  { text: "say hi anytime", sub: "open to chat" },
 ];
 
 export function IsometricVisual({
@@ -243,7 +261,64 @@ export function IsometricVisual({
   const [pressedCode, setPressedCode] = useState<string | null>(null);
   const [pressedMacro, setPressedMacro] = useState<string | null>(null);
   const [typedText, setTypedText] = useState<string | null>(null);
-  const screenText = typedText ?? sectionLabel;
+  const [autoIdx, setAutoIdx] = useState(0);
+  const [autoChar, setAutoChar] = useState(0);
+  const [deleting, setDeleting] = useState(false);
+  const [autoPressedCode, setAutoPressedCode] = useState<string | null>(null);
+
+  // Continuous retro CRT typewriter + synchronized isometric keyboard presses
+  useEffect(() => {
+    if (typedText !== null) return;
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const line = PROFILE_LINES[autoIdx % PROFILE_LINES.length].text;
+    let delay = deleting ? 48 : 95;
+    if (!deleting && autoChar === line.length) delay = 1400;
+    else if (deleting && autoChar === 0) delay = 260;
+
+    let releaseTimer = 0;
+    const timer = window.setTimeout(() => {
+      if (!deleting && autoChar < line.length) {
+        const nextChar = line[autoChar].toLowerCase();
+        const code = CODE_BY_CHAR.get(nextChar) ?? null;
+        setAutoChar((c) => c + 1);
+        if (code) {
+          setAutoPressedCode(code);
+          releaseTimer = window.setTimeout(() => setAutoPressedCode(null), 65);
+        }
+      } else if (!deleting && autoChar === line.length) {
+        setAutoPressedCode("Enter");
+        releaseTimer = window.setTimeout(() => setAutoPressedCode(null), 90);
+        setDeleting(true);
+      } else if (deleting && autoChar > 0) {
+        setAutoChar((c) => c - 1);
+        setAutoPressedCode("Backspace");
+        releaseTimer = window.setTimeout(() => setAutoPressedCode(null), 40);
+      } else {
+        setAutoPressedCode(null);
+        setDeleting(false);
+        setAutoIdx((i) => (i + 1) % PROFILE_LINES.length);
+      }
+    }, delay);
+
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(releaseTimer);
+    };
+  }, [autoIdx, autoChar, deleting, typedText]);
+
+  const activeAutoLine = PROFILE_LINES[autoIdx % PROFILE_LINES.length];
+  const screenText = typedText ?? activeAutoLine.text.slice(0, autoChar);
+  const screenSub = typedText !== null ? "enter to resume" : activeAutoLine.sub;
+  const anyKeyActive = pressedCode !== null || (typedText === null && autoPressedCode !== null);
+
+  const cyclePersonalLine = () => {
+    setTypedText(null);
+    setDeleting(false);
+    setAutoChar(0);
+    setAutoIdx((i) => (i + 1) % PROFILE_LINES.length);
+  };
 
   const applyKeyInput = useCallback((code: string, printable?: string) => {
     if (code === "Backspace") {
@@ -474,9 +549,11 @@ export function IsometricVisual({
               [mx0 + 0.65, my1, mz0 + 0.85],
             ])}
           />
-          {/* Glowing deep Prussian CRT glass */}
+          {/* Glowing deep Prussian CRT glass (click to jump to next personal line) */}
           <polygon
             fill="#0d2230"
+            onClick={cyclePersonalLine}
+            className="cursor-pointer"
             points={pts([
               [mx0 + 0.85, my1, mz1 - 0.8],
               [mx1 - 0.85, my1, mz1 - 0.8],
@@ -507,9 +584,9 @@ export function IsometricVisual({
               [mx0 + 0.85, my1, mz0 + 1.05],
             ])}
           />
-          {/* CRT power indicator LED & mini floppy slot on lower front bezel */}
+          {/* CRT power indicator LED (pulses brighter on every keypress) & mini floppy slot */}
           <polygon
-            fill="#b85c44"
+            fill={anyKeyActive ? "#e87a5e" : "#b85c44"}
             points={pts([
               [mx1 - 1.35, my1, mz0 + 0.5],
               [mx1 - 0.95, my1, mz0 + 0.5],
@@ -561,7 +638,7 @@ export function IsometricVisual({
           transform={`translate(${subTx}, ${subTy}) matrix(${COS30.toFixed(4)}, ${SIN30}, 0, 1, 0, 0)`}
           className="pointer-events-none select-none"
         >
-          type on keyboard
+          {screenSub}
         </text>
 
         {/* ================= RETRO DESKTOP PC TOWER (BESIDE CRT) ================= */}
@@ -709,7 +786,7 @@ export function IsometricVisual({
         </g>
 
         {KEYS.map((k) => {
-          const isPressed = pressedCode === k.code;
+          const isPressed = pressedCode === k.code || (typedText === null && autoPressedCode === k.code);
           const x0 = k.x + 0.07;
           const x1 = k.x + k.w - 0.07;
           const y0 = k.y + 0.07;
@@ -849,7 +926,9 @@ export function IsometricVisual({
         {/* 8 Isometric tactile shortcut keycaps */}
         {MACRO_PADS.map((padDef) => {
           const isPressed = pressedMacro === padDef.id;
-          const isSelected = padDef.isTalk ? talkOpen : activeScene === padDef.scene;
+          const isSelected = padDef.isTalk
+            ? talkOpen && padDef.id === "macro-08"
+            : activeScene === padDef.scene;
           const depressed = isPressed || isSelected;
 
           const x0 = 17.6 + padDef.col * (macroPadW + macroGapX);

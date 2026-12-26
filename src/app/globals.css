@@ -7,7 +7,7 @@
 }
 
 :root {
-  --surface-paper: #f2ede0;
+  --surface-paper: #fbfaf6;
   --surface-ink: #0f2736;
   --hairline: #0f2736;
   --ink-strong: #0f2736;
@@ -21,12 +21,6 @@ body {
   margin: 0;
   padding: 0;
   scroll-behavior: smooth;
-}
-
-/* Tactile Kanagawa washi paper grain */
-.paper-grain {
-  background-image: radial-gradient(rgba(15, 39, 54, 0.07) 0.6px, transparent 0.6px);
-  background-size: 6px 6px;
 }
 
 /* Tactile printed ink button press */

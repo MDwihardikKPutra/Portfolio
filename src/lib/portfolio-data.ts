@@ -12,7 +12,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     name: "Archi Studio",
     tag: "React · Editorial",
-    summary: "Architectural studio landing page with minimalist aesthetics and editorial layouts.",
+    summary: "Editorial landing page for an architecture studio.",
     image: "/images/portfolio/archi-studio.webp",
     href: "https://landing-page-archi-studio.vercel.app/",
   },
@@ -26,14 +26,14 @@ export const PROJECTS: ProjectItem[] = [
   {
     name: "Oceanus Energy",
     tag: "React · Corporate",
-    summary: "Corporate company profile focused on sustainable energy sector services.",
+    summary: "Company profile site for a sustainable energy firm.",
     image: "/images/portfolio/oceanus.webp",
     href: "https://oceanusenergy.vercel.app/",
   },
   {
     name: "HRIS Six",
     tag: "Next.js · Prisma",
-    summary: "Human Resource Integration System with streamlined attendance and payroll.",
+    summary: "HR platform covering employee attendance and payroll records.",
     image: "/images/portfolio/hris-six.webp",
     href: "https://hris-six-pi.vercel.app/",
   },
@@ -47,33 +47,57 @@ export const PROJECTS: ProjectItem[] = [
   {
     name: "PGE System",
     tag: "Laravel 11 · Enterprise",
-    summary: "Integrated management platform for critical internal office workflows.",
+    summary: "Internal management platform for office workflows and document control.",
     image: "/images/portfolio/pge-system.webp",
   },
   {
     name: "ScaleUpGo",
     tag: "React · Web Services",
-    summary: "Web development agency landing page showcasing modern business solutions.",
+    summary: "Agency landing page presenting web development packages and contact flow.",
     image: "/images/portfolio/scaleupgo.webp",
     href: "https://scaleupgo.vercel.app/",
   },
   {
     name: "Brewhouse",
     tag: "React · Landing Page",
-    summary: "Modern coffee shop landing page with clean typography and interactive elements.",
+    summary: "Coffee shop landing page with menu highlights and store details.",
     image: "/images/portfolio/brewhouse.webp",
     href: "https://brewhouse-rho.vercel.app/",
   },
 ];
 
-export const SKILL_GROUPS = [
-  { category: "Backend", items: "Laravel 11, PHP, RESTful API" },
-  { category: "Frontend", items: "React, TypeScript, Tailwind CSS, Vite" },
-  { category: "Database", items: "MySQL, PostgreSQL" },
-  {
-    category: "Infrastructure & Ops",
-    items: "Tencent Cloud & TKE, Docker, TCOP/Grafana/CLS, TrueNAS, MikroTik, Zero Trust",
-  },
+export const FULL_TECH_STACK = [
+  "Tencent Cloud",
+  "TKE",
+  "TCOP",
+  "Grafana",
+  "APM",
+  "CLS SQL",
+  "Linux",
+  "Ubuntu 24.04",
+  "Docker",
+  "Nginx",
+  "aaPanel",
+  "TrueNAS Scale",
+  "ZFS",
+  "Nextcloud",
+  "Cloudflare Zero Trust",
+  "MikroTik",
+  "VLAN",
+  "SNI QoS",
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Tailwind CSS",
+  "Vite",
+  "Laravel 11",
+  "PHP",
+  "REST API",
+  "MySQL",
+  "PostgreSQL",
+  "Git",
+  "SSH",
+  "ESP32",
 ];
 
 export const JOURNALS = [
@@ -111,24 +135,6 @@ export const JOURNALS = [
   },
 ];
 
-export const PROCESS_STEPS = [
-  {
-    num: "01",
-    title: "Observe and isolate fast.",
-    detail: "Monitor Tencent Cloud and Kubernetes TKE via TCOP, Grafana, and Tencent CLS SQL queries to isolate HTTP 5xx root causes.",
-  },
-  {
-    num: "02",
-    title: "Stabilize under strict SLA.",
-    detail: "Audit P0 to P4 compliance across 100 to 120 tickets per month in SDMT TeleOWS with evidence-backed SLA pause reviews, IR, and MOM.",
-  },
-  {
-    num: "03",
-    title: "Build, automate, and document.",
-    detail: "Standardize L0 handover SOPs, deploy Ubuntu/aaPanel dashboards, harden TrueNAS Zero Trust servers, and configure MikroTik QoS.",
-  },
-];
-
 export const ARCHIVE_PLATES = Array.from({ length: 11 }, (_, i) => {
   const id = String(i + 1).padStart(2, "0");
   return {
@@ -145,13 +151,3 @@ export const CONTACT = {
   linkedin: "https://www.linkedin.com/in/mokhamad-dwihardik-kusuma-putra-470854190/",
   github: "https://github.com/MDwihardikKPutra",
 };
-
-export const SCENE_CROSSHAIRS: { x: number; yVh: number; yPx: number }[] = [
-  { x: 55.6, yVh: 59.8, yPx: 0 }, // 0: Home
-  { x: 28, yVh: 0, yPx: 120 },    // 1: About
-  { x: 21, yVh: 0, yPx: 120 },    // 2: Projects
-  { x: 33, yVh: 0, yPx: 128 },    // 3: Log
-  { x: 20, yVh: 0, yPx: 120 },    // 4: Archive
-  { x: 38, yVh: 0, yPx: 136 },    // 5: Process
-  { x: 28, yVh: 0, yPx: 120 },    // 6: Contact
-];
