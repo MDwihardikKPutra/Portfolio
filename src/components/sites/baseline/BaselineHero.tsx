@@ -11,7 +11,6 @@ import {
   type SceneIndex,
 } from "@/lib/portfolio-data";
 import { IsometricVisual } from "./IsometricVisual";
-import { IsometricSceneEmblem } from "./IsometricSceneEmblem";
 
 const SECTIONS: {
   idx: SceneIndex;
@@ -183,7 +182,6 @@ function UiIcon({
 
 export function BaselineHero() {
   const [scene, setScene] = useState<SceneIndex>(0);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeJournal, setActiveJournal] = useState(JOURNALS[0].num);
   const [rightPanel, setRightPanel] = useState<"default" | "log" | "projects" | "archive">("default");
   const [activePlateIdx, setActivePlateIdx] = useState<number | null>(null);
@@ -225,12 +223,6 @@ export function BaselineHero() {
   }, []);
 
   const goTo = useCallback((next: SceneIndex) => {
-    setMobileMenuOpen(false);
-    // Mobile switches full-screen sections; desktop stays on Home and swaps rightPanel in-place.
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
-      setScene(next);
-      return;
-    }
     setScene(0);
     if (next === 0) setRightPanel("default");
     else if (next === 2) setRightPanel("projects");
@@ -273,7 +265,7 @@ export function BaselineHero() {
   const activeJournalItem = JOURNALS.find((j) => j.num === activeJournal) ?? JOURNALS[0];
 
   return (
-    <div className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-[#fbfaf6] text-[#0f2736]">
+    <div className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-[#ffffff] text-[#0f2736]">
       {/* Subtle terracotta progress accent */}
       <div
         aria-hidden="true"
@@ -477,7 +469,7 @@ export function BaselineHero() {
                 </button>
                 <a
                   href={`mailto:${CONTACT.email}`}
-                  className="h-[36px] px-4 inline-flex items-center gap-2 bg-[#fbfaf6] text-[#0f2736] border-2 border-[#0f2736] text-[12px] tracking-[-0.02em] ink-press"
+                  className="h-[36px] px-4 inline-flex items-center gap-2 bg-[#ffffff] text-[#0f2736] border-2 border-[#0f2736] text-[12px] tracking-[-0.02em] ink-press"
                 >
                   <UiIcon name="mail" className="w-[13px] h-[13px] shrink-0" />
                   <span>Send an email</span>
@@ -773,7 +765,7 @@ export function BaselineHero() {
                             const prev = JOURNALS[(inlineIdx - 1 + JOURNALS.length) % JOURNALS.length];
                             setActiveJournal(prev.num);
                           }}
-                          className="h-[32px] px-3 border-2 border-[#0f2736] bg-[#fbfaf6] text-[11.5px] text-[#0f2736] ink-press"
+                          className="h-[32px] px-3 border-2 border-[#0f2736] bg-[#ffffff] text-[11.5px] text-[#0f2736] ink-press"
                         >
                           &larr; Prev
                         </button>
@@ -783,7 +775,7 @@ export function BaselineHero() {
                             const next = JOURNALS[(inlineIdx + 1) % JOURNALS.length];
                             setActiveJournal(next.num);
                           }}
-                          className="h-[32px] px-3 border-2 border-[#0f2736] bg-[#fbfaf6] text-[11.5px] text-[#0f2736] ink-press"
+                          className="h-[32px] px-3 border-2 border-[#0f2736] bg-[#ffffff] text-[11.5px] text-[#0f2736] ink-press"
                         >
                           Next &rarr;
                         </button>
@@ -796,7 +788,7 @@ export function BaselineHero() {
 
             {/* Right Column In-Place Switch: All 8 Selected Projects (edge-to-edge flush, scrollable only on short screens) */}
             <section className={`${slotClass(rightPanel === "projects")} right-0 top-0 bottom-0 w-[32%] p-0 flex flex-col justify-start`}>
-              <div className="px-5 py-3 flex items-center justify-between border-b border-[#0f2736]/20 text-[10.5px] shrink-0 bg-[#fbfaf6]">
+              <div className="px-5 py-3 flex items-center justify-between border-b border-[#0f2736]/20 text-[10.5px] shrink-0 bg-[#ffffff]">
                 <button
                   type="button"
                   onClick={() => setRightPanel("default")}
@@ -845,7 +837,7 @@ export function BaselineHero() {
 
             {/* Right Column In-Place Switch: Visual Archive (11 Photos, edge-to-edge flush, scrollable only on short screens) */}
             <section className={`${slotClass(rightPanel === "archive")} right-0 top-0 bottom-0 w-[32%] p-0 flex flex-col justify-start`}>
-              <div className="px-5 py-3 flex items-center justify-between border-b border-[#0f2736]/20 text-[10.5px] shrink-0 bg-[#fbfaf6]">
+              <div className="px-5 py-3 flex items-center justify-between border-b border-[#0f2736]/20 text-[10.5px] shrink-0 bg-[#ffffff]">
                 <button
                   type="button"
                   onClick={() => setRightPanel("default")}
@@ -885,267 +877,37 @@ export function BaselineHero() {
         </main>
       </div>
 
-      {/* ================= MOBILE SINGLE-PAGE STUDIO ================= */}
-      <div className="md:hidden h-full flex flex-col">
-        <header className="px-4 pt-3 pb-2.5 border-b border-[#0f2736]/20 flex items-center justify-between gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => goTo(0)}
-            aria-label="Dyko Putra Home"
-            className="min-h-[44px] inline-flex items-center text-[15px] tracking-[-0.03em]"
-          >
+      {/* ================= MOBILE MINIMAL STUDIO (No Navbar: Name + Headline + PC + Let's Talk) ================= */}
+      <div className="md:hidden h-full w-full bg-[#ffffff] px-6 py-8 flex flex-col items-center justify-center text-center gap-6">
+        <div className="space-y-2.5 max-w-[340px]">
+          <p className="text-[14px] font-medium tracking-[-0.02em] text-[#0f2736] hover:text-[#b85c44] transition-colors">
             Dyko Putra
-          </button>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setContactOpen(true)}
-              className="min-h-[44px] px-3.5 inline-flex items-center bg-[#0f2736] text-[#f2ede0] border-2 border-[#0f2736] text-[12px]"
-            >
-              Let&apos;s Talk
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-label="Toggle menu"
-              aria-expanded={mobileMenuOpen}
-              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center"
-            >
-              <span className="grid grid-cols-3 gap-[4px]" aria-hidden="true">
-                {Array.from({ length: 9 }).map((_, i) => (
-                  <span key={i} className="w-[4px] h-[4px] rounded-full bg-[#0f2736]" />
-                ))}
-              </span>
-            </button>
-          </div>
-        </header>
-
-        {mobileMenuOpen && (
-          <nav
-            aria-label="Mobile navigation"
-            className="fixed inset-x-0 top-[68px] z-40 px-4 py-4 border-y bg-[#fbfaf6] border-[#0f2736]/25 flex flex-col gap-1"
-          >
-            {SECTIONS.map((item) => (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => goTo(item.idx)}
-                className="text-left min-h-[44px] py-2 text-[16px] font-medium"
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
-        )}
-
-        <div className="flex-1 min-h-0 overflow-y-auto px-4 py-5 space-y-5">
-          {scene === 0 && (
-            <div className="space-y-6 pb-4">
-              <div className="space-y-2.5">
-                <h1 className="text-[30px] font-normal leading-[1.02] tracking-[-0.03em] text-[#0f2736]/55">
-                  Making things work,{" "}
-                  <span className="text-[#0f2736]">then making them matter.</span>
-                </h1>
-                <p className="text-[13px] leading-[1.5] text-[#0f2736]/75">
-                  Mokhamad Dwihardik Kusuma Putra (Dyko). Cloud Operations, IT Infrastructure, and Web Engineer in Jakarta.
-                </p>
-              </div>
-
-              <div className="w-full max-w-[340px] mx-auto">
-                <IsometricVisual
-                  active={false}
-                  sectionLabel="hello."
-                  activeScene={scene}
-                  onSelectScene={goTo}
-                  talkOpen={contactOpen}
-                  onOpenTalk={() => setContactOpen(true)}
-                />
-              </div>
-
-              <div className="flex flex-wrap gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => goTo(2)}
-                  className="min-h-[42px] px-4 inline-flex items-center gap-2 bg-[#0f2736] text-[#f2ede0] border-2 border-[#0f2736] text-[12.5px] ink-press"
-                >
-                  <UiIcon name="grid" className="w-[13px] h-[13px]" />
-                  <span>View selected projects</span>
-                </button>
-                <a
-                  href={`mailto:${CONTACT.email}`}
-                  className="min-h-[42px] px-4 inline-flex items-center gap-2 bg-[#fbfaf6] text-[#0f2736] border-2 border-[#0f2736] text-[12.5px] ink-press"
-                >
-                  <UiIcon name="mail" className="w-[13px] h-[13px]" />
-                  <span>Send an email</span>
-                </a>
-              </div>
-
-              <div className="relative overflow-hidden bg-[#0f2736] aspect-[16/9] w-full flex flex-col items-start justify-end p-4 text-left">
-                <Image
-                  src="/images/portfolio/hero.webp"
-                  alt="M. Dwihardik Kusuma Putra overlooking the sea"
-                  fill
-                  priority
-                  unoptimized
-                  className="object-cover object-[22%_center]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0f2736]/80 via-[#0f2736]/20 to-transparent" />
-                <span className="relative z-10 text-[13px] font-medium text-[#f2ede0]">M. Dwihardik Kusuma Putra</span>
-                <span className="relative z-10 text-[11px] text-[#f2ede0]/80">Jakarta, ID (WIB) &middot; ID / EN</span>
-              </div>
-
-              {/* Work Experience */}
-              <div className="space-y-4 pt-3 border-t border-[#0f2736]/15">
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[11px] text-[#0f2736]/55">
-                    <span className="inline-flex items-center gap-1.5">
-                      <UiIcon name="briefcase" className="w-[12.5px] h-[12.5px] text-[#b85c44]" />
-                      <span>Current Role</span>
-                    </span>
-                    <span>Jun 2026 - Present</span>
-                  </div>
-                  <p className="text-[15px] font-medium text-[#0f2736]">L1 Technical Support / Cloud Operations</p>
-                  <p className="text-[12.5px] text-[#0f2736]/80">PT XLSMART Telecom Sejahtera Tbk</p>
-                  <ul className="space-y-1 text-[12px] leading-[1.45] text-[#0f2736]/75 pt-1">
-                    <li>&middot; Tencent Cloud &amp; TKE monitoring via TCOP and Grafana</li>
-                    <li>&middot; HTTP 5xx RCA with APM traces and CLS SQL</li>
-                    <li>&middot; P0 to P4 SLA audits (100 to 120 tickets/mo in SDMT TeleOWS)</li>
-                    <li>&middot; L0 handover PIC coordinating escalations to Huawei</li>
-                  </ul>
-                </div>
-
-                <div className="space-y-1.5 pt-3 border-t border-[#0f2736]/12">
-                  <div className="flex items-center justify-between text-[11px] text-[#0f2736]/55">
-                    <span className="inline-flex items-center gap-1.5">
-                      <UiIcon name="briefcase" className="w-[12.5px] h-[12.5px] text-[#1b435c]" />
-                      <span>Previous Role</span>
-                    </span>
-                    <span>Apr 2025 - Jun 2026</span>
-                  </div>
-                  <p className="text-[14.5px] font-medium text-[#0f2736]">IT Staff &amp; Document Control</p>
-                  <p className="text-[12.5px] text-[#0f2736]/80">PT Puri Ganesha Engineering</p>
-                  <ul className="space-y-1 text-[12px] leading-[1.45] text-[#0f2736]/75 pt-1">
-                    <li>&middot; TrueNAS Scale &amp; Nextcloud behind Cloudflare Zero Trust Tunnel</li>
-                    <li>&middot; Automated ZFS snapshots and Ubuntu 24.04 internal web apps</li>
-                    <li>&middot; MikroTik SNI QoS, VLAN isolation, and firewall hardening</li>
-                    <li>&middot; ESP32 biometric key cabinet with Google Sheets logging</li>
-                  </ul>
-                </div>
-
-                <div className="space-y-1 pt-3 border-t border-[#0f2736]/12">
-                  <div className="flex items-center justify-between text-[11px] text-[#0f2736]/55">
-                    <span className="inline-flex items-center gap-1.5">
-                      <UiIcon name="cap" className="w-[13px] h-[13px] text-[#1b435c]" />
-                      <span>Education</span>
-                    </span>
-                    <span>2020–2024</span>
-                  </div>
-                  <p className="text-[13px] font-medium text-[#0f2736]">
-                    D4 Informatics Engineering &middot; Politeknik Negeri Malang
-                  </p>
-                  <p className="text-[12px] text-[#0f2736]/65">
-                    Thesis: Deep Learning CBIR (Inception V3 CNN)
-                  </p>
-                </div>
-              </div>
-
-              {/* Mobile Full Tech Stack */}
-              <div className="space-y-2 pt-3 border-t border-[#0f2736]/15">
-                <p className="text-[11px] text-[#0f2736]/55">Full Tech Stack</p>
-                <dl className="space-y-1.5 text-[11.5px] leading-[1.5]">
-                  {FULL_TECH_STACK.map((row) => (
-                    <div key={row.group} className="grid grid-cols-[64px_1fr] gap-2">
-                      <dt className="text-[#b85c44] font-medium">{row.group}</dt>
-                      <dd className="text-[#0f2736]/80">{row.items.join(" · ")}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-
-              {/* Mobile Social Icons */}
-              <div className="flex items-center justify-center gap-6 pt-3 border-t border-[#0f2736]/15 text-[#0f2736]/80">
-                <a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="p-2">
-                  <UiIcon name="linkedin" className="w-[18px] h-[18px]" />
-                </a>
-                <a href={CONTACT.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="p-2">
-                  <UiIcon name="github" className="w-[18px] h-[18px]" />
-                </a>
-                <a href={CONTACT.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" className="p-2">
-                  <UiIcon name="whatsapp" className="w-[18px] h-[18px]" />
-                </a>
-                <a href={`mailto:${CONTACT.email}`} aria-label="Email" className="p-2">
-                  <UiIcon name="mail" className="w-[18px] h-[18px]" />
-                </a>
-              </div>
-            </div>
-          )}
-
-          {scene === 2 && (
-            <div className="grid grid-cols-2 gap-3">
-              {PROJECTS.map((project) => (
-                <a
-                  key={project.name}
-                  href={project.href ?? "#"}
-                  target={project.href ? "_blank" : undefined}
-                  rel={project.href ? "noopener noreferrer" : undefined}
-                  className="flex flex-col gap-1"
-                >
-                  <div className="relative aspect-[16/10] border-2 border-[#0f2736] overflow-hidden">
-                    <Image src={project.image} alt={project.name} fill unoptimized className="object-cover object-top" />
-                  </div>
-                  <span className="text-[12px] font-medium truncate">{project.name}</span>
-                </a>
-              ))}
-            </div>
-          )}
-
-          {scene === 3 && (
-            <ul className="border-t border-[#0f2736]/20">
-              {JOURNALS.map((j) => (
-                <li key={j.num} className="py-3 border-b border-[#0f2736]/20 space-y-1">
-                  <p className="text-[14px] font-medium">{j.num} · {j.title}</p>
-                  <p className="text-[12px] text-[#0f2736]/65">{j.summary}</p>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {scene === 4 && (
-            <div className="grid grid-cols-2 gap-2">
-              {ARCHIVE_PLATES.map((plate, index) => (
-                <button
-                  key={plate.id}
-                  type="button"
-                  onClick={() => setActivePlateIdx(index)}
-                  className="relative aspect-[4/3] overflow-hidden bg-[#0f2736]/5"
-                >
-                  <Image src={plate.src} alt={plate.alt} fill unoptimized className="object-cover" />
-                </button>
-              ))}
-            </div>
-          )}
-
+          </p>
+          <h1 className="text-[28px] font-normal leading-[1.05] tracking-[-0.03em] text-[#0f2736]/55">
+            Making things work,{" "}
+            <span className="text-[#0f2736]">then making them matter.</span>
+          </h1>
         </div>
 
-        {/* Mobile bottom isometric dock */}
-        <div className="px-2 py-2 border-t border-[#0f2736]/20 grid grid-cols-4 gap-1 shrink-0 bg-[#fbfaf6]">
-          {SECTIONS.map((item) => {
-            const active = scene === item.idx;
-            return (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => goTo(item.idx)}
-                className={`py-1 flex flex-col items-center border ${
-                  active ? "border-[#b85c44] bg-[#b85c44]/10" : "border-transparent"
-                }`}
-              >
-                <IsometricSceneEmblem scene={item.idx} dark={false} compact />
-                <span className="text-[9px] truncate">{item.label}</span>
-              </button>
-            );
-          })}
+        <div className="w-full max-w-[340px] mx-auto">
+          <IsometricVisual
+            active={false}
+            sectionLabel="hello."
+            activeScene={scene}
+            onSelectScene={goTo}
+            talkOpen={contactOpen}
+            onOpenTalk={() => setContactOpen(true)}
+          />
         </div>
+
+        <button
+          type="button"
+          onClick={() => setContactOpen(true)}
+          className="h-[44px] px-7 inline-flex items-center gap-2 bg-[#0f2736] text-[#f2ede0] border-2 border-[#0f2736] text-[13px] font-medium tracking-[-0.015em] ink-press"
+        >
+          <UiIcon name="chat" className="w-[14px] h-[14px]" />
+          <span>Let&apos;s Talk</span>
+        </button>
       </div>
 
       {/* Full-screen Archive plate viewer */}
@@ -1167,7 +929,7 @@ export function BaselineHero() {
             <button
               type="button"
               onClick={() => setActivePlateIdx(null)}
-              className="min-h-[44px] px-4 border border-[#f2ede0]/35 hover:bg-[#fbfaf6] hover:text-[#0f2736] transition-colors"
+              className="min-h-[44px] px-4 border border-[#f2ede0]/35 hover:bg-[#ffffff] hover:text-[#0f2736] transition-colors"
             >
               Close
             </button>
@@ -1244,7 +1006,7 @@ export function BaselineHero() {
             <div className="flex flex-col gap-3">
               <a
                 href={`mailto:${CONTACT.email}`}
-                className="w-full h-11 bg-[#fbfaf6] text-[#0f2736] border-2 border-[#f2ede0] text-[13px] flex items-center justify-center gap-2 ink-press-dark"
+                className="w-full h-11 bg-[#ffffff] text-[#0f2736] border-2 border-[#f2ede0] text-[13px] flex items-center justify-center gap-2 ink-press-dark"
               >
                 <span>{CONTACT.email}</span>
                 <ArrowUpRight />
