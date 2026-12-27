@@ -135,4 +135,5 @@ export const CONTACT = {
   whatsapp: "https://wa.me/6287856324656",
   linkedin: "https://www.linkedin.com/in/mokhamad-dwihardik-kusuma-putra-470854190/",
   github: "https://github.com/MDwihardikKPutra",
+  medium: "https://medium.com/",
 };

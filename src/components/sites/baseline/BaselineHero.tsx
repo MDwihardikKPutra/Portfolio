@@ -59,6 +59,7 @@ function ArrowUpRight({ className = "w-2.5 h-2.5" }: { className?: string }) {
 type IconName =
   | "linkedin"
   | "github"
+  | "medium"
   | "whatsapp"
   | "mail"
   | "briefcase"
@@ -90,6 +91,12 @@ function UiIcon({
       return (
         <svg viewBox="0 0 16 16" fill="currentColor" className={className} aria-hidden="true">
           <path d="M8 1.2a6.8 6.8 0 0 0-2.15 13.25c.34.06.47-.15.47-.33v-1.2c-1.9.41-2.3-.92-2.3-.92-.31-.79-.76-1-.76-1-.62-.43.05-.42.05-.42.69.05 1.05.71 1.05.71.61 1.05 1.6.75 1.99.57.06-.44.24-.75.43-.92-1.52-.17-3.12-.76-3.12-3.38 0-.75.27-1.36.7-1.84-.07-.17-.3-.87.07-1.81 0 0 .58-.19 1.88.7a6.5 6.5 0 0 1 3.42 0c1.3-.89 1.88-.7 1.88-.7.37.94.14 1.64.07 1.81.44.48.7 1.09.7 1.84 0 2.63-1.6 3.2-3.13 3.37.25.21.46.63.46 1.27v1.88c0 .18.12.4.47.33A6.8 6.8 0 0 0 8 1.2Z" />
+        </svg>
+      );
+    case "medium":
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+          <path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12ZM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42ZM24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12Z" />
         </svg>
       );
     case "whatsapp":
@@ -1019,6 +1026,36 @@ export function BaselineHero() {
               >
                 <span>WhatsApp ({CONTACT.phone})</span>
                 <ArrowUpRight />
+              </a>
+            </div>
+
+            <div className="pt-3 border-t border-[#f2ede0]/20 flex items-center justify-center gap-6">
+              <a
+                href={CONTACT.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="p-2 text-[#f2ede0]/80 hover:text-[#e87a5e] hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <UiIcon name="linkedin" className="w-[18px] h-[18px]" />
+              </a>
+              <a
+                href={CONTACT.medium}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Medium"
+                className="p-2 text-[#f2ede0]/80 hover:text-[#e87a5e] hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <UiIcon name="medium" className="w-[20px] h-[20px]" />
+              </a>
+              <a
+                href={CONTACT.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="p-2 text-[#f2ede0]/80 hover:text-[#e87a5e] hover:-translate-y-0.5 transition-all duration-200"
+              >
+                <UiIcon name="github" className="w-[18px] h-[18px]" />
               </a>
             </div>
           </div>
