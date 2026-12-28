@@ -48,6 +48,14 @@ const MOVIES: MovieItem[] = [
     image: "/images/personal/movie-01.jpg",
     note: "A quiet, funny, painfully honest film about grief, second chances, and how real love rarely follows a clean screenplay. The decision to shoot in black and white makes every ordinary conversation—holding flowers, walking through empty corridors, learning to smile again—feel intimate without forcing sentimentality.",
   },
+  {
+    id: "02",
+    year: "2010",
+    title: "Solanin",
+    director: "Takahiro Miki",
+    image: "/images/personal/movie-02.jpg",
+    note: "Standing on a quiet riverbank in your twenties, unsure whether to chase the thing you love or settle into a safer routine—Solanin captures that exact hesitation without dressing it up. When loss interrupts the ordinary, the film stays gentle, trusting silence and one final song to carry everything words can't.",
+  },
 ];
 
 const BOOKS: BookItem[] = [
@@ -479,7 +487,7 @@ export function PersonalSpace() {
 
                 <article className="flex flex-col gap-4 max-w-[520px]">
                   {currentMovie.image ? (
-                    <div className="relative w-full aspect-[16/9] bg-[#f4f4f4] overflow-hidden">
+                    <div className="relative w-full aspect-[19/8] bg-[#f4f4f4] overflow-hidden">
                       <Image
                         src={currentMovie.image}
                         alt={currentMovie.title}
