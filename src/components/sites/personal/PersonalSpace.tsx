@@ -575,9 +575,9 @@ export function PersonalSpace() {
           >
             <div className="w-full max-w-[1240px] mx-auto my-auto flex flex-col gap-6">
               <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr_1fr] gap-10 lg:gap-12 items-start">
-                {/* Left column: Media player + tracklist underneath */}
-                <div className="flex flex-col gap-7">
-                  <article className="flex flex-col gap-4">
+                {/* Left column: Media player + tracklist underneath (on mobile, tracklist moves to very bottom) */}
+                <div className="contents lg:flex lg:flex-col lg:gap-7">
+                  <article className="order-1 lg:order-none flex flex-col gap-4">
                     <div className="flex items-center gap-4">
                       <button
                         type="button"
@@ -719,8 +719,8 @@ export function PersonalSpace() {
                     )}
                   </article>
 
-                  {/* Tracklist directly beneath media player */}
-                  <ul className="space-y-0.5 text-[12px]">
+                  {/* Tracklist directly beneath media player on desktop, bottom on mobile */}
+                  <ul className="order-4 lg:order-none space-y-0.5 text-[12px]">
                     {TRACKS.map((t, idx) => (
                       <li key={t.id}>
                         <button
@@ -747,7 +747,7 @@ export function PersonalSpace() {
                 </div>
 
                 {/* Column 2: Paragraphs 1-3 + 19:6 photo after paragraph 1 */}
-                <div className="flex flex-col gap-3 min-w-0">
+                <div className="order-2 lg:order-none flex flex-col gap-3 min-w-0">
                   {(() => {
                     const paragraphs = currentTrack.note ? currentTrack.note.split("\n\n") : [];
                     const first = paragraphs[0];
@@ -781,7 +781,7 @@ export function PersonalSpace() {
                 </div>
 
                 {/* Column 3: Paragraphs 4-5 + matching 19:6 photo underneath */}
-                <aside className="flex flex-col gap-3 min-w-0">
+                <aside className="order-3 lg:order-none flex flex-col gap-3 min-w-0">
                   {(() => {
                     const paragraphs = currentTrack.note ? currentTrack.note.split("\n\n") : [];
                     const tail = paragraphs.slice(3);
