@@ -298,48 +298,46 @@ export function PersonalSpace() {
           </section>
         )}
 
-        {/* ================= TAB B: NOTES ================= */}
+        {/* ================= TAB B / C / D: SHARED QUIET LAYOUT ================= */}
         {tab === "notes" && (
           <section
             key="notes"
             className="tab-panel-enter absolute inset-x-0 top-0 bottom-[calc(50%-36px)] sm:bottom-[calc(50%-44px)] md:bottom-[calc(50%-52px)] overflow-y-auto px-6 md:px-10 py-8 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="w-full max-w-[1280px] mx-auto mt-auto flex flex-col gap-8">
-              <div className="flex items-end justify-between gap-4">
-                <h2 className="font-serif text-[clamp(44px,6.5vw,76px)] font-normal leading-[0.92] tracking-[-0.04em]">
-                  Notes
+            <div className="w-full max-w-[920px] mx-auto mt-auto flex flex-col gap-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
+                  notes
                 </h2>
-                <span className="font-mono text-[9.5px] tracking-[0.08em] text-[#111111]/45 uppercase pb-2">
-                  Personal notes
-                </span>
+                <span className="text-[11px] text-[#111111]/40">personal notes</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-8 md:gap-12 items-start">
-                <ul className="font-mono text-[10.5px]">
+              <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 md:gap-12 items-start">
+                <ul className="space-y-0.5 text-[12px]">
                   {PERSONAL_NOTES.map((n, idx) => (
                     <li key={n.id}>
                       <button
                         type="button"
                         onClick={() => setNoteIdx(idx)}
-                        className={`w-full py-3 flex items-center justify-between gap-3 text-left transition-colors ${
-                          idx === noteIdx ? "text-[#111111] font-medium" : "text-[#111111]/55 hover:text-[#111111]"
+                        className={`w-full py-1.5 flex items-baseline justify-between gap-3 text-left transition-colors ${
+                          idx === noteIdx ? "text-[#111111]" : "text-[#111111]/35 hover:text-[#111111]/70"
                         }`}
                       >
                         <span className="truncate">{n.title}</span>
-                        <span className="tabular-nums opacity-50">{n.date}</span>
+                        <span className="shrink-0 text-[11px] tabular-nums text-[#111111]/35">{n.date}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
 
-                <article className="space-y-2.5 max-w-[480px]">
-                  <p className="font-mono text-[9.5px] tracking-[0.08em] text-[#111111]/55 uppercase tabular-nums">
+                <article className="space-y-2 max-w-[460px]">
+                  <p className="text-[11px] tabular-nums text-[#111111]/40">
                     {currentNote.id} · {currentNote.date}
                   </p>
-                  <h3 className="font-serif text-[30px] font-normal leading-[1.15]">
+                  <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
                     {currentNote.title}
                   </h3>
-                  <p className="text-[14px] leading-[1.7] text-[#111111]/70 pt-2">
+                  <p className="text-[13.5px] leading-[1.65] text-[#111111]/65 pt-1">
                     {currentNote.body}
                   </p>
                 </article>
@@ -348,117 +346,106 @@ export function PersonalSpace() {
           </section>
         )}
 
-        {/* ================= TAB C: BOOKS ================= */}
         {tab === "books" && (
           <section
             key="books"
             className="tab-panel-enter absolute inset-x-0 top-0 bottom-[calc(50%-36px)] sm:bottom-[calc(50%-44px)] md:bottom-[calc(50%-52px)] overflow-y-auto px-6 md:px-10 py-8 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-          <div className="w-full max-w-[1280px] mx-auto mt-auto flex flex-col gap-8">
-            <div className="flex items-end justify-between gap-4">
-              <h2 className="font-serif text-[clamp(44px,6.5vw,76px)] font-normal leading-[0.92] tracking-[-0.04em]">
-                Books
-              </h2>
-              <span className="font-mono text-[9.5px] tracking-[0.08em] text-[#111111]/45 uppercase pb-2">
-                Placeholder shelf
-              </span>
-            </div>
+            <div className="w-full max-w-[920px] mx-auto mt-auto flex flex-col gap-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
+                  books
+                </h2>
+                <span className="text-[11px] text-[#111111]/40">reading shelf</span>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-8 md:gap-12 items-start">
-              <ul className="font-mono text-[10.5px]">
-                {BOOKS.map((b, idx) => (
-                  <li key={b.id}>
-                    <button
-                      type="button"
-                      onClick={() => setBookIdx(idx)}
-                      className={`w-full py-3 flex items-center justify-between gap-3 text-left transition-colors ${
-                        idx === bookIdx ? "text-[#111111] font-medium" : "text-[#111111]/55 hover:text-[#111111]"
-                      }`}
-                    >
-                      <span className="truncate">{b.title}</span>
-                      <span className="tabular-nums opacity-50">{b.id}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 md:gap-12 items-start">
+                <ul className="space-y-0.5 text-[12px]">
+                  {BOOKS.map((b, idx) => (
+                    <li key={b.id}>
+                      <button
+                        type="button"
+                        onClick={() => setBookIdx(idx)}
+                        className={`w-full py-1.5 flex items-baseline justify-between gap-3 text-left transition-colors ${
+                          idx === bookIdx ? "text-[#111111]" : "text-[#111111]/35 hover:text-[#111111]/70"
+                        }`}
+                      >
+                        <span className="truncate">{b.title}</span>
+                        <span className="shrink-0 text-[11px] tabular-nums text-[#111111]/35">{b.id}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
 
-              <div className="space-y-2.5 max-w-[480px]">
-                <p className="font-mono text-[9.5px] tracking-[0.08em] text-[#111111]/55 uppercase">
-                  {currentBook.status}
-                </p>
-                <h3 className="font-serif text-[30px] font-normal leading-[1.15]">
-                  {currentBook.title}
-                </h3>
-                <p className="text-[13px] text-[#111111]/55">{currentBook.author}</p>
-                <p className="text-[14px] leading-[1.7] text-[#111111]/70 pt-2">
-                  {currentBook.note}
-                </p>
+                <article className="space-y-2 max-w-[460px]">
+                  <p className="text-[11px] tabular-nums text-[#111111]/40">
+                    {currentBook.status.toLowerCase()} · {currentBook.author}
+                  </p>
+                  <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
+                    {currentBook.title}
+                  </h3>
+                  <p className="text-[13.5px] leading-[1.65] text-[#111111]/65 pt-1">
+                    {currentBook.note}
+                  </p>
+                </article>
               </div>
             </div>
-          </div>
           </section>
         )}
 
-        {/* ================= TAB D: MUSIC ================= */}
         {tab === "music" && (
           <section
             key="music"
             className="tab-panel-enter absolute inset-x-0 top-0 bottom-[calc(50%-36px)] sm:bottom-[calc(50%-44px)] md:bottom-[calc(50%-52px)] overflow-y-auto px-6 md:px-10 py-8 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-          <div className="w-full max-w-[1280px] mx-auto mt-auto flex flex-col gap-8">
-            <div className="flex items-end justify-between gap-4">
-              <h2 className="font-serif text-[clamp(44px,6.5vw,76px)] font-normal leading-[0.92] tracking-[-0.04em]">
-                Music
-              </h2>
-              <span className="font-mono text-[9.5px] tracking-[0.08em] text-[#111111]/45 uppercase pb-2">
-                Placeholder rotation
-              </span>
-            </div>
-
-            <div className="max-w-[680px] space-y-6">
-              <div className="flex items-center justify-between gap-4 pb-4">
-                <div>
-                  <p className="font-mono text-[9.5px] tracking-[0.08em] text-[#111111]/55 uppercase">
-                    {playing ? "PLAYING (VISUAL)" : "PAUSED"} · {currentTrack.id}
-                  </p>
-                  <h3 className="font-serif text-[26px] font-normal mt-0.5">
-                    {currentTrack.title}
-                  </h3>
-                  <p className="text-[13px] text-[#111111]/55">{currentTrack.artist}</p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setPlaying((p) => !p)}
-                  className="font-mono text-[10px] tracking-[0.08em] px-3 py-1.5 border border-[#111111]/25 hover:bg-[#111111] hover:text-[#ffffff] transition-colors"
-                >
-                  {playing ? "PAUSE" : "PLAY"}
-                </button>
+            <div className="w-full max-w-[920px] mx-auto mt-auto flex flex-col gap-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
+                  music
+                </h2>
+                <span className="text-[11px] text-[#111111]/40">on rotation</span>
               </div>
 
-              <ul className="font-mono text-[11px]">
-                {TRACKS.map((t, idx) => (
-                  <li key={t.id}>
+              <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 md:gap-12 items-start">
+                <ul className="space-y-0.5 text-[12px]">
+                  {TRACKS.map((t, idx) => (
+                    <li key={t.id}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setTrackIdx(idx);
+                          setPlaying(true);
+                        }}
+                        className={`w-full py-1.5 flex items-baseline justify-between gap-3 text-left transition-colors ${
+                          idx === trackIdx ? "text-[#111111]" : "text-[#111111]/35 hover:text-[#111111]/70"
+                        }`}
+                      >
+                        <span className="truncate">{t.title}</span>
+                        <span className="shrink-0 text-[11px] tabular-nums text-[#111111]/35">{t.duration}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+
+                <article className="space-y-2 max-w-[460px]">
+                  <p className="text-[11px] tabular-nums text-[#111111]/40">
+                    {playing ? "playing" : "paused"} · {currentTrack.id} · {currentTrack.artist}
+                  </p>
+                  <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
+                    {currentTrack.title}
+                  </h3>
+                  <div className="pt-1">
                     <button
                       type="button"
-                      onClick={() => {
-                        setTrackIdx(idx);
-                        setPlaying(true);
-                      }}
-                      className={`w-full py-2.5 flex items-center justify-between text-left transition-colors ${
-                        idx === trackIdx ? "text-[#111111] font-medium" : "text-[#111111]/55 hover:text-[#111111]"
-                      }`}
+                      onClick={() => setPlaying((p) => !p)}
+                      className="text-[12px] text-[#111111]/60 hover:text-[#111111] transition-colors"
                     >
-                      <span>
-                        <span className="tabular-nums mr-3 opacity-50">{t.id}</span>
-                        {t.title}
-                      </span>
-                      <span className="tabular-nums opacity-55">{t.duration}</span>
+                      {playing ? "pause" : "play"}
                     </button>
-                  </li>
-                ))}
-              </ul>
+                  </div>
+                </article>
+              </div>
             </div>
-          </div>
           </section>
         )}
       </main>
