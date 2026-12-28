@@ -26,6 +26,7 @@ interface TrackItem {
   youtubeId?: string;
   timedLyrics?: TimedLyric[];
   note?: string;
+  noteImage?: string;
 }
 
 interface NoteItem {
@@ -48,6 +49,9 @@ const BOOKS: BookItem[] = [
   { id: "04", title: "Next on the list", author: "Author Name", status: "Queued", note: "The next book waiting on your reading list." },
 ];
 
+const DUMMY_SONG_NOTE =
+  "Dummy paragraph one — write how this song felt the first time you heard it, where you were, and what stayed with you afterward.\n\nDummy paragraph two — a short memory tied to the melody, late nights, or a quiet drive that keeps pulling you back whenever it plays.\n\nDummy paragraph three — why this track still belongs on this archive, long after the season it came from has passed.";
+
 const TRACKS: TrackItem[] = [
   {
     id: "01",
@@ -55,7 +59,8 @@ const TRACKS: TrackItem[] = [
     artist: "Murphy Radio",
     duration: "5:36",
     youtubeId: "LM9Ron2I4h0",
-    note: "Write your thought about this song.",
+    note: DUMMY_SONG_NOTE,
+    noteImage: "/images/personal/coast-01.jpg",
     timedLyrics: [
       { time: 221.8, text: "How can we get through it all?" },
       { time: 226.8, text: "With a long enough time" },
@@ -65,10 +70,10 @@ const TRACKS: TrackItem[] = [
       { time: 252.8, text: "" },
     ],
   },
-  { id: "02", title: "Never Meant", artist: "American Football", duration: "4:29", youtubeId: "_NfnXdXpjL0", note: "Write your thought about this song." },
-  { id: "03", title: "Solanin", artist: "ASIAN KUNG-FU GENERATION", duration: "4:35", youtubeId: "xZD1B1TskXs", note: "Write your thought about this song." },
-  { id: "04", title: "another night awake with you on my mind.", artist: "eleventwelfth", duration: "4:07", youtubeId: "dxUFzC0CRyI", note: "Write your thought about this song." },
-  { id: "05", title: "A Sorrowful Reunion", artist: "Reality Club", duration: "4:20", youtubeId: "zCxRCfUeAiI", note: "Write your thought about this song." },
+  { id: "02", title: "Never Meant", artist: "American Football", duration: "4:29", youtubeId: "_NfnXdXpjL0", note: DUMMY_SONG_NOTE, noteImage: "/images/personal/coast-01.jpg" },
+  { id: "03", title: "Solanin", artist: "ASIAN KUNG-FU GENERATION", duration: "4:35", youtubeId: "xZD1B1TskXs", note: DUMMY_SONG_NOTE, noteImage: "/images/personal/coast-01.jpg" },
+  { id: "04", title: "another night awake with you on my mind.", artist: "eleventwelfth", duration: "4:07", youtubeId: "dxUFzC0CRyI", note: DUMMY_SONG_NOTE, noteImage: "/images/personal/coast-01.jpg" },
+  { id: "05", title: "A Sorrowful Reunion", artist: "Reality Club", duration: "4:20", youtubeId: "zCxRCfUeAiI", note: DUMMY_SONG_NOTE, noteImage: "/images/personal/coast-01.jpg" },
 ];
 
 const PERSONAL_PHOTOS = [
@@ -527,7 +532,7 @@ export function PersonalSpace() {
         {tab === "music" && (
           <section
             key="music"
-            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-20 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-24 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
               <div className="flex items-baseline justify-between gap-4">
@@ -536,7 +541,7 @@ export function PersonalSpace() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-[1fr_290px] gap-8 md:gap-12 items-start md:items-center">
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_290px] gap-8 md:gap-12 items-start">
                 {/* Left: Now Playing (turntable + title stacked above play/pause & seek bar) */}
                 <article className="flex flex-col gap-4 max-w-[380px]">
                   <div className="flex items-center gap-5">
@@ -670,12 +675,6 @@ export function PersonalSpace() {
                     </div>
                   </div>
 
-                  {currentTrack.note && (
-                    <p className="text-[12.5px] leading-[1.6] text-[#111111]/55">
-                      {currentTrack.note}
-                    </p>
-                  )}
-
                   {activeLyric && (
                     <p
                       key={activeLyric}
@@ -683,6 +682,24 @@ export function PersonalSpace() {
                     >
                       {activeLyric}
                     </p>
+                  )}
+
+                  {currentTrack.note && (
+                    <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 whitespace-pre-line pt-1">
+                      {currentTrack.note}
+                    </p>
+                  )}
+
+                  {currentTrack.noteImage && (
+                    <div className="relative w-full aspect-[16/10] bg-[#f4f4f4] overflow-hidden mt-1">
+                      <Image
+                        src={currentTrack.noteImage}
+                        alt="Silhouette facing the ocean"
+                        fill
+                        unoptimized
+                        className="object-cover object-center"
+                      />
+                    </div>
                   )}
                 </article>
 
