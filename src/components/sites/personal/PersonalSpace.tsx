@@ -539,14 +539,14 @@ export function PersonalSpace() {
             key="music"
             className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-24 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="w-full max-w-[1160px] mx-auto my-auto flex flex-col gap-6">
+            <div className="w-full max-w-[1240px] mx-auto my-auto flex flex-col gap-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
                   music
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr_290px] gap-10 lg:gap-12 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr_1fr] gap-10 lg:gap-12 items-start">
                 {/* Left column: Media player + tracklist underneath */}
                 <div className="flex flex-col gap-7">
                   <article className="flex flex-col gap-4">
