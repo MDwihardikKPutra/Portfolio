@@ -434,7 +434,6 @@ export function PersonalSpace() {
                 <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
                   music
                 </h2>
-                <span className="text-[11px] text-[#111111]/40">on rotation</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 md:gap-12 items-start">
@@ -463,82 +462,112 @@ export function PersonalSpace() {
                     type="button"
                     onClick={() => setPlaying((p) => !p)}
                     aria-label={playing ? "Pause DVD player" : "Play DVD player"}
-                    className="shrink-0 w-[96px] h-[72px] flex items-center justify-center cursor-pointer group"
+                    className="shrink-0 w-[108px] h-[84px] flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95"
                   >
                     <svg
-                      viewBox="0 0 120 88"
+                      viewBox="0 0 128 96"
                       className="w-full h-full overflow-visible"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
                     >
                       <defs>
-                        <linearGradient id="dvd-top" x1="10" y1="18" x2="110" y2="70" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stopColor="#f5f1e8" />
-                          <stop offset="100%" stopColor="#dfd8cb" />
-                        </linearGradient>
-                        <linearGradient id="dvd-disc" x1="-26" y1="-26" x2="26" y2="26" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stopColor="#d8e9ff" />
-                          <stop offset="28%" stopColor="#f7e3f4" />
-                          <stop offset="52%" stopColor="#fff3d6" />
-                          <stop offset="76%" stopColor="#d5f2ea" />
-                          <stop offset="100%" stopColor="#cfdfff" />
+                        <linearGradient id="cartoon-disc" x1="-26" y1="-26" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#a5d8ff" />
+                          <stop offset="30%" stopColor="#ffc9e8" />
+                          <stop offset="58%" stopColor="#fff3a1" />
+                          <stop offset="82%" stopColor="#96f2d7" />
+                          <stop offset="100%" stopColor="#b197fc" />
                         </linearGradient>
                       </defs>
 
-                      {/* Soft warm ground shadow */}
+                      {/* Chunky cartoon drop shadow */}
                       <polygon
-                        points="12,56 62,82 110,56 60,34"
-                        fill="rgba(36,44,58,0.12)"
+                        points="12,56 64,86 116,56 64,28"
+                        fill="#1b2330"
+                        opacity="0.12"
                       />
-                      {/* Left side chassis face (slate blue-grey) */}
+
+                      {/* Left side chassis face (retro sky-teal) */}
                       <polygon
-                        points="10,44 60,70 60,80 10,54"
-                        fill="#45566b"
-                        stroke="#2e3b4b"
-                        strokeWidth="0.9"
+                        points="10,44 64,72 64,88 10,60"
+                        fill="#5db7de"
+                        stroke="#1b2330"
+                        strokeWidth="2.4"
                         strokeLinejoin="round"
                       />
-                      {/* Right side chassis face (deeper navy-slate) */}
+
+                      {/* Right side chassis face (chunky warm coral) */}
                       <polygon
-                        points="60,70 110,44 110,54 60,80"
-                        fill="#2f3d4f"
-                        stroke="#222d3b"
-                        strokeWidth="0.9"
+                        points="64,72 118,44 118,60 64,88"
+                        fill="#ff8a75"
+                        stroke="#1b2330"
+                        strokeWidth="2.4"
                         strokeLinejoin="round"
                       />
-                      {/* Front indicator LED & tactile colored button accents */}
+
+                      {/* Top deck face (buttery cream) */}
+                      <polygon
+                        points="10,44 64,16 118,44 64,72"
+                        fill="#fff8e7"
+                        stroke="#1b2330"
+                        strokeWidth="2.4"
+                        strokeLinejoin="round"
+                      />
+
+                      {/* Cartoon glossy shine stripe on left top edge */}
+                      <line
+                        x1="23"
+                        y1="40"
+                        x2="42"
+                        y2="30"
+                        stroke="#ffffff"
+                        strokeWidth="3.2"
+                        strokeLinecap="round"
+                      />
+
+                      {/* Front chunky round LED + cartoon buttons */}
                       <circle
-                        cx="69"
-                        cy="70"
-                        r="1.9"
-                        fill={playing ? "#4ade80" : "#e06c65"}
+                        cx="75"
+                        cy="74"
+                        r="3.2"
+                        fill={playing ? "#51cf66" : "#ff6b6b"}
+                        stroke="#1b2330"
+                        strokeWidth="1.6"
                       />
-                      <line x1="78" y1="65.5" x2="84" y2="62.5" stroke="#cbd5e1" strokeWidth="1.2" strokeLinecap="round" />
-                      <line x1="88" y1="60.5" x2="94" y2="57.5" stroke="#93c5fd" strokeWidth="1.2" strokeLinecap="round" />
-                      <line x1="98" y1="55.5" x2="103" y2="53" stroke="#fcd34d" strokeWidth="1.2" strokeLinecap="round" />
-
-                      {/* Top deck face (warm retro cream-silver) */}
-                      <polygon
-                        points="10,44 60,18 110,44 60,70"
-                        fill="url(#dvd-top)"
-                        stroke="#b5ad9e"
-                        strokeWidth="0.9"
-                        strokeLinejoin="round"
+                      <circle
+                        cx="88"
+                        cy="67"
+                        r="3.4"
+                        fill="#ffe066"
+                        stroke="#1b2330"
+                        strokeWidth="1.6"
+                      />
+                      <circle
+                        cx="100"
+                        cy="61"
+                        r="3.4"
+                        fill="#74c0fc"
+                        stroke="#1b2330"
+                        strokeWidth="1.6"
                       />
 
-                      {/* Recessed disc well */}
+                      {/* Left side speaker grill dashes */}
+                      <line x1="22" y1="53" x2="32" y2="58" stroke="#1b2330" strokeWidth="2" strokeLinecap="round" />
+                      <line x1="22" y1="58" x2="32" y2="63" stroke="#1b2330" strokeWidth="2" strokeLinecap="round" />
+
+                      {/* Deep disc well */}
                       <ellipse
-                        cx="60"
+                        cx="64"
                         cy="44"
-                        rx="31"
-                        ry="16.5"
-                        fill="#2a3646"
-                        stroke="#1e2733"
-                        strokeWidth="0.9"
+                        rx="33"
+                        ry="17.5"
+                        fill="#2b3648"
+                        stroke="#1b2330"
+                        strokeWidth="2.2"
                       />
 
-                      {/* Spinning isometric iridescent DVD disc */}
-                      <g transform="translate(60 44) scale(1 0.53)">
+                      {/* Spinning cartoon iridescent DVD disc */}
+                      <g transform="translate(64 44) scale(1 0.53)">
                         <g
                           className={playing ? "disc-spin" : ""}
                           style={{ transformOrigin: "0px 0px", transformBox: "view-box" }}
@@ -547,70 +576,57 @@ export function PersonalSpace() {
                             cx="0"
                             cy="0"
                             r="26"
-                            fill="url(#dvd-disc)"
-                            stroke="#8ba0b8"
-                            strokeWidth="1.1"
+                            fill="url(#cartoon-disc)"
+                            stroke="#1b2330"
+                            strokeWidth="2.2"
                           />
-                          {/* Iridescent spinning light sweeps */}
+                          {/* Playful glossy cartoon wedges */}
                           <path
-                            d="M 0 -25 A 25 25 0 0 1 21 -13 L 0 0 Z"
-                            fill="rgba(59,130,246,0.22)"
+                            d="M 0 -24 A 24 24 0 0 1 20 -13 L 0 0 Z"
+                            fill="rgba(255,255,255,0.48)"
                           />
                           <path
-                            d="M 0 25 A 25 25 0 0 1 -21 13 L 0 0 Z"
-                            fill="rgba(236,72,153,0.18)"
+                            d="M 0 24 A 24 24 0 0 1 -20 13 L 0 0 Z"
+                            fill="rgba(255,255,255,0.34)"
                           />
                           <circle
                             cx="0"
                             cy="0"
-                            r="16"
-                            stroke="rgba(255,255,255,0.65)"
-                            strokeWidth="0.9"
+                            r="15"
+                            stroke="#1b2330"
+                            strokeWidth="1.2"
+                            strokeOpacity="0.22"
                           />
                           <circle
                             cx="0"
                             cy="0"
-                            r="6.5"
-                            fill="#e8edf3"
-                            stroke="#7b8fa6"
-                            strokeWidth="1"
+                            r="7.5"
+                            fill="#fff8e7"
+                            stroke="#1b2330"
+                            strokeWidth="2"
                           />
-                          <circle cx="0" cy="0" r="2.5" fill="#2a3646" />
+                          <circle cx="0" cy="0" r="2.8" fill="#1b2330" />
                         </g>
                       </g>
 
-                      {/* Subtle accent hinge/label marks */}
-                      <line x1="25" y1="36.2" x2="31" y2="33" stroke="#8f8677" strokeWidth="1" strokeLinecap="round" />
-                      <line x1="89" y1="55" x2="95" y2="51.8" stroke="#8f8677" strokeWidth="1" strokeLinecap="round" />
+                      {/* Playful tiny floating music note badge when playing */}
+                      {playing && (
+                        <g fill="#1b2330" transform="translate(106 10)">
+                          <circle cx="3" cy="11" r="2.6" />
+                          <circle cx="11" cy="8.5" r="2.6" />
+                          <path d="M5.2 11V3.5L13.2 1.2V8.5" stroke="#1b2330" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+                        </g>
+                      )}
                     </svg>
                   </button>
 
-                  <div className="space-y-2 min-w-0">
+                  <div className="space-y-1.5 min-w-0 pt-2">
                     <p className="text-[11px] tabular-nums text-[#111111]/40">
-                      {playing ? "playing" : "paused"} · {currentTrack.id} · {currentTrack.artist}
+                      {currentTrack.id} · {currentTrack.artist}
                     </p>
                     <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
                       {currentTrack.title}
                     </h3>
-                    <div className="pt-1 flex items-center gap-4">
-                      <button
-                        type="button"
-                        onClick={() => setPlaying((p) => !p)}
-                        className="text-[12px] text-[#111111]/60 hover:text-[#111111] transition-colors"
-                      >
-                        {playing ? "pause" : "play"}
-                      </button>
-                      {currentTrack.youtubeId && (
-                        <a
-                          href={`https://www.youtube.com/watch?v=${currentTrack.youtubeId}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[11px] text-[#111111]/35 hover:text-[#111111]/70 transition-colors"
-                        >
-                          youtube
-                        </a>
-                      )}
-                    </div>
                   </div>
                 </article>
               </div>
