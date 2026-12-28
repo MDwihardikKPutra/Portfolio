@@ -479,7 +479,7 @@ export function PersonalSpace() {
             src={PERSONAL_PHOTOS[lightboxIdx].src}
             alt={PERSONAL_PHOTOS[lightboxIdx].alt}
             onClick={(e) => e.stopPropagation()}
-            className="max-w-[92vw] max-h-[88dvh] w-auto h-auto object-contain cursor-default"
+            className="max-w-[80vw] sm:max-w-[46vw] max-h-[44dvh] w-auto h-auto object-contain cursor-default"
           />
         </div>
       )}
