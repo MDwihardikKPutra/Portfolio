@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { JOURNALS } from "@/lib/portfolio-data";
 
 type TabKey = "archivio" | "notes" | "books" | "music";
 
@@ -21,7 +20,19 @@ interface TrackItem {
   duration: string;
 }
 
-// Placeholder lists — replace anytime with your real favorite books & tracks.
+interface NoteItem {
+  id: string;
+  date: string;
+  title: string;
+  body: string;
+}
+
+// Placeholder lists — replace anytime with your real personal notes, books & tracks.
+const PERSONAL_NOTES: NoteItem[] = [
+  { id: "01", date: "Dec 2026", title: "Note 01", body: "Write a short personal note here." },
+  { id: "02", date: "Dec 2026", title: "Note 02", body: "A quiet thought, memory, or fragment worth keeping." },
+];
+
 const BOOKS: BookItem[] = [
   { id: "01", title: "Add your current read", author: "Author Name", status: "Reading", note: "Replace with the book you are currently reading and a short note." },
   { id: "02", title: "Favorite fiction title", author: "Author Name", status: "Finished", note: "A novel or piece of fiction that left a lasting impression." },
@@ -66,7 +77,7 @@ const TABS: { key: TabKey; label: string }[] = [
 export function PersonalSpace() {
   const [tab, setTab] = useState<TabKey>("archivio");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const [journalIdx, setJournalIdx] = useState(0);
+  const [noteIdx, setNoteIdx] = useState(0);
   const [bookIdx, setBookIdx] = useState(0);
   const [trackIdx, setTrackIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -84,7 +95,7 @@ export function PersonalSpace() {
   }, [lightboxIdx]);
 
   const count = PERSONAL_PHOTOS.length;
-  const currentJournal = JOURNALS[journalIdx] ?? JOURNALS[0];
+  const currentNote = PERSONAL_NOTES[noteIdx] ?? PERSONAL_NOTES[0];
   const currentBook = BOOKS[bookIdx] ?? BOOKS[0];
   const currentTrack = TRACKS[trackIdx] ?? TRACKS[0];
 
@@ -282,51 +293,47 @@ export function PersonalSpace() {
             key="notes"
             className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 py-6 md:py-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-          <div className="max-w-[1280px] mx-auto flex flex-col gap-10">
-            <h2 className="font-serif text-[clamp(44px,6.5vw,76px)] font-normal leading-[0.92] tracking-[-0.04em]">
-              Notes
-            </h2>
+            <div className="max-w-[1280px] mx-auto flex flex-col gap-10">
+              <div className="flex items-end justify-between gap-4">
+                <h2 className="font-serif text-[clamp(44px,6.5vw,76px)] font-normal leading-[0.92] tracking-[-0.04em]">
+                  Notes
+                </h2>
+                <span className="font-mono text-[9.5px] tracking-[0.08em] text-[#111111]/45 uppercase pb-2">
+                  Personal notes
+                </span>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-8 md:gap-12 items-start">
-              <ul className="font-mono text-[10.5px]">
-                {JOURNALS.map((j, idx) => (
-                  <li key={j.num}>
-                    <button
-                      type="button"
-                      onClick={() => setJournalIdx(idx)}
-                      className={`w-full py-3 text-left transition-colors ${
-                        idx === journalIdx ? "text-[#111111] font-medium" : "text-[#111111]/55 hover:text-[#111111]"
-                      }`}
-                    >
-                      <span className="block text-[9px] opacity-60 tabular-nums">{j.date}</span>
-                      <span className="block mt-0.5 leading-[1.4]">{j.title}</span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-8 md:gap-12 items-start">
+                <ul className="font-mono text-[10.5px]">
+                  {PERSONAL_NOTES.map((n, idx) => (
+                    <li key={n.id}>
+                      <button
+                        type="button"
+                        onClick={() => setNoteIdx(idx)}
+                        className={`w-full py-3 flex items-center justify-between gap-3 text-left transition-colors ${
+                          idx === noteIdx ? "text-[#111111] font-medium" : "text-[#111111]/55 hover:text-[#111111]"
+                        }`}
+                      >
+                        <span className="truncate">{n.title}</span>
+                        <span className="tabular-nums opacity-50">{n.date}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
 
-              <article className="space-y-4 max-w-[640px]">
-                <p className="font-mono text-[9.5px] tracking-[0.08em] text-[#111111]/55 uppercase tabular-nums">
-                  {currentJournal.num} · {currentJournal.date} · {currentJournal.readTime}
-                </p>
-                <h3 className="font-serif text-[clamp(24px,2.8vw,34px)] font-normal leading-[1.15] tracking-[-0.02em]">
-                  {currentJournal.title}
-                </h3>
-                <p className="text-[14px] leading-[1.7] text-[#111111]/70">
-                  {currentJournal.summary}
-                </p>
-                <div className="relative w-full aspect-[16/9] bg-[#fafafa]">
-                  <Image
-                    src={currentJournal.image}
-                    alt={currentJournal.title}
-                    fill
-                    unoptimized
-                    className="object-contain p-3"
-                  />
-                </div>
-              </article>
+                <article className="space-y-2.5 max-w-[480px]">
+                  <p className="font-mono text-[9.5px] tracking-[0.08em] text-[#111111]/55 uppercase tabular-nums">
+                    {currentNote.id} · {currentNote.date}
+                  </p>
+                  <h3 className="font-serif text-[30px] font-normal leading-[1.15]">
+                    {currentNote.title}
+                  </h3>
+                  <p className="text-[14px] leading-[1.7] text-[#111111]/70 pt-2">
+                    {currentNote.body}
+                  </p>
+                </article>
+              </div>
             </div>
-          </div>
           </section>
         )}
 
