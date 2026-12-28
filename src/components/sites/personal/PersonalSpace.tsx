@@ -458,22 +458,117 @@ export function PersonalSpace() {
                   ))}
                 </ul>
 
-                <article className="flex items-start gap-5 max-w-[520px]">
+                <article className="flex items-start gap-5 max-w-[540px]">
                   <button
                     type="button"
                     onClick={() => setPlaying((p) => !p)}
-                    aria-label={playing ? "Pause disc" : "Play disc"}
-                    className={`shrink-0 relative w-[64px] h-[64px] rounded-full border border-[#111111]/18 bg-[#fafafa] flex items-center justify-center ${
-                      playing ? "disc-spin" : ""
-                    }`}
-                    style={{
-                      backgroundImage:
-                        "conic-gradient(from 0deg, transparent 0deg, rgba(17,17,17,0.06) 45deg, transparent 90deg, rgba(17,17,17,0.06) 210deg, transparent 270deg)",
-                    }}
+                    aria-label={playing ? "Pause DVD player" : "Play DVD player"}
+                    className="shrink-0 w-[96px] h-[72px] flex items-center justify-center cursor-pointer group"
                   >
-                    <span className="w-[42px] h-[42px] rounded-full border border-[#111111]/8 flex items-center justify-center">
-                      <span className="w-[14px] h-[14px] rounded-full border border-[#111111]/18 bg-[#ffffff]" />
-                    </span>
+                    <svg
+                      viewBox="0 0 120 88"
+                      className="w-full h-full overflow-visible"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      {/* Soft ground shadow */}
+                      <polygon
+                        points="12,56 62,82 110,56 60,34"
+                        fill="rgba(17,17,17,0.05)"
+                      />
+                      {/* Left side chassis face */}
+                      <polygon
+                        points="10,44 60,70 60,80 10,54"
+                        fill="#efefef"
+                        stroke="rgba(17,17,17,0.2)"
+                        strokeWidth="1"
+                        strokeLinejoin="round"
+                      />
+                      {/* Right side chassis face */}
+                      <polygon
+                        points="60,70 110,44 110,54 60,80"
+                        fill="#e4e4e4"
+                        stroke="rgba(17,17,17,0.2)"
+                        strokeWidth="1"
+                        strokeLinejoin="round"
+                      />
+                      {/* Front tiny indicator dot & button slits */}
+                      <circle
+                        cx="69"
+                        cy="70"
+                        r="1.6"
+                        fill={playing ? "#111111" : "rgba(17,17,17,0.22)"}
+                      />
+                      <line x1="78" y1="65.5" x2="84" y2="62.5" stroke="rgba(17,17,17,0.28)" strokeWidth="1" strokeLinecap="round" />
+                      <line x1="88" y1="60.5" x2="94" y2="57.5" stroke="rgba(17,17,17,0.28)" strokeWidth="1" strokeLinecap="round" />
+                      <line x1="98" y1="55.5" x2="103" y2="53" stroke="rgba(17,17,17,0.2)" strokeWidth="1" strokeLinecap="round" />
+
+                      {/* Top deck face */}
+                      <polygon
+                        points="10,44 60,18 110,44 60,70"
+                        fill="#fafafa"
+                        stroke="rgba(17,17,17,0.22)"
+                        strokeWidth="1"
+                        strokeLinejoin="round"
+                      />
+
+                      {/* Recessed disc well */}
+                      <ellipse
+                        cx="60"
+                        cy="44"
+                        rx="31"
+                        ry="16.5"
+                        fill="#f1f1f1"
+                        stroke="rgba(17,17,17,0.16)"
+                        strokeWidth="0.9"
+                      />
+
+                      {/* Spinning isometric disc */}
+                      <g transform="translate(60 44) scale(1 0.53)">
+                        <g
+                          className={playing ? "disc-spin" : ""}
+                          style={{ transformOrigin: "0px 0px", transformBox: "view-box" }}
+                        >
+                          <circle
+                            cx="0"
+                            cy="0"
+                            r="26"
+                            fill="#ffffff"
+                            stroke="rgba(17,17,17,0.26)"
+                            strokeWidth="1.2"
+                          />
+                          {/* Subtle reflective light arcs that visibly spin */}
+                          <path
+                            d="M 0 -25 A 25 25 0 0 1 21 -13 L 0 0 Z"
+                            fill="rgba(17,17,17,0.07)"
+                          />
+                          <path
+                            d="M 0 25 A 25 25 0 0 1 -21 13 L 0 0 Z"
+                            fill="rgba(17,17,17,0.07)"
+                          />
+                          <circle
+                            cx="0"
+                            cy="0"
+                            r="16"
+                            stroke="rgba(17,17,17,0.12)"
+                            strokeWidth="0.9"
+                          />
+                          <circle
+                            cx="0"
+                            cy="0"
+                            r="6.5"
+                            fill="#fafafa"
+                            stroke="rgba(17,17,17,0.24)"
+                            strokeWidth="1.1"
+                          />
+                          <circle cx="0" cy="0" r="2.2" fill="rgba(17,17,17,0.32)" />
+                        </g>
+                      </g>
+
+                      {/* Minimal corner power/hinge accents */}
+                      <line x1="25" y1="36.2" x2="31" y2="33" stroke="rgba(17,17,17,0.18)" strokeWidth="0.9" strokeLinecap="round" />
+                      <line x1="89" y1="55" x2="95" y2="51.8" stroke="rgba(17,17,17,0.14)" strokeWidth="0.9" strokeLinecap="round" />
+                    </svg>
                   </button>
 
                   <div className="space-y-2 min-w-0">
