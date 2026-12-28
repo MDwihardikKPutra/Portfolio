@@ -524,7 +524,7 @@ export function PersonalSpace() {
           >
             <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
               <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start">
-                <ul className="order-2 md:order-1 space-y-0.5 text-[12px]">
+                <ul className="hidden md:block md:order-1 space-y-0.5 text-[12px]">
                   {MOVIES.map((m, idx) => (
                     <li key={m.id}>
                       <button
@@ -593,6 +593,9 @@ export function PersonalSpace() {
                     <p className="text-[13px] leading-[1.65] text-[#111111]/60 text-justify pt-1">
                       {currentMovie.note}
                     </p>
+                    <p className="md:hidden text-[11px] tabular-nums text-[#111111]/35 pt-2">
+                      {currentMovie.id} / {String(MOVIES.length).padStart(2, "0")}
+                    </p>
                   </div>
                 </article>
               </div>
@@ -607,7 +610,7 @@ export function PersonalSpace() {
           >
             <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
               <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start">
-                <ul className="order-2 md:order-1 space-y-0.5 text-[12px]">
+                <ul className="hidden md:block md:order-1 space-y-0.5 text-[12px]">
                   {BOOKS.map((b, idx) => (
                     <li key={b.id}>
                       <button
@@ -675,6 +678,9 @@ export function PersonalSpace() {
                     <p className="text-[13.5px] leading-[1.65] text-[#111111]/65 pt-1">
                       {currentBook.note}
                     </p>
+                    <p className="md:hidden text-[11px] tabular-nums text-[#111111]/35 pt-2">
+                      {currentBook.id} / {String(BOOKS.length).padStart(2, "0")}
+                    </p>
                   </div>
                 </article>
               </div>
@@ -691,7 +697,26 @@ export function PersonalSpace() {
               <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr_1fr] gap-10 lg:gap-12 items-start">
                 {/* Left column: Media player + tracklist underneath (on mobile, tracklist moves to very bottom) */}
                 <div className="contents lg:flex lg:flex-col lg:gap-7">
-                  <article className="order-1 lg:order-none flex flex-col gap-4">
+                  <article
+                    onTouchStart={(e) => {
+                      if (e.touches.length === 1) itemSwipeRef.current = e.touches[0].clientX;
+                    }}
+                    onTouchEnd={(e) => {
+                      if (e.changedTouches.length !== 1) return;
+                      const dx = itemSwipeRef.current - e.changedTouches[0].clientX;
+                      if (Math.abs(dx) > 48) {
+                        setTrackIdx((i) =>
+                          dx > 0 ? (i + 1) % TRACKS.length : (i - 1 + TRACKS.length) % TRACKS.length,
+                        );
+                        elapsedRef.current = 0;
+                        baseElapsedRef.current = 0;
+                        startedAtRef.current = Date.now();
+                        setElapsed(0);
+                        setEmbedStart(0);
+                      }
+                    }}
+                    className="order-1 lg:order-none flex flex-col gap-4 touch-pan-y"
+                  >
                     <div className="flex items-center gap-4">
                       <button
                         type="button"
@@ -833,8 +858,8 @@ export function PersonalSpace() {
                     )}
                   </article>
 
-                  {/* Tracklist directly beneath media player on desktop, bottom on mobile */}
-                  <ul className="order-4 lg:order-none space-y-0.5 text-[12px]">
+                  {/* Tracklist shown on desktop only; mobile uses swipe left/right */}
+                  <ul className="hidden lg:block space-y-0.5 text-[12px]">
                     {TRACKS.map((t, idx) => (
                       <li key={t.id}>
                         <button
