@@ -696,7 +696,7 @@ export function PersonalSpace() {
                           </p>
                         )}
                         {currentTrack.noteImage && (
-                          <div className="relative w-full max-w-[300px] mx-auto aspect-[16/10] bg-[#f4f4f4] overflow-hidden my-1">
+                          <div className="relative w-full mx-auto aspect-[19/4] bg-[#f4f4f4] overflow-hidden my-1">
                             <Image
                               src={currentTrack.noteImage}
                               alt="Silhouette facing the ocean"
