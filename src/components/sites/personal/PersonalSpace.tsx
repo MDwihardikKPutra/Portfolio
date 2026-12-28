@@ -77,6 +77,7 @@ export function PersonalSpace() {
   const scrollPosRef = useRef({ current: 0, target: 0 });
   const lightboxOpenRef = useRef(false);
   const didSwipeRef = useRef(false);
+  const lightboxTouchRef = useRef<{ startX: number; moved: boolean }>({ startX: 0, moved: false });
 
   useEffect(() => {
     lightboxOpenRef.current = lightboxIdx !== null;
@@ -444,53 +445,44 @@ export function PersonalSpace() {
         )}
       </main>
 
-      {/* Lightbox */}
+      {/* Lightbox (minimal: swipe left/right to navigate, tap empty space to close) */}
       {lightboxIdx !== null && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Photo fullscreen viewer"
-          onClick={() => setLightboxIdx(null)}
-          className="fixed inset-0 z-50 bg-[#ffffff] text-[#111111] p-6 md:p-10 flex flex-col justify-between"
+          onClick={() => {
+            if (lightboxTouchRef.current.moved) return;
+            setLightboxIdx(null);
+          }}
+          onTouchStart={(e) => {
+            if (e.touches.length !== 1) return;
+            lightboxTouchRef.current = { startX: e.touches[0].clientX, moved: false };
+          }}
+          onTouchEnd={(e) => {
+            if (e.changedTouches.length !== 1) return;
+            const dx = lightboxTouchRef.current.startX - e.changedTouches[0].clientX;
+            if (Math.abs(dx) > 40) {
+              lightboxTouchRef.current.moved = true;
+              setLightboxIdx((i) =>
+                i === null ? null : dx > 0 ? (i + 1) % count : (i - 1 + count) % count,
+              );
+              window.setTimeout(() => {
+                lightboxTouchRef.current.moved = false;
+              }, 0);
+            }
+          }}
+          className="fixed inset-0 z-50 bg-[#ffffff] p-6 md:p-12 flex items-center justify-center touch-pan-y select-none cursor-pointer"
         >
-          <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.06em]" onClick={(e) => e.stopPropagation()}>
-            <span className="tabular-nums text-[#111111]/70">
-              FRAME {PERSONAL_PHOTOS[lightboxIdx].id} / {String(count).padStart(2, "0")}
-            </span>
-            <button
-              type="button"
-              onClick={() => setLightboxIdx(null)}
-              className="px-2 py-0.5 bg-[#111111] text-[#ffffff] hover:opacity-80 transition-opacity"
-            >
-              CLOSE
-            </button>
-          </div>
-
-          <div className="relative flex-1 my-6" onClick={(e) => e.stopPropagation()}>
+          <div className="relative w-full h-full max-w-[92vw] max-h-[88dvh]">
             <Image
               src={PERSONAL_PHOTOS[lightboxIdx].src}
               alt={PERSONAL_PHOTOS[lightboxIdx].alt}
               fill
               unoptimized
-              className="object-contain"
+              onClick={(e) => e.stopPropagation()}
+              className="object-contain cursor-default"
             />
-          </div>
-
-          <div className="flex items-center justify-between font-mono text-[10.5px] tracking-[0.06em]" onClick={(e) => e.stopPropagation()}>
-            <button
-              type="button"
-              onClick={() => setLightboxIdx((i) => (i === null ? null : (i - 1 + count) % count))}
-              className="text-[#111111]/70 hover:text-[#111111] transition-colors"
-            >
-              &larr; PREV
-            </button>
-            <button
-              type="button"
-              onClick={() => setLightboxIdx((i) => (i === null ? null : (i + 1) % count))}
-              className="text-[#111111]/70 hover:text-[#111111] transition-colors"
-            >
-              NEXT &rarr;
-            </button>
           </div>
         </div>
       )}
