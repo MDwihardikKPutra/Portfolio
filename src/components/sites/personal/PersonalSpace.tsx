@@ -63,9 +63,10 @@ const TRACKS: TrackItem[] = [
       { time: 252.8, text: "" },
     ],
   },
-  { id: "02", title: "Track 02 · Morning Coffee", artist: "Replace with artist", duration: "4:10" },
-  { id: "03", title: "Track 03 · Rainy Drive", artist: "Replace with artist", duration: "3:56" },
-  { id: "04", title: "Track 04 · On Repeat", artist: "Replace with artist", duration: "3:18" },
+  { id: "02", title: "Never Meant", artist: "American Football", duration: "4:08", youtubeId: "cHzPqMRBQXI" },
+  { id: "03", title: "Solanin", artist: "ASIAN KUNG-FU GENERATION", duration: "4:35", youtubeId: "NrK8zeWhoPA" },
+  { id: "04", title: "another night awake with you on my mind.", artist: "eleventwelfth", duration: "4:07", youtubeId: "rNljv2EYzJE" },
+  { id: "05", title: "A Sorrowful Reunion", artist: "Reality Club", duration: "4:20", youtubeId: "zCxRCfUeAiI" },
 ];
 
 const PERSONAL_PHOTOS = [
