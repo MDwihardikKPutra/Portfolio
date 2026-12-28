@@ -50,9 +50,6 @@ const BOOKS: BookItem[] = [
   { id: "04", title: "Next on the list", author: "Author Name", status: "Queued", note: "The next book waiting on your reading list." },
 ];
 
-const DUMMY_SONG_NOTE =
-  "Dummy paragraph one — there is something about the opening notes of this song that slows everything down almost immediately. It brings back a quiet afternoon where nothing felt urgent, just light shifting slowly across the room and the kind of silence that feels comfortable rather than empty.\n\nDummy paragraph two — songs like this tend to stay attached to very specific seasons of life. Sometimes it is a late-night walk after everyone else went home, a long ride watching streetlights blur past the window, or a stretch of weeks where you kept replaying the same album.\n\nDummy paragraph three — even after everything moves on, certain tracks remain worth keeping in one small corner of the internet. Not to explain everything neatly, just to mark that this song once mattered and still brings back the same quiet feeling.\n\nDummy paragraph four — replace this with the smaller details you still remember: the weather outside, the time on the clock, or who you were thinking about when the chorus came in.\n\nDummy paragraph five — a closing note for this entry, simple and honest, left here so the page feels like a real magazine spread alongside the song playing in the background.";
-
 const TRACKS: TrackItem[] = [
   {
     id: "01",
@@ -60,8 +57,9 @@ const TRACKS: TrackItem[] = [
     artist: "Murphy Radio",
     duration: "5:36",
     youtubeId: "LM9Ron2I4h0",
-    note: DUMMY_SONG_NOTE,
     noteImages: ["/images/personal/coast-01.jpg", "/images/personal/moment-08.jpg"],
+    note:
+      "Most songs about leaving feel too neat, as if every goodbye comes wrapped in a speech. This one doesn't bother trying to summarize anything. It builds slowly on clean guitars, leaves plenty of room to breathe, and waits until the very end to say the only thing that actually matters.\n\nStanding in front of the ocean gives you the same kind of perspective. Nothing rushes out there, and nothing stops either. The tide keeps folding back in whether you are ready to turn around or not.\n\nWhenever this track plays, I think about how fast ordinary seasons turn into memories you only recognize afterward. A classroom, a noisy table, a ride home with friends who didn't know they were about to scatter into different cities.\n\nLooking back from higher ground, the roads you walked stop looking like separate detours. The fog clears just enough to show the whole hillside, and you realize how much distance you covered without keeping score.\n\nIf you ever press play on this at the wrong hour, let it run all the way past the quiet parts. Some songs are meant to hold a chapter open for five more minutes before you close it.",
     timedLyrics: [
       { time: 221.8, text: "How can we get through it all?" },
       { time: 226.8, text: "With a long enough time" },
@@ -77,8 +75,9 @@ const TRACKS: TrackItem[] = [
     artist: "American Football",
     duration: "4:29",
     youtubeId: "_NfnXdXpjL0",
-    note: DUMMY_SONG_NOTE,
     noteImages: ["/images/personal/moment-04.jpg", "/images/personal/childhood-04.jpg"],
+    note:
+      "It takes less than two seconds for that guitar riff to tell you what kind of evening it is. Warm, slightly crooked, unhurried—like late afternoon sun hitting concrete walls and tangled overhead wires after everyone else has already gone inside.\n\nThere is something deeply honest about admitting a moment didn't turn out the way you pictured it, without trying to blame anyone for it. Just acknowledging that both people were young, tired, and doing their best with what they knew.\n\nOlder photographs have that exact same gentleness. The colors are a little faded, the framing isn't straight, and nobody was posing for a camera. Two kids sharing a drink carton on a plain floor somehow explain nostalgia better than any long paragraph.\n\nYou grow up thinking closure has to be dramatic, when most of the time it is just quietly packing up the things you promised not to forget and leaving the door half-shut behind you.\n\nStill, it is nice that a song recorded in a quiet bedroom decades ago can still sit right beside an ordinary Indonesian afternoon and feel completely at home.",
   },
   {
     id: "03",
@@ -86,8 +85,9 @@ const TRACKS: TrackItem[] = [
     artist: "ASIAN KUNG-FU GENERATION",
     duration: "4:35",
     youtubeId: "xZD1B1TskXs",
-    note: DUMMY_SONG_NOTE,
     noteImages: ["/images/portfolio/photography/photo-10.webp", "/images/personal/moment-05.jpg"],
+    note:
+      "Solanin always felt less like a rock single and more like turning twenty without a map. It sits in that strange pause between wanting to stay in the small, comfortable life you built and knowing that staying too long slowly turns everything sour.\n\nA packed courtyard gig at night captures that tension better than anything. Everyone crammed together under porch lights, phones raised, shouting along to chords that sound like freedom for three or four minutes before Monday comes back.\n\nEven if you could walk back into the room you rented years ago, someone else lives there now. The street outside changed its signs, the people you argued with moved on, and the version of you who lived there doesn't exist anymore.\n\nSitting by a café window in black and white, you stop asking what would have happened if you took a different turn. You just sip whatever is in front of you and appreciate that you made it through that season intact.\n\nSaying goodbye isn't always bitter. Sometimes it is just a quiet promise that you will find a way to keep going, and trust that they will manage just fine too.",
   },
   {
     id: "04",
@@ -95,8 +95,9 @@ const TRACKS: TrackItem[] = [
     artist: "eleventwelfth",
     duration: "4:07",
     youtubeId: "dxUFzC0CRyI",
-    note: DUMMY_SONG_NOTE,
     noteImages: ["/images/personal/moment-02.jpg", "/images/personal/moment-07.jpg"],
+    note:
+      "Some songs only work after midnight, when your body is tired enough to sleep but your brain refuses to shut down. Everything feels twice as loud in a dark room, especially the thoughts you managed to keep busy during the day.\n\nA small coffee shop still glowing blue against a quiet street always feels like a refuge on nights like that. Just warm light behind scratched glass, a few empty chairs, and the comfort of knowing you are not the only person still awake.\n\nThe hard part about missing someone at 2 a.m. isn't the loneliness itself—it's how easily ordinary memories rearrange themselves until every small detail seems to lead back to the same name.\n\nDriving or riding home through red taillights stretched down a wet road helps clear some of the noise. You don't actually solve anything before sunrise, you just wait the night out until the sky turns pale again.\n\nAnd by morning, the heaviness thins just enough to get through the day—even if you know the same track will probably be waiting when the lights go off again tonight.",
   },
   {
     id: "05",
@@ -104,8 +105,9 @@ const TRACKS: TrackItem[] = [
     artist: "Reality Club",
     duration: "4:20",
     youtubeId: "zCxRCfUeAiI",
-    note: DUMMY_SONG_NOTE,
     noteImages: ["/images/personal/stage-01.jpg", "/images/personal/moment-01.jpg"],
+    note:
+      "Meeting someone again after a long stretch of silence is stranger than never seeing them at all. You remember every small habit they used to have, while knowing that the years in between have quietly rewritten both of you.\n\nLive music always brings that contrast out in sharp relief. A smiling face caught in black and white, hundreds of lights pulsing around a stage, and a crowd pressing close while your own head stays miles away.\n\nThere is a particular ache in realizing you can still sit across from someone, laugh at the same old jokes, and yet feel the invisible glass separating who you were then from who you are standing in front of now.\n\nViewed from above, a packed venue looks like one single moving sea of people. You forget how many private conversations and unfinished histories are packed underneath the same spotlight.\n\nNot every reunion has to end in a neat reconciliation. Sometimes the kindest thing is just letting the moment be bittersweet, smiling once more for the memory, and walking back into the crowd.",
   },
 ];
 
