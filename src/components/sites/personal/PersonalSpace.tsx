@@ -522,12 +522,6 @@ export function PersonalSpace() {
             className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-20 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
-                  movies
-                </h2>
-              </div>
-
               <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start">
                 <ul className="space-y-0.5 text-[12px]">
                   {MOVIES.map((m, idx) => (
@@ -596,13 +590,6 @@ export function PersonalSpace() {
             className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-20 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
-                  books
-                </h2>
-                <span className="text-[11px] text-[#111111]/40">reading shelf</span>
-              </div>
-
               <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start">
                 <ul className="space-y-0.5 text-[12px]">
                   {BOOKS.map((b, idx) => (
