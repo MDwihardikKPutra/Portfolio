@@ -76,6 +76,7 @@ export function PersonalSpace() {
   const setRef = useRef<HTMLDivElement>(null);
   const scrollPosRef = useRef({ current: 0, target: 0 });
   const lightboxOpenRef = useRef(false);
+  const didSwipeRef = useRef(false);
 
   useEffect(() => {
     lightboxOpenRef.current = lightboxIdx !== null;
@@ -132,9 +133,55 @@ export function PersonalSpace() {
       }
     };
 
+    let touchLastX = 0;
+    let touchLastY = 0;
+    let touchMoved = 0;
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (lightboxOpenRef.current || e.touches.length !== 1) return;
+      touchLastX = e.touches[0].clientX;
+      touchLastY = e.touches[0].clientY;
+      touchMoved = 0;
+      didSwipeRef.current = false;
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (lightboxOpenRef.current || e.touches.length !== 1) return;
+      e.preventDefault();
+      const x = e.touches[0].clientX;
+      const y = e.touches[0].clientY;
+      const dx = touchLastX - x;
+      const dy = touchLastY - y;
+      touchLastX = x;
+      touchLastY = y;
+      const delta = Math.abs(dx) >= Math.abs(dy) ? dx : dy;
+      touchMoved += Math.abs(delta);
+      if (touchMoved > 8) didSwipeRef.current = true;
+      pos.target += delta * 1.15;
+      if (rafId === null) {
+        rafId = requestAnimationFrame(render);
+      }
+    };
+
+    const onTouchEnd = () => {
+      if (touchMoved > 8) {
+        window.setTimeout(() => {
+          didSwipeRef.current = false;
+        }, 0);
+      }
+    };
+
     stage.addEventListener("wheel", onWheel, { passive: false });
+    stage.addEventListener("touchstart", onTouchStart, { passive: true });
+    stage.addEventListener("touchmove", onTouchMove, { passive: false });
+    stage.addEventListener("touchend", onTouchEnd, { passive: true });
+    stage.addEventListener("touchcancel", onTouchEnd, { passive: true });
     return () => {
       stage.removeEventListener("wheel", onWheel);
+      stage.removeEventListener("touchstart", onTouchStart);
+      stage.removeEventListener("touchmove", onTouchMove);
+      stage.removeEventListener("touchend", onTouchEnd);
+      stage.removeEventListener("touchcancel", onTouchEnd);
       if (rafId !== null) cancelAnimationFrame(rafId);
     };
   }, [tab]);
@@ -192,7 +239,7 @@ export function PersonalSpace() {
           <section
             ref={stageRef}
             key="archivio"
-            className="tab-panel-enter absolute inset-0 overflow-hidden flex items-center"
+            className="tab-panel-enter absolute inset-0 overflow-hidden flex items-center touch-none select-none"
           >
             {/* Infinite horizontal scrolling proof track (3 seamless copies) */}
             <div ref={trackRef} className="flex flex-nowrap items-center will-change-transform">
@@ -206,7 +253,10 @@ export function PersonalSpace() {
                     <button
                       key={`${copy}-${plate.id}`}
                       type="button"
-                      onClick={() => setLightboxIdx(idx)}
+                      onClick={() => {
+                        if (didSwipeRef.current) return;
+                        setLightboxIdx(idx);
+                      }}
                       aria-label={`Open frame ${plate.id} fullscreen`}
                       className="relative shrink-0 w-[104px] sm:w-[124px] md:w-[143px] aspect-[4/3] bg-[#f4f4f4] overflow-hidden cursor-zoom-in"
                     >
