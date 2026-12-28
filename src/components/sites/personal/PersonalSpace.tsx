@@ -541,7 +541,7 @@ export function PersonalSpace() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-10 md:gap-14 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-10 md:gap-14 items-start">
                 {/* Left column: Media player + tracklist underneath */}
                 <div className="flex flex-col gap-7">
                   <article className="flex flex-col gap-4">
