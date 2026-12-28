@@ -461,162 +461,102 @@ export function PersonalSpace() {
                   <button
                     type="button"
                     onClick={() => setPlaying((p) => !p)}
-                    aria-label={playing ? "Pause DVD player" : "Play DVD player"}
-                    className="shrink-0 w-[108px] h-[84px] flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95"
+                    aria-label={playing ? "Pause cassette player" : "Play cassette player"}
+                    className="shrink-0 w-[108px] h-[96px] flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
                   >
                     <svg
-                      viewBox="0 0 128 96"
+                      viewBox="0 0 120 112"
                       className="w-full h-full overflow-visible"
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
                     >
-                      <defs>
-                        <linearGradient id="cartoon-disc" x1="-26" y1="-26" x2="26" y2="26" gradientUnits="userSpaceOnUse">
-                          <stop offset="0%" stopColor="#a5d8ff" />
-                          <stop offset="30%" stopColor="#ffc9e8" />
-                          <stop offset="58%" stopColor="#fff3a1" />
-                          <stop offset="82%" stopColor="#96f2d7" />
-                          <stop offset="100%" stopColor="#b197fc" />
-                        </linearGradient>
-                      </defs>
-
-                      {/* Chunky cartoon drop shadow */}
+                      {/* Soft grounded isometric shadow */}
                       <polygon
-                        points="12,56 64,86 116,56 64,28"
-                        fill="#1b2330"
-                        opacity="0.12"
+                        points="16,74 78,106 106,91 44,59"
+                        fill="rgba(20,32,52,0.12)"
                       />
 
-                      {/* Left side chassis face (retro sky-teal) */}
-                      <polygon
-                        points="10,44 64,72 64,88 10,60"
-                        fill="#5db7de"
-                        stroke="#1b2330"
-                        strokeWidth="2.4"
-                        strokeLinejoin="round"
-                      />
+                      {/* ===== MAIN BLUE CASSETTE BODY (NO OUTLINES — 3-PLANE SHADING) ===== */}
+                      {/* Front-left body face (deep Walkman blue) */}
+                      <polygon points="18,32 76,62 76,102 18,72" fill="#2d578c" />
+                      {/* Right side body face (darker shaded blue) */}
+                      <polygon points="76,62 100,49 100,89 76,102" fill="#204068" />
 
-                      {/* Right side chassis face (chunky warm coral) */}
-                      <polygon
-                        points="64,72 118,44 118,60 64,88"
-                        fill="#ff8a75"
-                        stroke="#1b2330"
-                        strokeWidth="2.4"
-                        strokeLinejoin="round"
-                      />
+                      {/* ===== TOP SILVER / IVORY CAP ===== */}
+                      {/* Cap top face (bright warm cream) */}
+                      <polygon points="18,22 42,9 100,39 76,52" fill="#f3efe6" />
+                      {/* Cap front-left face (soft light grey-cream) */}
+                      <polygon points="18,22 76,52 76,62 18,32" fill="#dcd6ca" />
+                      {/* Cap right side face (cool muted grey) */}
+                      <polygon points="76,52 100,39 100,49 76,62" fill="#c2bcb0" />
 
-                      {/* Top deck face (buttery cream) */}
-                      <polygon
-                        points="10,44 64,16 118,44 64,72"
-                        fill="#fff8e7"
-                        stroke="#1b2330"
-                        strokeWidth="2.4"
-                        strokeLinejoin="round"
-                      />
+                      {/* ===== TOP MECHANICAL BUTTONS ===== */}
+                      {/* Button 1: Mustard-orange PLAY/STOP key (slightly depressed when playing) */}
+                      <g transform={playing ? "translate(0 1.4)" : undefined}>
+                        <polygon points="32,20 40,16 50,21 42,25" fill="#f4b942" />
+                        <polygon points="32,20 42,25 42,29 32,24" fill="#d99726" />
+                        <polygon points="42,25 50,21 50,25 42,29" fill="#b87b17" />
+                      </g>
+                      {/* Button 2: Light grey REW */}
+                      <polygon points="45,27 53,23 62,27.5 54,31.5" fill="#d9d9d9" />
+                      <polygon points="45,27 54,31.5 54,34.5 45,30" fill="#b8b8b8" />
+                      <polygon points="54,31.5 62,27.5 62,30.5 54,34.5" fill="#999999" />
+                      {/* Button 3: Light grey FF */}
+                      <polygon points="57,33 65,29 74,33.5 66,37.5" fill="#d9d9d9" />
+                      <polygon points="57,33 66,37.5 66,40.5 57,36" fill="#b8b8b8" />
+                      <polygon points="66,37.5 74,33.5 74,36.5 66,40.5" fill="#999999" />
+                      {/* Button 4: Wide grey EJECT */}
+                      <polygon points="71,40 78,36.5 87,41 80,44.5" fill="#e0e0e0" />
+                      <polygon points="71,40 80,44.5 80,47 71,42.5" fill="#bfbfbf" />
+                      <polygon points="80,44.5 87,41 87,43.5 80,47" fill="#9e9e9e" />
 
-                      {/* Cartoon glossy shine stripe on left top edge */}
-                      <line
-                        x1="23"
-                        y1="40"
-                        x2="42"
-                        y2="30"
-                        stroke="#ffffff"
-                        strokeWidth="3.2"
-                        strokeLinecap="round"
-                      />
+                      {/* ===== CASSETTE WINDOW (DARK RECESSED + RED TAPE LABEL) ===== */}
+                      <polygon points="24,44 68,67 68,87 24,64" fill="#1e242e" />
+                      {/* Red cassette label inside left window */}
+                      <polygon points="26,48 48,59.5 48,73.5 26,62" fill="#d94f4a" />
+                      {/* Dark window glass strip across tape reels */}
+                      <polygon points="29,53 45,61.5 45,69.5 29,61" fill="#2c333f" />
 
-                      {/* Front chunky round LED + cartoon buttons */}
-                      <circle
-                        cx="75"
-                        cy="74"
-                        r="3.2"
-                        fill={playing ? "#51cf66" : "#ff6b6b"}
-                        stroke="#1b2330"
-                        strokeWidth="1.6"
-                      />
-                      <circle
-                        cx="88"
-                        cy="67"
-                        r="3.4"
-                        fill="#ffe066"
-                        stroke="#1b2330"
-                        strokeWidth="1.6"
-                      />
-                      <circle
-                        cx="100"
-                        cy="61"
-                        r="3.4"
-                        fill="#74c0fc"
-                        stroke="#1b2330"
-                        strokeWidth="1.6"
-                      />
-
-                      {/* Left side speaker grill dashes */}
-                      <line x1="22" y1="53" x2="32" y2="58" stroke="#1b2330" strokeWidth="2" strokeLinecap="round" />
-                      <line x1="22" y1="58" x2="32" y2="63" stroke="#1b2330" strokeWidth="2" strokeLinecap="round" />
-
-                      {/* Deep disc well */}
-                      <ellipse
-                        cx="64"
-                        cy="44"
-                        rx="33"
-                        ry="17.5"
-                        fill="#2b3648"
-                        stroke="#1b2330"
-                        strokeWidth="2.2"
-                      />
-
-                      {/* Spinning cartoon iridescent DVD disc */}
-                      <g transform="translate(64 44) scale(1 0.53)">
+                      {/* Spinning cassette reel visible through window */}
+                      <g transform="matrix(0.89 0.46 0 1 37 61)">
                         <g
                           className={playing ? "disc-spin" : ""}
                           style={{ transformOrigin: "0px 0px", transformBox: "view-box" }}
                         >
-                          <circle
-                            cx="0"
-                            cy="0"
-                            r="26"
-                            fill="url(#cartoon-disc)"
-                            stroke="#1b2330"
-                            strokeWidth="2.2"
-                          />
-                          {/* Playful glossy cartoon wedges */}
-                          <path
-                            d="M 0 -24 A 24 24 0 0 1 20 -13 L 0 0 Z"
-                            fill="rgba(255,255,255,0.48)"
-                          />
-                          <path
-                            d="M 0 24 A 24 24 0 0 1 -20 13 L 0 0 Z"
-                            fill="rgba(255,255,255,0.34)"
-                          />
-                          <circle
-                            cx="0"
-                            cy="0"
-                            r="15"
-                            stroke="#1b2330"
-                            strokeWidth="1.2"
-                            strokeOpacity="0.22"
-                          />
-                          <circle
-                            cx="0"
-                            cy="0"
-                            r="7.5"
-                            fill="#fff8e7"
-                            stroke="#1b2330"
-                            strokeWidth="2"
-                          />
-                          <circle cx="0" cy="0" r="2.8" fill="#1b2330" />
+                          <circle cx="0" cy="0" r="4.8" fill="#181c24" stroke="#e8e2d8" strokeWidth="1" />
+                          <circle cx="0" cy="0" r="1.8" fill="#e8e2d8" />
+                          <line x1="-4.5" y1="0" x2="4.5" y2="0" stroke="#e8e2d8" strokeWidth="0.9" />
+                          <line x1="0" y1="-4.5" x2="0" y2="4.5" stroke="#e8e2d8" strokeWidth="0.9" />
                         </g>
                       </g>
 
-                      {/* Playful tiny floating music note badge when playing */}
-                      {playing && (
-                        <g fill="#1b2330" transform="translate(106 10)">
-                          <circle cx="3" cy="11" r="2.6" />
-                          <circle cx="11" cy="8.5" r="2.6" />
-                          <path d="M5.2 11V3.5L13.2 1.2V8.5" stroke="#1b2330" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                        </g>
-                      )}
+                      {/* Speaker grille perforations (right half of window) */}
+                      <g fill="#11151b">
+                        <circle cx="52" cy="63" r="0.9" />
+                        <circle cx="55.5" cy="64.8" r="0.9" />
+                        <circle cx="59" cy="66.6" r="0.9" />
+                        <circle cx="62.5" cy="68.4" r="0.9" />
+                        <circle cx="52" cy="67.5" r="0.9" />
+                        <circle cx="55.5" cy="69.3" r="0.9" />
+                        <circle cx="59" cy="71.1" r="0.9" />
+                        <circle cx="62.5" cy="72.9" r="0.9" />
+                        <circle cx="52" cy="72" r="0.9" />
+                        <circle cx="55.5" cy="73.8" r="0.9" />
+                        <circle cx="59" cy="75.6" r="0.9" />
+                        <circle cx="62.5" cy="77.4" r="0.9" />
+                        <circle cx="52" cy="76.5" r="0.9" />
+                        <circle cx="55.5" cy="78.3" r="0.9" />
+                        <circle cx="59" cy="80.1" r="0.9" />
+                        <circle cx="62.5" cy="81.9" r="0.9" />
+                      </g>
+
+                      {/* Tiny power indicator dot */}
+                      <circle cx="63" cy="90" r="1.4" fill={playing ? "#68d391" : "#c8d1de"} />
+
+                      {/* Right side metallic slot & headphone jack */}
+                      <polygon points="87,67 91,65 91,73 87,75" fill="#d9d2c5" />
+                      <polygon points="88,68 90,67 90,72 88,73" fill="#8b7355" />
+                      <ellipse cx="89" cy="86" rx="2.6" ry="3.2" fill="#182330" />
                     </svg>
                   </button>
 
