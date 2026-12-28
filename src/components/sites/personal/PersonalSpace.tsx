@@ -471,44 +471,58 @@ export function PersonalSpace() {
                       fill="none"
                       xmlns="http://www.w3.org/2000/svg"
                     >
-                      {/* Soft ground shadow */}
+                      <defs>
+                        <linearGradient id="dvd-top" x1="10" y1="18" x2="110" y2="70" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#f5f1e8" />
+                          <stop offset="100%" stopColor="#dfd8cb" />
+                        </linearGradient>
+                        <linearGradient id="dvd-disc" x1="-26" y1="-26" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stopColor="#d8e9ff" />
+                          <stop offset="28%" stopColor="#f7e3f4" />
+                          <stop offset="52%" stopColor="#fff3d6" />
+                          <stop offset="76%" stopColor="#d5f2ea" />
+                          <stop offset="100%" stopColor="#cfdfff" />
+                        </linearGradient>
+                      </defs>
+
+                      {/* Soft warm ground shadow */}
                       <polygon
                         points="12,56 62,82 110,56 60,34"
-                        fill="rgba(17,17,17,0.05)"
+                        fill="rgba(36,44,58,0.12)"
                       />
-                      {/* Left side chassis face */}
+                      {/* Left side chassis face (slate blue-grey) */}
                       <polygon
                         points="10,44 60,70 60,80 10,54"
-                        fill="#efefef"
-                        stroke="rgba(17,17,17,0.2)"
-                        strokeWidth="1"
+                        fill="#45566b"
+                        stroke="#2e3b4b"
+                        strokeWidth="0.9"
                         strokeLinejoin="round"
                       />
-                      {/* Right side chassis face */}
+                      {/* Right side chassis face (deeper navy-slate) */}
                       <polygon
                         points="60,70 110,44 110,54 60,80"
-                        fill="#e4e4e4"
-                        stroke="rgba(17,17,17,0.2)"
-                        strokeWidth="1"
+                        fill="#2f3d4f"
+                        stroke="#222d3b"
+                        strokeWidth="0.9"
                         strokeLinejoin="round"
                       />
-                      {/* Front tiny indicator dot & button slits */}
+                      {/* Front indicator LED & tactile colored button accents */}
                       <circle
                         cx="69"
                         cy="70"
-                        r="1.6"
-                        fill={playing ? "#111111" : "rgba(17,17,17,0.22)"}
+                        r="1.9"
+                        fill={playing ? "#4ade80" : "#e06c65"}
                       />
-                      <line x1="78" y1="65.5" x2="84" y2="62.5" stroke="rgba(17,17,17,0.28)" strokeWidth="1" strokeLinecap="round" />
-                      <line x1="88" y1="60.5" x2="94" y2="57.5" stroke="rgba(17,17,17,0.28)" strokeWidth="1" strokeLinecap="round" />
-                      <line x1="98" y1="55.5" x2="103" y2="53" stroke="rgba(17,17,17,0.2)" strokeWidth="1" strokeLinecap="round" />
+                      <line x1="78" y1="65.5" x2="84" y2="62.5" stroke="#cbd5e1" strokeWidth="1.2" strokeLinecap="round" />
+                      <line x1="88" y1="60.5" x2="94" y2="57.5" stroke="#93c5fd" strokeWidth="1.2" strokeLinecap="round" />
+                      <line x1="98" y1="55.5" x2="103" y2="53" stroke="#fcd34d" strokeWidth="1.2" strokeLinecap="round" />
 
-                      {/* Top deck face */}
+                      {/* Top deck face (warm retro cream-silver) */}
                       <polygon
                         points="10,44 60,18 110,44 60,70"
-                        fill="#fafafa"
-                        stroke="rgba(17,17,17,0.22)"
-                        strokeWidth="1"
+                        fill="url(#dvd-top)"
+                        stroke="#b5ad9e"
+                        strokeWidth="0.9"
                         strokeLinejoin="round"
                       />
 
@@ -518,12 +532,12 @@ export function PersonalSpace() {
                         cy="44"
                         rx="31"
                         ry="16.5"
-                        fill="#f1f1f1"
-                        stroke="rgba(17,17,17,0.16)"
+                        fill="#2a3646"
+                        stroke="#1e2733"
                         strokeWidth="0.9"
                       />
 
-                      {/* Spinning isometric disc */}
+                      {/* Spinning isometric iridescent DVD disc */}
                       <g transform="translate(60 44) scale(1 0.53)">
                         <g
                           className={playing ? "disc-spin" : ""}
@@ -533,41 +547,41 @@ export function PersonalSpace() {
                             cx="0"
                             cy="0"
                             r="26"
-                            fill="#ffffff"
-                            stroke="rgba(17,17,17,0.26)"
-                            strokeWidth="1.2"
+                            fill="url(#dvd-disc)"
+                            stroke="#8ba0b8"
+                            strokeWidth="1.1"
                           />
-                          {/* Subtle reflective light arcs that visibly spin */}
+                          {/* Iridescent spinning light sweeps */}
                           <path
                             d="M 0 -25 A 25 25 0 0 1 21 -13 L 0 0 Z"
-                            fill="rgba(17,17,17,0.07)"
+                            fill="rgba(59,130,246,0.22)"
                           />
                           <path
                             d="M 0 25 A 25 25 0 0 1 -21 13 L 0 0 Z"
-                            fill="rgba(17,17,17,0.07)"
+                            fill="rgba(236,72,153,0.18)"
                           />
                           <circle
                             cx="0"
                             cy="0"
                             r="16"
-                            stroke="rgba(17,17,17,0.12)"
+                            stroke="rgba(255,255,255,0.65)"
                             strokeWidth="0.9"
                           />
                           <circle
                             cx="0"
                             cy="0"
                             r="6.5"
-                            fill="#fafafa"
-                            stroke="rgba(17,17,17,0.24)"
-                            strokeWidth="1.1"
+                            fill="#e8edf3"
+                            stroke="#7b8fa6"
+                            strokeWidth="1"
                           />
-                          <circle cx="0" cy="0" r="2.2" fill="rgba(17,17,17,0.32)" />
+                          <circle cx="0" cy="0" r="2.5" fill="#2a3646" />
                         </g>
                       </g>
 
-                      {/* Minimal corner power/hinge accents */}
-                      <line x1="25" y1="36.2" x2="31" y2="33" stroke="rgba(17,17,17,0.18)" strokeWidth="0.9" strokeLinecap="round" />
-                      <line x1="89" y1="55" x2="95" y2="51.8" stroke="rgba(17,17,17,0.14)" strokeWidth="0.9" strokeLinecap="round" />
+                      {/* Subtle accent hinge/label marks */}
+                      <line x1="25" y1="36.2" x2="31" y2="33" stroke="#8f8677" strokeWidth="1" strokeLinecap="round" />
+                      <line x1="89" y1="55" x2="95" y2="51.8" stroke="#8f8677" strokeWidth="1" strokeLinecap="round" />
                     </svg>
                   </button>
 
