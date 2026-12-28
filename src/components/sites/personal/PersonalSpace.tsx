@@ -87,7 +87,7 @@ const TRACKS: TrackItem[] = [
     duration: "4:35",
     youtubeId: "xZD1B1TskXs",
     note: DUMMY_SONG_NOTE,
-    noteImages: ["/images/personal/stage-01.jpg", "/images/personal/moment-01.jpg"],
+    noteImages: ["/images/portfolio/photography/photo-10.webp", "/images/personal/moment-05.jpg"],
   },
   {
     id: "04",
@@ -105,7 +105,7 @@ const TRACKS: TrackItem[] = [
     duration: "4:20",
     youtubeId: "zCxRCfUeAiI",
     note: DUMMY_SONG_NOTE,
-    noteImages: ["/images/portfolio/photography/photo-10.webp", "/images/personal/moment-05.jpg"],
+    noteImages: ["/images/personal/stage-01.jpg", "/images/personal/moment-01.jpg"],
   },
 ];
 
