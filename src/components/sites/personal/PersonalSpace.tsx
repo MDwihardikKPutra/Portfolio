@@ -684,23 +684,36 @@ export function PersonalSpace() {
                     </p>
                   )}
 
-                  {currentTrack.note && (
-                    <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 whitespace-pre-line pt-1">
-                      {currentTrack.note}
-                    </p>
-                  )}
-
-                  {currentTrack.noteImage && (
-                    <div className="relative w-full aspect-[16/10] bg-[#f4f4f4] overflow-hidden mt-1">
-                      <Image
-                        src={currentTrack.noteImage}
-                        alt="Silhouette facing the ocean"
-                        fill
-                        unoptimized
-                        className="object-cover object-center"
-                      />
-                    </div>
-                  )}
+                  {(() => {
+                    const paragraphs = currentTrack.note ? currentTrack.note.split("\n\n") : [];
+                    const first = paragraphs[0];
+                    const rest = paragraphs.slice(1);
+                    return (
+                      <>
+                        {first && (
+                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 pt-1">
+                            {first}
+                          </p>
+                        )}
+                        {currentTrack.noteImage && (
+                          <div className="relative w-full max-w-[300px] mx-auto aspect-[16/10] bg-[#f4f4f4] overflow-hidden my-1">
+                            <Image
+                              src={currentTrack.noteImage}
+                              alt="Silhouette facing the ocean"
+                              fill
+                              unoptimized
+                              className="object-cover object-center"
+                            />
+                          </div>
+                        )}
+                        {rest.length > 0 && (
+                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 whitespace-pre-line">
+                            {rest.join("\n\n")}
+                          </p>
+                        )}
+                      </>
+                    );
+                  })()}
                 </article>
 
                 {/* Right: Tracklist */}
