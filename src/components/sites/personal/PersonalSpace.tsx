@@ -56,11 +56,11 @@ const PERSONAL_PHOTOS = [
   { id: "17", src: "/images/personal/moment-01.jpg", alt: "Overhead view of a packed crowd watching a live band performance" },
 ];
 
-const TABS: { key: TabKey; code: string; label: string }[] = [
-  { key: "archivio", code: "A", label: "ARCHIVE" },
-  { key: "notes", code: "B", label: "NOTES" },
-  { key: "books", code: "C", label: "BOOKS" },
-  { key: "music", code: "D", label: "MUSIC" },
+const TABS: { key: TabKey; label: string }[] = [
+  { key: "archivio", label: "archive" },
+  { key: "notes", label: "notes" },
+  { key: "books", label: "books" },
+  { key: "music", label: "music" },
 ];
 
 export function PersonalSpace() {
@@ -212,7 +212,7 @@ export function PersonalSpace() {
     <div className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-[#ffffff] text-[#111111] flex flex-col">
       {/* Top editorial micro bar */}
       <header className="shrink-0 h-[52px] px-6 md:px-10 flex items-center justify-center">
-        <nav className="flex items-center gap-2 sm:gap-4 font-mono text-[9.5px] sm:text-[10px] tracking-[0.06em]">
+        <nav className="flex items-center gap-6 sm:gap-8 text-[12px] tracking-[0.01em]">
           {TABS.map((item) => {
             const active = tab === item.key;
             return (
@@ -220,13 +220,13 @@ export function PersonalSpace() {
                 key={item.key}
                 type="button"
                 onClick={() => setTab(item.key)}
-                className={`px-1.5 py-0.5 transition-colors duration-150 ${
+                className={`transition-colors duration-200 ${
                   active
-                    ? "bg-[#111111] text-[#ffffff]"
-                    : "text-[#111111]/60 hover:text-[#111111]"
+                    ? "text-[#111111]"
+                    : "text-[#111111]/32 hover:text-[#111111]/70"
                 }`}
               >
-                ({item.code}) {item.label}
+                {item.label}
               </button>
             );
           })}
