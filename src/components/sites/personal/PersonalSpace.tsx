@@ -223,9 +223,15 @@ export function PersonalSpace() {
 
   return (
     <div className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-[#ffffff] text-[#111111] flex flex-col">
-      {/* Top editorial micro bar */}
-      <header className="shrink-0 h-[52px] px-6 md:px-10 flex items-center justify-center">
-        <nav className="flex items-center gap-6 sm:gap-8 text-[12px] tracking-[0.01em]">
+      {/* Quiet lowercase nav: centered directly beneath the photo strip on Archive, top on other tabs */}
+      <header
+        className={`fixed inset-x-0 z-30 flex items-center justify-center pointer-events-none transition-[top] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          tab === "archivio"
+            ? "top-[calc(50%+56px)] sm:top-[calc(50%+64px)] md:top-[calc(50%+72px)]"
+            : "top-[20px]"
+        }`}
+      >
+        <nav className="pointer-events-auto flex items-center gap-6 sm:gap-8 text-[12px] tracking-[0.01em]">
           {TABS.map((item) => {
             const active = tab === item.key;
             return (
@@ -302,7 +308,7 @@ export function PersonalSpace() {
         {tab === "notes" && (
           <section
             key="notes"
-            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 py-6 md:py-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-16 pb-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <div className="max-w-[1280px] mx-auto flex flex-col gap-10">
               <div className="flex items-end justify-between gap-4">
@@ -352,7 +358,7 @@ export function PersonalSpace() {
         {tab === "books" && (
           <section
             key="books"
-            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 py-6 md:py-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-16 pb-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
           <div className="max-w-[1280px] mx-auto flex flex-col gap-10">
             <div className="flex items-end justify-between gap-4">
@@ -403,7 +409,7 @@ export function PersonalSpace() {
         {tab === "music" && (
           <section
             key="music"
-            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 py-6 md:py-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-16 pb-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
           <div className="max-w-[1280px] mx-auto flex flex-col gap-10">
             <div className="flex items-end justify-between gap-4">
