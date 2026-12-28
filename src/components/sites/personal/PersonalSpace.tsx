@@ -10,6 +10,7 @@ interface BookItem {
   title: string;
   author: string;
   status: string;
+  cover?: string;
   note: string;
 }
 
@@ -72,6 +73,7 @@ const BOOKS: BookItem[] = [
     title: "Norwegian Wood",
     author: "Haruki Murakami",
     status: "Finished",
+    cover: "/images/personal/book-01.jpg",
     note: "A quiet coming-of-age novel steeped in memory, grief, and late-sixties Tokyo rain. Less about plot than the people who linger in your head long after you leave them behind.",
   },
   {
@@ -79,6 +81,7 @@ const BOOKS: BookItem[] = [
     title: "Kafka on the Shore",
     author: "Haruki Murakami",
     status: "Finished",
+    cover: "/images/personal/book-02.jpg",
     note: "Two strangers wandering through parallel mysteries, talking cats, libraries, and rainstorms. Dreamlike and strange, yet grounded by loneliness and the search for a place to belong.",
   },
   {
@@ -86,6 +89,7 @@ const BOOKS: BookItem[] = [
     title: "Kios Pasar Sore dan Cerita Orang-Orang Biasa Lainnya",
     author: "Reda Gaudiamo",
     status: "Finished",
+    cover: "/images/personal/book-03.png",
     note: "Small, warm short stories about ordinary people crossing paths in everyday corners of Indonesia—written with gentle observation and zero rush.",
   },
   {
@@ -93,6 +97,7 @@ const BOOKS: BookItem[] = [
     title: "Hari Ini Aku Datang Kembali ke Toko Buku Kobayashi",
     author: "Tetsuya Kawakami",
     status: "Finished",
+    cover: "/images/personal/book-04.jpg",
     note: "An affectionate portrait of an independent bookshop and the quiet rituals that keep readers coming back to the same shelves.",
   },
   {
@@ -100,6 +105,7 @@ const BOOKS: BookItem[] = [
     title: "Bonsai & Kehidupan Pribadi Pepohonan",
     author: "Alejandro Zambra",
     status: "Finished",
+    cover: "/images/personal/book-05.jpg",
     note: "Two brief, crystalline novellas about love, solitude, and caring for living things while waiting through uncertain nights.",
   },
   {
@@ -107,6 +113,7 @@ const BOOKS: BookItem[] = [
     title: "Mirai",
     author: "Mamoru Hosoda",
     status: "Finished",
+    cover: "/images/personal/book-06.jpg",
     note: "A tender family story told through a young boy jealous of his newborn sister, weaving childhood imagination with the quiet weight of family history.",
   },
   {
@@ -114,6 +121,7 @@ const BOOKS: BookItem[] = [
     title: "Seorang Pria yang Melalui Duka dengan Mencuci Piring",
     author: "dr. Andreas Kurniawan, Sp.KJ",
     status: "Finished",
+    cover: "/images/personal/book-07.png",
     note: "Grounded, honest reflections on carrying grief one ordinary chore at a time—reminding you that healing rarely looks neat or heroic.",
   },
 ];
@@ -595,7 +603,7 @@ export function PersonalSpace() {
                 <span className="text-[11px] text-[#111111]/40">reading shelf</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start md:items-center">
+              <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start">
                 <ul className="space-y-0.5 text-[12px]">
                   {BOOKS.map((b, idx) => (
                     <li key={b.id}>
@@ -613,19 +621,31 @@ export function PersonalSpace() {
                   ))}
                 </ul>
 
-                <article className="flex items-start gap-5 max-w-[520px]">
-                  <div
-                    aria-hidden="true"
-                    className="shrink-0 w-[64px] h-[64px] flex items-center justify-center"
-                  >
-                    <div className="w-[46px] h-[62px] rounded-[2px] border border-[#111111]/15 bg-[#fafafa] flex overflow-hidden">
-                      <span className="w-[7px] h-full border-r border-[#111111]/12 bg-[#111111]/[0.04]" />
-                      <div className="flex-1 p-1.5 flex flex-col justify-between">
-                        <span className="block h-[1px] w-full bg-[#111111]/18" />
-                        <span className="text-[8px] tabular-nums text-[#111111]/30">{currentBook.id}</span>
+                <article className="flex items-start gap-6 max-w-[540px]">
+                  {currentBook.cover ? (
+                    <div className="relative shrink-0 w-[110px] sm:w-[126px] aspect-[2/3] bg-[#f4f4f4] overflow-hidden shadow-[0_6px_18px_rgba(0,0,0,0.08)]">
+                      <Image
+                        src={currentBook.cover}
+                        alt={currentBook.title}
+                        fill
+                        unoptimized
+                        className="object-cover object-center"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="shrink-0 w-[64px] h-[64px] flex items-center justify-center"
+                    >
+                      <div className="w-[46px] h-[62px] rounded-[2px] border border-[#111111]/15 bg-[#fafafa] flex overflow-hidden">
+                        <span className="w-[7px] h-full border-r border-[#111111]/12 bg-[#111111]/[0.04]" />
+                        <div className="flex-1 p-1.5 flex flex-col justify-between">
+                          <span className="block h-[1px] w-full bg-[#111111]/18" />
+                          <span className="text-[8px] tabular-nums text-[#111111]/30">{currentBook.id}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  )}
 
                   <div className="space-y-2 min-w-0">
                     <p className="text-[11px] tabular-nums text-[#111111]/40">
