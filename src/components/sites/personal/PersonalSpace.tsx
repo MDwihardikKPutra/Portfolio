@@ -517,7 +517,7 @@ export function PersonalSpace() {
 
                   <div className="space-y-2 min-w-0">
                     <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
-                      {currentMovie.title}
+                      {currentMovie.title} <span className="tabular-nums text-[#111111]/45">({currentMovie.year})</span>
                     </h3>
                     <p className="text-[13px] leading-[1.65] text-[#111111]/60 text-justify pt-1">
                       {currentMovie.note}
