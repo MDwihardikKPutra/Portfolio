@@ -87,6 +87,8 @@ export function PersonalSpace() {
   const setRef = useRef<HTMLDivElement>(null);
   const scrollPosRef = useRef({ current: 0, target: 0 });
   const lightboxOpenRef = useRef(false);
+  const hoveredTrackRef = useRef(false);
+  const touchingRef = useRef(false);
   const didSwipeRef = useRef(false);
   const lightboxTouchRef = useRef<{ startX: number; moved: boolean }>({ startX: 0, moved: false });
 
@@ -99,7 +101,7 @@ export function PersonalSpace() {
   const currentBook = BOOKS[bookIdx] ?? BOOKS[0];
   const currentTrack = TRACKS[trackIdx] ?? TRACKS[0];
 
-  // Infinite horizontal loop driven by vertical/horizontal wheel scroll
+  // Infinite horizontal loop with slow ambient auto-drift, wheel scroll & touch swipe
   useEffect(() => {
     if (tab !== "archivio") return;
     const stage = stageRef.current;
@@ -108,7 +110,10 @@ export function PersonalSpace() {
     if (!stage || !track || !firstSet) return;
 
     const pos = scrollPosRef.current;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const driftSpeed = reduceMotion ? 0 : 0.35;
     let rafId: number | null = null;
+    let lastTime = performance.now();
 
     const applyTransform = () => {
       const setWidth = firstSet.offsetWidth;
@@ -118,31 +123,29 @@ export function PersonalSpace() {
       return true;
     };
 
-    const render = () => {
-      const diff = pos.target - pos.current;
-      pos.current += Math.abs(diff) < 0.1 ? diff : diff * 0.12;
-      if (!applyTransform()) {
-        rafId = null;
-        return;
+    const render = (now: number) => {
+      const dt = Math.min(32, now - lastTime);
+      lastTime = now;
+
+      if (driftSpeed > 0 && !lightboxOpenRef.current && !hoveredTrackRef.current && !touchingRef.current) {
+        pos.target += driftSpeed * (dt / 16.67);
       }
 
-      if (Math.abs(pos.target - pos.current) >= 0.1) {
-        rafId = requestAnimationFrame(render);
-      } else {
-        rafId = null;
-      }
+      const diff = pos.target - pos.current;
+      pos.current += Math.abs(diff) < 0.08 ? diff : diff * 0.12;
+      applyTransform();
+
+      rafId = requestAnimationFrame(render);
     };
 
     applyTransform();
+    rafId = requestAnimationFrame(render);
 
     const onWheel = (e: WheelEvent) => {
       if (lightboxOpenRef.current) return;
       e.preventDefault();
       const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
       pos.target += delta;
-      if (rafId === null) {
-        rafId = requestAnimationFrame(render);
-      }
     };
 
     let touchLastX = 0;
@@ -151,6 +154,7 @@ export function PersonalSpace() {
 
     const onTouchStart = (e: TouchEvent) => {
       if (lightboxOpenRef.current || e.touches.length !== 1) return;
+      touchingRef.current = true;
       touchLastX = e.touches[0].clientX;
       touchLastY = e.touches[0].clientY;
       touchMoved = 0;
@@ -170,12 +174,10 @@ export function PersonalSpace() {
       touchMoved += Math.abs(delta);
       if (touchMoved > 8) didSwipeRef.current = true;
       pos.target += delta * 1.15;
-      if (rafId === null) {
-        rafId = requestAnimationFrame(render);
-      }
     };
 
     const onTouchEnd = () => {
+      touchingRef.current = false;
       if (touchMoved > 8) {
         window.setTimeout(() => {
           didSwipeRef.current = false;
@@ -254,7 +256,16 @@ export function PersonalSpace() {
             className="tab-panel-enter absolute inset-0 overflow-hidden flex items-center touch-none select-none"
           >
             {/* Infinite horizontal scrolling proof track (3 seamless copies) */}
-            <div ref={trackRef} className="flex flex-nowrap items-center will-change-transform">
+            <div
+              ref={trackRef}
+              onMouseEnter={() => {
+                hoveredTrackRef.current = true;
+              }}
+              onMouseLeave={() => {
+                hoveredTrackRef.current = false;
+              }}
+              className="flex flex-nowrap items-center will-change-transform"
+            >
               {[0, 1, 2].map((copy) => (
                 <div
                   key={copy}
@@ -483,10 +494,11 @@ export function PersonalSpace() {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
+            key={PERSONAL_PHOTOS[lightboxIdx].id}
             src={PERSONAL_PHOTOS[lightboxIdx].src}
             alt={PERSONAL_PHOTOS[lightboxIdx].alt}
             onClick={(e) => e.stopPropagation()}
-            className="max-w-[80vw] sm:max-w-[46vw] max-h-[44dvh] w-auto h-auto object-contain cursor-default"
+            className="lightbox-fade-in max-w-[80vw] sm:max-w-[46vw] max-h-[44dvh] w-auto h-auto object-contain cursor-default"
           />
         </div>
       )}
