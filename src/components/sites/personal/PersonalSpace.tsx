@@ -457,7 +457,6 @@ export function PersonalSpace() {
                 <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
                   movies
                 </h2>
-                <span className="text-[11px] text-[#111111]/40">watched</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start">
