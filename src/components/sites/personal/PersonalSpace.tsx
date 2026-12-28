@@ -322,8 +322,8 @@ export function PersonalSpace() {
 
   return (
     <div className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-[#ffffff] text-[#111111] flex flex-col">
-      {/* Quiet lowercase nav: locked in one exact spot below the center line across all tabs */}
-      <header className="fixed inset-x-0 top-[calc(50%+56px)] sm:top-[calc(50%+64px)] md:top-[calc(50%+72px)] z-30 flex items-center justify-center pointer-events-none">
+      {/* Quiet lowercase nav anchored cleanly at bottom center across all tabs */}
+      <header className="fixed inset-x-0 bottom-6 md:bottom-8 z-30 flex items-center justify-center pointer-events-none">
         <nav className="pointer-events-auto flex items-center gap-6 sm:gap-8 text-[12px] tracking-[0.01em]">
           {TABS.map((item) => {
             const active = tab === item.key;
@@ -401,9 +401,9 @@ export function PersonalSpace() {
         {tab === "notes" && (
           <section
             key="notes"
-            className="tab-panel-enter absolute inset-x-0 top-0 bottom-[calc(50%-36px)] sm:bottom-[calc(50%-44px)] md:bottom-[calc(50%-52px)] overflow-y-auto px-6 md:px-10 py-8 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-20 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="w-full max-w-[920px] mx-auto mt-auto flex flex-col gap-6">
+            <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
                   notes
@@ -463,9 +463,9 @@ export function PersonalSpace() {
         {tab === "books" && (
           <section
             key="books"
-            className="tab-panel-enter absolute inset-x-0 top-0 bottom-[calc(50%-36px)] sm:bottom-[calc(50%-44px)] md:bottom-[calc(50%-52px)] overflow-y-auto px-6 md:px-10 py-8 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-20 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="w-full max-w-[920px] mx-auto mt-auto flex flex-col gap-6">
+            <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
                   books
@@ -525,9 +525,9 @@ export function PersonalSpace() {
         {tab === "music" && (
           <section
             key="music"
-            className="tab-panel-enter absolute inset-x-0 top-0 bottom-[calc(50%-36px)] sm:bottom-[calc(50%-44px)] md:bottom-[calc(50%-52px)] overflow-y-auto px-6 md:px-10 py-8 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-20 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="w-full max-w-[920px] mx-auto mt-auto flex flex-col gap-6">
+            <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
                   music
