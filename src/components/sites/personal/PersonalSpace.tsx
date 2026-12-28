@@ -411,7 +411,7 @@ export function PersonalSpace() {
                 <span className="text-[11px] text-[#111111]/40">personal notes</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 md:gap-12 items-start">
+              <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start md:items-center">
                 <ul className="space-y-0.5 text-[12px]">
                   {PERSONAL_NOTES.map((n, idx) => (
                     <li key={n.id}>
@@ -473,7 +473,7 @@ export function PersonalSpace() {
                 <span className="text-[11px] text-[#111111]/40">reading shelf</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 md:gap-12 items-start">
+              <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start md:items-center">
                 <ul className="space-y-0.5 text-[12px]">
                   {BOOKS.map((b, idx) => (
                     <li key={b.id}>
@@ -534,7 +534,7 @@ export function PersonalSpace() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-8 md:gap-12 items-start">
+              <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start md:items-center">
                 <ul className="space-y-0.5 text-[12px]">
                   {TRACKS.map((t, idx) => (
                     <li key={t.id}>
@@ -560,7 +560,7 @@ export function PersonalSpace() {
                   ))}
                 </ul>
 
-                <article className="flex items-start gap-5 max-w-[540px]">
+                <article className="flex items-center gap-6 max-w-[540px]">
                   <button
                     type="button"
                     onClick={togglePlay}
@@ -646,27 +646,27 @@ export function PersonalSpace() {
                       {currentTrack.title}
                     </h3>
 
-                    {/* Minimal play/pause toggle + hairline progress bar */}
-                    <div className="flex items-center gap-3 pt-1 max-w-[260px]">
-                      <button
-                        type="button"
-                        onClick={togglePlay}
-                        aria-label={playing ? "Pause" : "Play"}
-                        className="shrink-0 w-6 h-6 rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:border-[#111111]/55 transition-colors"
-                      >
-                        {playing ? (
-                          <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true">
-                            <rect x="0" y="0" width="2.5" height="9" rx="0.6" />
-                            <rect x="5.5" y="0" width="2.5" height="9" rx="0.6" />
-                          </svg>
-                        ) : (
-                          <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true" className="translate-x-[0.5px]">
-                            <path d="M0.5 0.6L7.6 4.5L0.5 8.4V0.6Z" />
-                          </svg>
-                        )}
-                      </button>
+                    {/* Minimal play/pause toggle aligned directly with hairline progress bar */}
+                    <div className="pt-1 max-w-[260px] flex flex-col gap-1">
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={togglePlay}
+                          aria-label={playing ? "Pause" : "Play"}
+                          className="shrink-0 w-6 h-6 rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:border-[#111111]/55 transition-colors"
+                        >
+                          {playing ? (
+                            <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true">
+                              <rect x="0" y="0" width="2.5" height="9" rx="0.6" />
+                              <rect x="5.5" y="0" width="2.5" height="9" rx="0.6" />
+                            </svg>
+                          ) : (
+                            <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true" className="translate-x-[0.5px]">
+                              <path d="M0.5 0.6L7.6 4.5L0.5 8.4V0.6Z" />
+                            </svg>
+                          )}
+                        </button>
 
-                      <div className="flex-1 flex flex-col gap-1">
                         <div
                           ref={progressBarRef}
                           role="slider"
@@ -696,7 +696,7 @@ export function PersonalSpace() {
                             if (e.key === "ArrowRight") seekTo(elapsed + 5);
                             if (e.key === "ArrowLeft") seekTo(elapsed - 5);
                           }}
-                          className="relative h-4 -my-1.5 flex items-center cursor-pointer touch-none group"
+                          className="relative flex-1 h-4 flex items-center cursor-pointer touch-none group"
                         >
                           <div className="relative h-[2px] w-full bg-[#111111]/12">
                             <div
@@ -709,10 +709,11 @@ export function PersonalSpace() {
                             />
                           </div>
                         </div>
-                        <div className="flex items-center justify-between text-[10px] tabular-nums text-[#111111]/38">
-                          <span>{formatTime(elapsed)}</span>
-                          <span>{currentTrack.duration}</span>
-                        </div>
+                      </div>
+
+                      <div className="pl-9 flex items-center justify-between text-[10px] tabular-nums text-[#111111]/38">
+                        <span>{formatTime(elapsed)}</span>
+                        <span>{currentTrack.duration}</span>
                       </div>
                     </div>
 
