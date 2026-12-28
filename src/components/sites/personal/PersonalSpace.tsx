@@ -123,6 +123,8 @@ export function PersonalSpace() {
   const progressBarRef = useRef<HTMLDivElement>(null);
   const ytIframeRef = useRef<HTMLIFrameElement>(null);
   const elapsedRef = useRef(0);
+  const baseElapsedRef = useRef(0);
+  const startedAtRef = useRef(0);
   const scrubbingRef = useRef(false);
   const scrollPosRef = useRef({ current: 0, target: 0 });
   const lightboxOpenRef = useRef(false);
@@ -147,14 +149,16 @@ export function PersonalSpace() {
       ? currentTrack.timedLyrics.reduce<string>((acc, line) => (elapsed >= line.time ? line.text : acc), "")
       : "";
 
-  // Track elapsed playback time (persists across pause/resume)
+  // Track elapsed playback time (persists across pause/resume & seek)
   useEffect(() => {
     if (!playing) return;
-    const baseElapsed = elapsedRef.current;
-    const startedAt = Date.now();
+    baseElapsedRef.current = elapsedRef.current;
+    startedAtRef.current = Date.now();
     const id = window.setInterval(() => {
       if (scrubbingRef.current) return;
-      const next = (baseElapsed + (Date.now() - startedAt) / 1000) % Math.max(1, trackDurationSec);
+      const next =
+        (baseElapsedRef.current + (Date.now() - startedAtRef.current) / 1000) %
+        Math.max(1, trackDurationSec);
       elapsedRef.current = next;
       setElapsed(next);
     }, 250);
@@ -164,6 +168,8 @@ export function PersonalSpace() {
   const seekTo = (sec: number, commitEmbed = true) => {
     const clamped = Math.max(0, Math.min(trackDurationSec, sec));
     elapsedRef.current = clamped;
+    baseElapsedRef.current = clamped;
+    startedAtRef.current = Date.now();
     setElapsed(clamped);
     if (commitEmbed) {
       setEmbedStart(Math.floor(clamped));
@@ -536,6 +542,8 @@ export function PersonalSpace() {
                         onClick={() => {
                           setTrackIdx(idx);
                           elapsedRef.current = 0;
+                          baseElapsedRef.current = 0;
+                          startedAtRef.current = Date.now();
                           setElapsed(0);
                           setEmbedStart(0);
                           setPlaying(true);
