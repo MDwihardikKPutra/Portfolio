@@ -691,32 +691,30 @@ export function PersonalSpace() {
         {tab === "music" && (
           <section
             key="music"
-            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-24 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            onTouchStart={(e) => {
+              if (e.touches.length === 1) itemSwipeRef.current = e.touches[0].clientX;
+            }}
+            onTouchEnd={(e) => {
+              if (e.changedTouches.length !== 1 || scrubbingRef.current) return;
+              const dx = itemSwipeRef.current - e.changedTouches[0].clientX;
+              if (Math.abs(dx) > 48) {
+                setTrackIdx((i) =>
+                  dx > 0 ? (i + 1) % TRACKS.length : (i - 1 + TRACKS.length) % TRACKS.length,
+                );
+                elapsedRef.current = 0;
+                baseElapsedRef.current = 0;
+                startedAtRef.current = Date.now();
+                setElapsed(0);
+                setEmbedStart(0);
+              }
+            }}
+            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-24 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden touch-pan-y"
           >
             <div className="w-full max-w-[1240px] mx-auto my-auto flex flex-col gap-6">
               <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr_1fr] gap-10 lg:gap-12 items-start">
                 {/* Left column: Media player + tracklist underneath (on mobile, tracklist moves to very bottom) */}
                 <div className="contents lg:flex lg:flex-col lg:gap-7">
-                  <article
-                    onTouchStart={(e) => {
-                      if (e.touches.length === 1) itemSwipeRef.current = e.touches[0].clientX;
-                    }}
-                    onTouchEnd={(e) => {
-                      if (e.changedTouches.length !== 1) return;
-                      const dx = itemSwipeRef.current - e.changedTouches[0].clientX;
-                      if (Math.abs(dx) > 48) {
-                        setTrackIdx((i) =>
-                          dx > 0 ? (i + 1) % TRACKS.length : (i - 1 + TRACKS.length) % TRACKS.length,
-                        );
-                        elapsedRef.current = 0;
-                        baseElapsedRef.current = 0;
-                        startedAtRef.current = Date.now();
-                        setElapsed(0);
-                        setEmbedStart(0);
-                      }
-                    }}
-                    className="order-1 lg:order-none flex flex-col gap-4 touch-pan-y"
-                  >
+                  <article className="order-1 lg:order-none flex flex-col gap-4">
                     <div className="flex items-center gap-4">
                       <button
                         type="button"
@@ -856,6 +854,10 @@ export function PersonalSpace() {
                         {activeLyric}
                       </p>
                     )}
+
+                    <p className="lg:hidden text-[11px] tabular-nums text-[#111111]/35">
+                      {currentTrack.id} / {String(TRACKS.length).padStart(2, "0")}
+                    </p>
                   </article>
 
                   {/* Tracklist shown on desktop only; mobile uses swipe left/right */}
