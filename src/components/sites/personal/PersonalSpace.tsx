@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-type TabKey = "archivio" | "notes" | "books" | "music";
+type TabKey = "archivio" | "movies" | "books" | "music";
 
 interface BookItem {
   id: string;
@@ -29,17 +29,18 @@ interface TrackItem {
   noteImage?: string;
 }
 
-interface NoteItem {
+interface MovieItem {
   id: string;
-  date: string;
+  year: string;
   title: string;
-  body: string;
+  director: string;
+  note: string;
 }
 
-// Placeholder lists — replace anytime with your real personal notes, books & tracks.
-const PERSONAL_NOTES: NoteItem[] = [
-  { id: "01", date: "Dec 2026", title: "Note 01", body: "Write a short personal note here." },
-  { id: "02", date: "Dec 2026", title: "Note 02", body: "A quiet thought, memory, or fragment worth keeping." },
+// Placeholder lists — replace anytime with your real movies, books & tracks.
+const MOVIES: MovieItem[] = [
+  { id: "01", year: "2026", title: "Movie 01", director: "Director Name", note: "Add a favorite film and a short thought about why it stayed with you." },
+  { id: "02", year: "2026", title: "Movie 02", director: "Director Name", note: "Another movie worth revisiting on a quiet night." },
 ];
 
 const BOOKS: BookItem[] = [
@@ -98,7 +99,7 @@ const PERSONAL_PHOTOS = [
 
 const TABS: { key: TabKey; label: string }[] = [
   { key: "archivio", label: "archive" },
-  { key: "notes", label: "notes" },
+  { key: "movies", label: "movies" },
   { key: "books", label: "books" },
   { key: "music", label: "music" },
 ];
@@ -118,7 +119,7 @@ function formatTime(sec: number): string {
 export function PersonalSpace() {
   const [tab, setTab] = useState<TabKey>("archivio");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
-  const [noteIdx, setNoteIdx] = useState(0);
+  const [movieIdx, setMovieIdx] = useState(0);
   const [bookIdx, setBookIdx] = useState(0);
   const [trackIdx, setTrackIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -146,7 +147,7 @@ export function PersonalSpace() {
   }, [lightboxIdx]);
 
   const count = PERSONAL_PHOTOS.length;
-  const currentNote = PERSONAL_NOTES[noteIdx] ?? PERSONAL_NOTES[0];
+  const currentMovie = MOVIES[movieIdx] ?? MOVIES[0];
   const currentBook = BOOKS[bookIdx] ?? BOOKS[0];
   const currentTrack = TRACKS[trackIdx] ?? TRACKS[0];
   const trackDurationSec = parseDuration(currentTrack.duration);
@@ -405,32 +406,32 @@ export function PersonalSpace() {
         )}
 
         {/* ================= TAB B / C / D: SHARED QUIET LAYOUT ================= */}
-        {tab === "notes" && (
+        {tab === "movies" && (
           <section
-            key="notes"
+            key="movies"
             className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-20 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
-                  notes
+                  movies
                 </h2>
-                <span className="text-[11px] text-[#111111]/40">personal notes</span>
+                <span className="text-[11px] text-[#111111]/40">watched</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start md:items-center">
                 <ul className="space-y-0.5 text-[12px]">
-                  {PERSONAL_NOTES.map((n, idx) => (
-                    <li key={n.id}>
+                  {MOVIES.map((m, idx) => (
+                    <li key={m.id}>
                       <button
                         type="button"
-                        onClick={() => setNoteIdx(idx)}
+                        onClick={() => setMovieIdx(idx)}
                         className={`w-full py-1.5 flex items-baseline justify-between gap-3 text-left transition-colors ${
-                          idx === noteIdx ? "text-[#111111]" : "text-[#111111]/35 hover:text-[#111111]/70"
+                          idx === movieIdx ? "text-[#111111]" : "text-[#111111]/35 hover:text-[#111111]/70"
                         }`}
                       >
-                        <span className="truncate">{n.title}</span>
-                        <span className="shrink-0 text-[11px] tabular-nums text-[#111111]/35">{n.date}</span>
+                        <span className="truncate">{m.title}</span>
+                        <span className="shrink-0 text-[11px] tabular-nums text-[#111111]/35">{m.year}</span>
                       </button>
                     </li>
                   ))}
@@ -439,26 +440,30 @@ export function PersonalSpace() {
                 <article className="flex items-start gap-5 max-w-[520px]">
                   <div
                     aria-hidden="true"
-                    className="shrink-0 w-[64px] h-[64px] rounded-[2px] border border-[#111111]/12 bg-[#fafafa] p-2.5 flex flex-col justify-between"
+                    className="shrink-0 w-[64px] h-[48px] rounded-[2px] border border-[#111111]/15 bg-[#fafafa] p-1 flex flex-col justify-between"
                   >
-                    <div className="space-y-1.5">
-                      <span className="block h-[1px] w-full bg-[#111111]/18" />
-                      <span className="block h-[1px] w-4/5 bg-[#111111]/12" />
-                      <span className="block h-[1px] w-full bg-[#111111]/12" />
-                      <span className="block h-[1px] w-3/5 bg-[#111111]/12" />
+                    <div className="flex justify-between">
+                      {[0, 1, 2, 3, 4].map((p) => (
+                        <span key={p} className="w-[4px] h-[3px] bg-[#111111]/15" />
+                      ))}
                     </div>
-                    <span className="text-[8px] tabular-nums text-[#111111]/30">{currentNote.id}</span>
+                    <div className="flex-1 my-1 border border-[#111111]/12 bg-[#111111]/[0.03]" />
+                    <div className="flex justify-between">
+                      {[0, 1, 2, 3, 4].map((p) => (
+                        <span key={p} className="w-[4px] h-[3px] bg-[#111111]/15" />
+                      ))}
+                    </div>
                   </div>
 
                   <div className="space-y-2 min-w-0">
                     <p className="text-[11px] tabular-nums text-[#111111]/40">
-                      {currentNote.id} · {currentNote.date}
+                      {currentMovie.id} · {currentMovie.year} · {currentMovie.director}
                     </p>
                     <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
-                      {currentNote.title}
+                      {currentMovie.title}
                     </h3>
                     <p className="text-[13.5px] leading-[1.65] text-[#111111]/65 pt-1">
-                      {currentNote.body}
+                      {currentMovie.note}
                     </p>
                   </div>
                 </article>
