@@ -534,14 +534,14 @@ export function PersonalSpace() {
             key="music"
             className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-24 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="w-full max-w-[960px] mx-auto my-auto flex flex-col gap-6">
+            <div className="w-full max-w-[1160px] mx-auto my-auto flex flex-col gap-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
                   music
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-10 md:gap-14 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr_220px] gap-10 lg:gap-12 items-start">
                 {/* Left column: Media player + tracklist underneath */}
                 <div className="flex flex-col gap-7">
                   <article className="flex flex-col gap-4">
@@ -746,6 +746,15 @@ export function PersonalSpace() {
                     );
                   })()}
                 </div>
+
+                {/* Right column: reserved 3rd editorial column */}
+                <aside className="flex flex-col gap-2 text-[11.5px] leading-[1.6] text-[#111111]/40">
+                  <span className="tabular-nums">
+                    {currentTrack.id} / {String(TRACKS.length).padStart(2, "0")}
+                  </span>
+                  <span>{currentTrack.artist}</span>
+                  <span className="tabular-nums">{currentTrack.duration}</span>
+                </aside>
               </div>
             </div>
           </section>
