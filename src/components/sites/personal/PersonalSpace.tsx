@@ -115,10 +115,15 @@ export function PersonalSpace() {
   const [trackIdx, setTrackIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
+  const [embedStart, setEmbedStart] = useState(0);
 
   const stageRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const setRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const ytIframeRef = useRef<HTMLIFrameElement>(null);
+  const elapsedRef = useRef(0);
+  const scrubbingRef = useRef(false);
   const scrollPosRef = useRef({ current: 0, target: 0 });
   const lightboxOpenRef = useRef(false);
   const hoveredTrackRef = useRef(false);
@@ -142,18 +147,51 @@ export function PersonalSpace() {
       ? currentTrack.timedLyrics.reduce<string>((acc, line) => (elapsed >= line.time ? line.text : acc), "")
       : "";
 
-  // Track elapsed playback time for synced lyric lines
+  // Track elapsed playback time (persists across pause/resume)
   useEffect(() => {
-    if (!playing) {
-      const raf = requestAnimationFrame(() => setElapsed(0));
-      return () => cancelAnimationFrame(raf);
-    }
-    const start = Date.now();
+    if (!playing) return;
+    const baseElapsed = elapsedRef.current;
+    const startedAt = Date.now();
     const id = window.setInterval(() => {
-      setElapsed((Date.now() - start) / 1000);
+      if (scrubbingRef.current) return;
+      const next = (baseElapsed + (Date.now() - startedAt) / 1000) % Math.max(1, trackDurationSec);
+      elapsedRef.current = next;
+      setElapsed(next);
     }, 250);
     return () => window.clearInterval(id);
-  }, [playing, trackIdx]);
+  }, [playing, trackIdx, trackDurationSec]);
+
+  const seekTo = (sec: number, commitEmbed = true) => {
+    const clamped = Math.max(0, Math.min(trackDurationSec, sec));
+    elapsedRef.current = clamped;
+    setElapsed(clamped);
+    if (commitEmbed) {
+      setEmbedStart(Math.floor(clamped));
+      if (ytIframeRef.current?.contentWindow) {
+        ytIframeRef.current.contentWindow.postMessage(
+          JSON.stringify({ event: "command", func: "seekTo", args: [clamped, true] }),
+          "*",
+        );
+      }
+    }
+  };
+
+  const togglePlay = () => {
+    setPlaying((prev) => {
+      if (prev) {
+        setEmbedStart(Math.floor(elapsedRef.current));
+      }
+      return !prev;
+    });
+  };
+
+  const seekFromClientX = (clientX: number, commitEmbed = true) => {
+    const bar = progressBarRef.current;
+    if (!bar || trackDurationSec <= 0) return;
+    const rect = bar.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    seekTo(ratio * trackDurationSec, commitEmbed);
+  };
 
   // Infinite horizontal loop with slow ambient auto-drift, wheel scroll & touch swipe
   useEffect(() => {
@@ -497,6 +535,9 @@ export function PersonalSpace() {
                         type="button"
                         onClick={() => {
                           setTrackIdx(idx);
+                          elapsedRef.current = 0;
+                          setElapsed(0);
+                          setEmbedStart(0);
                           setPlaying(true);
                         }}
                         className={`w-full py-1.5 flex items-baseline justify-between gap-3 text-left transition-colors ${
@@ -513,7 +554,7 @@ export function PersonalSpace() {
                 <article className="flex items-start gap-5 max-w-[540px]">
                   <button
                     type="button"
-                    onClick={() => setPlaying((p) => !p)}
+                    onClick={togglePlay}
                     aria-label={playing ? "Pause vinyl player" : "Play vinyl player"}
                     className="shrink-0 w-[124px] h-[94px] flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
                   >
@@ -600,7 +641,7 @@ export function PersonalSpace() {
                     <div className="flex items-center gap-3 pt-1 max-w-[260px]">
                       <button
                         type="button"
-                        onClick={() => setPlaying((p) => !p)}
+                        onClick={togglePlay}
                         aria-label={playing ? "Pause" : "Play"}
                         className="shrink-0 w-6 h-6 rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:border-[#111111]/55 transition-colors"
                       >
@@ -617,11 +658,47 @@ export function PersonalSpace() {
                       </button>
 
                       <div className="flex-1 flex flex-col gap-1">
-                        <div className="h-[2px] w-full bg-[#111111]/12 overflow-hidden">
-                          <div
-                            className="h-full bg-[#111111] transition-[width] duration-200 ease-linear"
-                            style={{ width: `${progressPct}%` }}
-                          />
+                        <div
+                          ref={progressBarRef}
+                          role="slider"
+                          tabIndex={0}
+                          aria-label="Seek track position"
+                          aria-valuemin={0}
+                          aria-valuemax={trackDurationSec}
+                          aria-valuenow={Math.round(elapsed)}
+                          onPointerDown={(e) => {
+                            scrubbingRef.current = true;
+                            e.currentTarget.setPointerCapture(e.pointerId);
+                            seekFromClientX(e.clientX, false);
+                          }}
+                          onPointerMove={(e) => {
+                            if (!scrubbingRef.current) return;
+                            seekFromClientX(e.clientX, false);
+                          }}
+                          onPointerUp={(e) => {
+                            scrubbingRef.current = false;
+                            seekFromClientX(e.clientX, true);
+                          }}
+                          onPointerCancel={() => {
+                            scrubbingRef.current = false;
+                            setEmbedStart(Math.floor(elapsedRef.current));
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "ArrowRight") seekTo(elapsed + 5);
+                            if (e.key === "ArrowLeft") seekTo(elapsed - 5);
+                          }}
+                          className="relative h-4 -my-1.5 flex items-center cursor-pointer touch-none group"
+                        >
+                          <div className="relative h-[2px] w-full bg-[#111111]/12">
+                            <div
+                              className="h-full bg-[#111111]"
+                              style={{ width: `${progressPct}%` }}
+                            />
+                            <span
+                              style={{ left: `${progressPct}%` }}
+                              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#111111] transition-transform duration-150 group-hover:scale-125"
+                            />
+                          </div>
                         </div>
                         <div className="flex items-center justify-between text-[10px] tabular-nums text-[#111111]/38">
                           <span>{formatTime(elapsed)}</span>
@@ -646,11 +723,12 @@ export function PersonalSpace() {
         )}
       </main>
 
-      {/* Hidden YouTube audio player synced to play/pause */}
+      {/* Hidden YouTube audio player synced to play/pause & seek */}
       {playing && currentTrack.youtubeId && (
         <iframe
-          key={currentTrack.youtubeId}
-          src={`https://www.youtube.com/embed/${currentTrack.youtubeId}?autoplay=1&loop=1&playlist=${currentTrack.youtubeId}`}
+          ref={ytIframeRef}
+          key={`${currentTrack.youtubeId}-${embedStart}`}
+          src={`https://www.youtube.com/embed/${currentTrack.youtubeId}?autoplay=1&enablejsapi=1&start=${embedStart}&loop=1&playlist=${currentTrack.youtubeId}`}
           title={`${currentTrack.artist} - ${currentTrack.title}`}
           allow="autoplay; encrypted-media"
           className="fixed w-[1px] h-[1px] opacity-0 pointer-events-none"
