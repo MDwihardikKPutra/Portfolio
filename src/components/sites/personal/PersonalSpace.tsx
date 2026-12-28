@@ -441,8 +441,8 @@ export function PersonalSpace() {
 
   return (
     <div className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-[#ffffff] text-[#111111] flex flex-col">
-      {/* Quiet lowercase nav anchored cleanly at bottom center across all tabs */}
-      <header className="fixed inset-x-0 bottom-6 md:bottom-8 z-30 flex items-center justify-center pointer-events-none">
+      {/* Quiet lowercase nav anchored cleanly at bottom center with solid white backing */}
+      <header className="fixed inset-x-0 bottom-0 z-30 py-5 md:py-6 bg-[#ffffff] flex items-center justify-center">
         <nav className="pointer-events-auto flex items-center gap-6 sm:gap-8 text-[12px] tracking-[0.01em]">
           {TABS.map((item) => {
             const active = tab === item.key;
