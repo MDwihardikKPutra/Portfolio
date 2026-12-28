@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Mokhamad Dwihardik Kusuma Putra | Cloud Operations & Web Engineer",
-  description:
-    "Cloud Operations, IT Infrastructure, and Web Engineer based in Jakarta. Tencent Cloud, Kubernetes TKE, Linux, MikroTik, SLA Governance, React & Laravel.",
+  title: "Dyko Putra — Photography, Notes, Books & Music",
+  description: "Personal archive of Dyko Putra: photography, notes, books, and music.",
 };
 
 export default function RootLayout({

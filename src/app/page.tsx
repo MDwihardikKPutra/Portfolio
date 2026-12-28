@@ -1,5 +1,5 @@
-import { BaselineHero } from "@/components/sites/baseline/BaselineHero";
+import { PersonalSpace } from "@/components/sites/personal/PersonalSpace";
 
 export default function HomePage() {
-  return <BaselineHero />;
+  return <PersonalSpace />;
 }
