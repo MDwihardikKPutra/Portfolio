@@ -25,6 +25,7 @@ interface TrackItem {
   duration: string;
   youtubeId?: string;
   timedLyrics?: TimedLyric[];
+  note?: string;
 }
 
 interface NoteItem {
@@ -54,6 +55,7 @@ const TRACKS: TrackItem[] = [
     artist: "Murphy Radio",
     duration: "5:36",
     youtubeId: "LM9Ron2I4h0",
+    note: "Write your thought about this song.",
     timedLyrics: [
       { time: 221.8, text: "How can we get through it all?" },
       { time: 226.8, text: "With a long enough time" },
@@ -63,10 +65,10 @@ const TRACKS: TrackItem[] = [
       { time: 252.8, text: "" },
     ],
   },
-  { id: "02", title: "Never Meant", artist: "American Football", duration: "4:29", youtubeId: "_NfnXdXpjL0" },
-  { id: "03", title: "Solanin", artist: "ASIAN KUNG-FU GENERATION", duration: "4:35", youtubeId: "xZD1B1TskXs" },
-  { id: "04", title: "another night awake with you on my mind.", artist: "eleventwelfth", duration: "4:07", youtubeId: "dxUFzC0CRyI" },
-  { id: "05", title: "A Sorrowful Reunion", artist: "Reality Club", duration: "4:20", youtubeId: "zCxRCfUeAiI" },
+  { id: "02", title: "Never Meant", artist: "American Football", duration: "4:29", youtubeId: "_NfnXdXpjL0", note: "Write your thought about this song." },
+  { id: "03", title: "Solanin", artist: "ASIAN KUNG-FU GENERATION", duration: "4:35", youtubeId: "xZD1B1TskXs", note: "Write your thought about this song." },
+  { id: "04", title: "another night awake with you on my mind.", artist: "eleventwelfth", duration: "4:07", youtubeId: "dxUFzC0CRyI", note: "Write your thought about this song." },
+  { id: "05", title: "A Sorrowful Reunion", artist: "Reality Club", duration: "4:20", youtubeId: "zCxRCfUeAiI", note: "Write your thought about this song." },
 ];
 
 const PERSONAL_PHOTOS = [
@@ -667,6 +669,12 @@ export function PersonalSpace() {
                       <span>{currentTrack.duration}</span>
                     </div>
                   </div>
+
+                  {currentTrack.note && (
+                    <p className="text-[12.5px] leading-[1.6] text-[#111111]/55">
+                      {currentTrack.note}
+                    </p>
+                  )}
 
                   {activeLyric && (
                     <p
