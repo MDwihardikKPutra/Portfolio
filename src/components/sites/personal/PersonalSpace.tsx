@@ -41,7 +41,7 @@ const BOOKS: BookItem[] = [
 ];
 
 const TRACKS: TrackItem[] = [
-  { id: "01", title: "Track 01 · Late Night", artist: "Replace with artist", duration: "3:42" },
+  { id: "01", title: "Graduation Song", artist: "Murphy Radio", duration: "4:12" },
   { id: "02", title: "Track 02 · Morning Coffee", artist: "Replace with artist", duration: "4:10" },
   { id: "03", title: "Track 03 · Rainy Drive", artist: "Replace with artist", duration: "3:56" },
   { id: "04", title: "Track 04 · On Repeat", artist: "Replace with artist", duration: "3:18" },
