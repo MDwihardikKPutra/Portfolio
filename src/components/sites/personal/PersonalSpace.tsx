@@ -329,8 +329,8 @@ export function PersonalSpace() {
 
   return (
     <div className="fixed inset-0 w-screen h-[100dvh] overflow-hidden bg-[#ffffff] text-[#111111] flex flex-col">
-      {/* Quiet lowercase nav anchored at bottom center with soft white scroll fade */}
-      <header className="fixed inset-x-0 bottom-0 z-30 pt-8 pb-6 bg-gradient-to-t from-white via-white/95 to-transparent flex items-center justify-center pointer-events-none">
+      {/* Quiet lowercase nav anchored cleanly at bottom center across all tabs */}
+      <header className="fixed inset-x-0 bottom-6 md:bottom-8 z-30 flex items-center justify-center pointer-events-none">
         <nav className="pointer-events-auto flex items-center gap-6 sm:gap-8 text-[12px] tracking-[0.01em]">
           {TABS.map((item) => {
             const active = tab === item.key;
@@ -341,8 +341,8 @@ export function PersonalSpace() {
                 onClick={() => setTab(item.key)}
                 className={`transition-colors duration-200 ${
                   active
-                    ? "text-[#171717] font-medium"
-                    : "text-[#737373] hover:text-[#171717]"
+                    ? "text-[#111111]"
+                    : "text-[#111111]/32 hover:text-[#111111]/70"
                 }`}
               >
                 {item.label}
@@ -532,23 +532,24 @@ export function PersonalSpace() {
         {tab === "music" && (
           <section
             key="music"
-            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 pt-16 md:pt-24 pb-32 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-24 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="w-full max-w-[900px] mx-auto">
-              <div className="grid grid-cols-1 md:grid-cols-[1.4fr_minmax(240px,1fr)] gap-12 lg:gap-16 items-start">
-                {/* Left column: label, player header, scrubber, essay */}
-                <article className="flex flex-col">
-                  <h2 className="text-[12px] font-medium tracking-[0.05em] text-[#737373] mb-6">
-                    music
-                  </h2>
+            <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
+                  music
+                </h2>
+              </div>
 
-                  {/* Player header: calm monochrome 76px rounded artwork + metadata + title */}
-                  <div className="flex items-center gap-5 mb-6">
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_290px] gap-8 md:gap-12 items-start">
+                {/* Left: Now Playing (turntable + title stacked above play/pause & seek bar) */}
+                <article className="flex flex-col gap-4 max-w-[460px]">
+                  <div className="flex items-center gap-5">
                     <button
                       type="button"
                       onClick={togglePlay}
                       aria-label={playing ? "Pause vinyl player" : "Play vinyl player"}
-                      className="shrink-0 w-[76px] h-[76px] rounded-[8px] bg-[#f6f6f6] p-1.5 flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
+                      className="shrink-0 w-[112px] h-[86px] flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
                     >
                       <svg
                         viewBox="0 0 132 100"
@@ -556,32 +557,33 @@ export function PersonalSpace() {
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
                       >
-                        <polygon points="8,56 66,87 124,56 66,27" fill="rgba(23,23,23,0.08)" />
-                        <polygon points="8,44 66,74 66,88 8,58" fill="#525252" />
-                        <polygon points="66,74 124,44 124,58 66,88" fill="#3a3a3a" />
-                        <polygon points="8,44 66,14 124,44 66,74" fill="#ededed" />
-                        <circle cx="77" cy="75" r="2" fill={playing ? "#171717" : "#a3a3a3"} />
-                        <rect x="86" y="67.5" width="7" height="3.2" rx="1.6" fill="#a3a3a3" transform="rotate(-27 89.5 69)" />
-                        <circle cx="105" cy="61" r="2.6" fill="#d4d4d4" />
-                        <ellipse cx="58" cy="43" rx="34" ry="18.2" fill="#d4d4d4" />
-                        <ellipse cx="58" cy="41.2" rx="34" ry="18.2" fill="#e5e5e5" />
+                        <polygon points="8,56 66,87 124,56 66,27" fill="rgba(20,32,52,0.12)" />
+                        <polygon points="8,44 66,74 66,88 8,58" fill="#2d578c" />
+                        <polygon points="66,74 124,44 124,58 66,88" fill="#204068" />
+                        <polygon points="8,44 66,14 124,44 66,74" fill="#f3efe6" />
+                        <circle cx="77" cy="75" r="1.8" fill={playing ? "#68d391" : "#d94f4a"} />
+                        <rect x="86" y="67.5" width="7" height="3.2" rx="1.6" fill="#f4b942" transform="rotate(-27 89.5 69)" />
+                        <circle cx="105" cy="61" r="2.6" fill="#d9d6cf" />
+                        <ellipse cx="58" cy="43" rx="34" ry="18.2" fill="#c9c3b8" />
+                        <ellipse cx="58" cy="41.2" rx="34" ry="18.2" fill="#dcd6ca" />
                         <g transform="translate(58 40) scale(1 0.535)">
                           <g
                             className={playing ? "disc-spin" : ""}
                             style={{ transformOrigin: "0px 0px", transformBox: "view-box" }}
                           >
-                            <circle cx="0" cy="0" r="31" fill="#171717" />
-                            <circle cx="0" cy="0" r="26" stroke="rgba(255,255,255,0.1)" strokeWidth="0.9" />
-                            <circle cx="0" cy="0" r="21" stroke="rgba(255,255,255,0.09)" strokeWidth="0.8" />
-                            <circle cx="0" cy="0" r="16" stroke="rgba(255,255,255,0.1)" strokeWidth="0.8" />
-                            <path d="M 0 -30 A 30 30 0 0 1 25 -16 L 0 0 Z" fill="rgba(255,255,255,0.11)" />
-                            <path d="M 0 30 A 30 30 0 0 1 -25 16 L 0 0 Z" fill="rgba(255,255,255,0.09)" />
-                            <circle cx="0" cy="0" r="10.5" fill="#737373" />
-                            <circle cx="0" cy="0" r="2.4" fill="#ededed" />
+                            <circle cx="0" cy="0" r="31" fill="#1e222a" />
+                            <circle cx="0" cy="0" r="26" stroke="rgba(255,255,255,0.09)" strokeWidth="0.9" />
+                            <circle cx="0" cy="0" r="21" stroke="rgba(255,255,255,0.08)" strokeWidth="0.8" />
+                            <circle cx="0" cy="0" r="16" stroke="rgba(255,255,255,0.09)" strokeWidth="0.8" />
+                            <path d="M 0 -30 A 30 30 0 0 1 25 -16 L 0 0 Z" fill="rgba(255,255,255,0.09)" />
+                            <path d="M 0 30 A 30 30 0 0 1 -25 16 L 0 0 Z" fill="rgba(255,255,255,0.08)" />
+                            <circle cx="0" cy="0" r="10.5" fill="#d94f4a" />
+                            <path d="M -9 0 A 9 9 0 0 1 9 0 Z" fill="#f4b942" />
+                            <circle cx="0" cy="0" r="2.2" fill="#f3efe6" />
                           </g>
                         </g>
-                        <ellipse cx="97" cy="34" rx="6.5" ry="3.8" fill="#525252" />
-                        <ellipse cx="97" cy="32.5" rx="5.5" ry="3.1" fill="#d4d4d4" />
+                        <ellipse cx="97" cy="34" rx="6.5" ry="3.8" fill="#45566b" />
+                        <ellipse cx="97" cy="32.5" rx="5.5" ry="3.1" fill="#c9c3b8" />
                         <g
                           style={{
                             transformOrigin: "97px 32.5px",
@@ -589,30 +591,30 @@ export function PersonalSpace() {
                             transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
                           }}
                         >
-                          <line x1="97" y1="32.5" x2="90" y2="54" stroke="#404040" strokeWidth="2.1" strokeLinecap="round" />
-                          <rect x="86.5" y="52.5" width="5.5" height="3.2" rx="0.8" fill="#171717" transform="rotate(18 89 54)" />
+                          <line x1="97" y1="32.5" x2="90" y2="54" stroke="#374352" strokeWidth="2.1" strokeLinecap="round" />
+                          <rect x="86.5" y="52.5" width="5.5" height="3.2" rx="0.8" fill="#1e222a" transform="rotate(18 89 54)" />
                         </g>
                       </svg>
                     </button>
 
                     <div className="space-y-1 min-w-0">
-                      <p className="text-[12px] tabular-nums text-[#737373]">
+                      <p className="text-[11px] tabular-nums text-[#111111]/40">
                         {currentTrack.id} · {currentTrack.artist}
                       </p>
-                      <h3 className="text-[20px] md:text-[24px] font-semibold leading-[1.15] tracking-[-0.02em] text-[#171717]">
+                      <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
                         {currentTrack.title}
                       </h3>
                     </div>
                   </div>
 
-                  {/* Scrubber bar: 4px track wrapped in 8px vertical padding hit target */}
+                  {/* Below media player: play/pause toggle + hairline seekable progress bar */}
                   <div className="flex flex-col gap-1 w-full">
                     <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={togglePlay}
                         aria-label={playing ? "Pause" : "Play"}
-                        className="shrink-0 w-7 h-7 rounded-full border border-[#d4d4d4] flex items-center justify-center text-[#171717] hover:border-[#171717] transition-colors"
+                        className="shrink-0 w-6 h-6 rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:border-[#111111]/55 transition-colors"
                       >
                         {playing ? (
                           <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true">
@@ -655,77 +657,67 @@ export function PersonalSpace() {
                           if (e.key === "ArrowRight") seekTo(elapsed + 5);
                           if (e.key === "ArrowLeft") seekTo(elapsed - 5);
                         }}
-                        className="relative flex-1 py-2 flex items-center cursor-pointer touch-none group"
+                        className="relative flex-1 h-4 flex items-center cursor-pointer touch-none group"
                       >
-                        <div className="relative h-[4px] w-full rounded-full bg-[#e5e5e5]">
-                          <div className="h-full rounded-full bg-[#171717]" style={{ width: `${progressPct}%` }} />
+                        <div className="relative h-[2px] w-full bg-[#111111]/12">
+                          <div className="h-full bg-[#111111]" style={{ width: `${progressPct}%` }} />
                           <span
                             style={{ left: `${progressPct}%` }}
-                            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#171717] transition-transform duration-150 group-hover:scale-125"
+                            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#111111] transition-transform duration-150 group-hover:scale-125"
                           />
                         </div>
                       </div>
                     </div>
 
-                    <div className="pl-10 flex items-center justify-between text-[11px] tabular-nums text-[#737373]">
+                    <div className="pl-9 flex items-center justify-between text-[10px] tabular-nums text-[#111111]/38">
                       <span>{formatTime(elapsed)}</span>
                       <span>{currentTrack.duration}</span>
                     </div>
                   </div>
 
-                  {/* Essay + optional synced lyric + 19:4 ocean photo */}
-                  <div className="mt-8">
-                    {activeLyric && (
-                      <p
-                        key={activeLyric}
-                        className="lightbox-fade-in text-[14px] italic leading-[1.6] text-[#171717]/75 mb-5 max-w-[62ch]"
-                      >
-                        {activeLyric}
-                      </p>
-                    )}
+                  {activeLyric && (
+                    <p
+                      key={activeLyric}
+                      className="lightbox-fade-in text-[13px] italic leading-[1.5] text-[#111111]/60 min-h-[22px]"
+                    >
+                      {activeLyric}
+                    </p>
+                  )}
 
-                    {(() => {
-                      const paragraphs = currentTrack.note ? currentTrack.note.split("\n\n") : [];
-                      const first = paragraphs[0];
-                      const rest = paragraphs.slice(1);
-                      return (
-                        <>
-                          {first && (
-                            <p className="max-w-[62ch] text-[15px] leading-[1.75] text-[#171717]/85">
-                              {first}
-                            </p>
-                          )}
-                          {currentTrack.noteImage && (
-                            <div className="relative w-full mx-auto aspect-[19/4] bg-[#f4f4f4] overflow-hidden my-8">
-                              <Image
-                                src={currentTrack.noteImage}
-                                alt="Silhouette facing the ocean"
-                                fill
-                                unoptimized
-                                className="object-cover object-center"
-                              />
-                            </div>
-                          )}
-                          {rest.length > 0 && (
-                            <div className="space-y-5">
-                              {rest.map((para, i) => (
-                                <p
-                                  key={i}
-                                  className="max-w-[62ch] text-[15px] leading-[1.75] text-[#171717]/85"
-                                >
-                                  {para}
-                                </p>
-                              ))}
-                            </div>
-                          )}
-                        </>
-                      );
-                    })()}
-                  </div>
+                  {(() => {
+                    const paragraphs = currentTrack.note ? currentTrack.note.split("\n\n") : [];
+                    const first = paragraphs[0];
+                    const rest = paragraphs.slice(1);
+                    return (
+                      <>
+                        {first && (
+                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 pt-1">
+                            {first}
+                          </p>
+                        )}
+                        {currentTrack.noteImage && (
+                          <div className="relative w-full mx-auto aspect-[19/4] bg-[#f4f4f4] overflow-hidden my-1">
+                            <Image
+                              src={currentTrack.noteImage}
+                              alt="Silhouette facing the ocean"
+                              fill
+                              unoptimized
+                              className="object-cover object-center"
+                            />
+                          </div>
+                        )}
+                        {rest.length > 0 && (
+                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 whitespace-pre-line">
+                            {rest.join("\n\n")}
+                          </p>
+                        )}
+                      </>
+                    );
+                  })()}
                 </article>
 
-                {/* Right column: sticky tracklist on desktop */}
-                <ul className="md:sticky md:top-24 text-[13px]">
+                {/* Right: Tracklist */}
+                <ul className="space-y-0.5 text-[12px]">
                   {TRACKS.map((t, idx) => (
                     <li key={t.id}>
                       <button
@@ -739,15 +731,12 @@ export function PersonalSpace() {
                           setEmbedStart(0);
                           setPlaying(true);
                         }}
-                        className={`w-full py-2 min-h-[36px] flex items-baseline gap-3 text-left transition-colors ${
-                          idx === trackIdx
-                            ? "text-[#171717] font-medium"
-                            : "text-[#737373] hover:text-[#171717]"
+                        className={`w-full py-1.5 flex items-baseline justify-between gap-3 text-left transition-colors ${
+                          idx === trackIdx ? "text-[#111111]" : "text-[#111111]/35 hover:text-[#111111]/70"
                         }`}
                       >
-                        <span className="w-[20px] shrink-0 text-[12px] tabular-nums">{t.id}</span>
-                        <span className="flex-1 truncate">{t.title}</span>
-                        <span className="shrink-0 text-[12px] tabular-nums">{t.duration}</span>
+                        <span className="truncate">{t.title}</span>
+                        <span className="shrink-0 text-[11px] tabular-nums text-[#111111]/35">{t.duration}</span>
                       </button>
                     </li>
                   ))}
