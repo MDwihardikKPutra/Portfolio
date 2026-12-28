@@ -534,158 +534,186 @@ export function PersonalSpace() {
             key="music"
             className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-24 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="w-full max-w-[1160px] mx-auto my-auto flex flex-col gap-6">
+            <div className="w-full max-w-[960px] mx-auto my-auto flex flex-col gap-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
                   music
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[290px_1fr_260px] gap-8 lg:gap-10 items-center">
-                {/* Column 1: Player */}
-                <article className="flex flex-col gap-4">
-                  <div className="flex items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={togglePlay}
-                      aria-label={playing ? "Pause vinyl player" : "Play vinyl player"}
-                      className="shrink-0 w-[104px] h-[80px] flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
-                    >
-                      <svg
-                        viewBox="0 0 132 100"
-                        className="w-full h-full overflow-visible"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <polygon points="8,56 66,87 124,56 66,27" fill="rgba(20,32,52,0.12)" />
-                        <polygon points="8,44 66,74 66,88 8,58" fill="#2d578c" />
-                        <polygon points="66,74 124,44 124,58 66,88" fill="#204068" />
-                        <polygon points="8,44 66,14 124,44 66,74" fill="#f3efe6" />
-                        <circle cx="77" cy="75" r="1.8" fill={playing ? "#68d391" : "#d94f4a"} />
-                        <rect x="86" y="67.5" width="7" height="3.2" rx="1.6" fill="#f4b942" transform="rotate(-27 89.5 69)" />
-                        <circle cx="105" cy="61" r="2.6" fill="#d9d6cf" />
-                        <ellipse cx="58" cy="43" rx="34" ry="18.2" fill="#c9c3b8" />
-                        <ellipse cx="58" cy="41.2" rx="34" ry="18.2" fill="#dcd6ca" />
-                        <g transform="translate(58 40) scale(1 0.535)">
-                          <g
-                            className={playing ? "disc-spin" : ""}
-                            style={{ transformOrigin: "0px 0px", transformBox: "view-box" }}
-                          >
-                            <circle cx="0" cy="0" r="31" fill="#1e222a" />
-                            <circle cx="0" cy="0" r="26" stroke="rgba(255,255,255,0.09)" strokeWidth="0.9" />
-                            <circle cx="0" cy="0" r="21" stroke="rgba(255,255,255,0.08)" strokeWidth="0.8" />
-                            <circle cx="0" cy="0" r="16" stroke="rgba(255,255,255,0.09)" strokeWidth="0.8" />
-                            <path d="M 0 -30 A 30 30 0 0 1 25 -16 L 0 0 Z" fill="rgba(255,255,255,0.09)" />
-                            <path d="M 0 30 A 30 30 0 0 1 -25 16 L 0 0 Z" fill="rgba(255,255,255,0.08)" />
-                            <circle cx="0" cy="0" r="10.5" fill="#d94f4a" />
-                            <path d="M -9 0 A 9 9 0 0 1 9 0 Z" fill="#f4b942" />
-                            <circle cx="0" cy="0" r="2.2" fill="#f3efe6" />
-                          </g>
-                        </g>
-                        <ellipse cx="97" cy="34" rx="6.5" ry="3.8" fill="#45566b" />
-                        <ellipse cx="97" cy="32.5" rx="5.5" ry="3.1" fill="#c9c3b8" />
-                        <g
-                          style={{
-                            transformOrigin: "97px 32.5px",
-                            transform: playing ? "rotate(22deg)" : "rotate(0deg)",
-                            transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
-                          }}
-                        >
-                          <line x1="97" y1="32.5" x2="90" y2="54" stroke="#374352" strokeWidth="2.1" strokeLinecap="round" />
-                          <rect x="86.5" y="52.5" width="5.5" height="3.2" rx="0.8" fill="#1e222a" transform="rotate(18 89 54)" />
-                        </g>
-                      </svg>
-                    </button>
-
-                    <div className="space-y-1 min-w-0">
-                      <p className="text-[11px] tabular-nums text-[#111111]/40">
-                        {currentTrack.id} · {currentTrack.artist}
-                      </p>
-                      <h3 className="text-[20px] md:text-[22px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
-                        {currentTrack.title}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Play/pause toggle + hairline seekable progress bar */}
-                  <div className="flex flex-col gap-1 w-full">
-                    <div className="flex items-center gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-[320px_1fr] gap-10 md:gap-14 items-center">
+                {/* Left column: Media player + tracklist underneath */}
+                <div className="flex flex-col gap-7">
+                  <article className="flex flex-col gap-4">
+                    <div className="flex items-center gap-4">
                       <button
                         type="button"
                         onClick={togglePlay}
-                        aria-label={playing ? "Pause" : "Play"}
-                        className="shrink-0 w-6 h-6 rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:border-[#111111]/55 transition-colors"
+                        aria-label={playing ? "Pause vinyl player" : "Play vinyl player"}
+                        className="shrink-0 w-[104px] h-[80px] flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
                       >
-                        {playing ? (
-                          <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true">
-                            <rect x="0" y="0" width="2.5" height="9" rx="0.6" />
-                            <rect x="5.5" y="0" width="2.5" height="9" rx="0.6" />
-                          </svg>
-                        ) : (
-                          <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true" className="translate-x-[0.5px]">
-                            <path d="M0.5 0.6L7.6 4.5L0.5 8.4V0.6Z" />
-                          </svg>
-                        )}
+                        <svg
+                          viewBox="0 0 132 100"
+                          className="w-full h-full overflow-visible"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg"
+                        >
+                          <polygon points="8,56 66,87 124,56 66,27" fill="rgba(20,32,52,0.12)" />
+                          <polygon points="8,44 66,74 66,88 8,58" fill="#2d578c" />
+                          <polygon points="66,74 124,44 124,58 66,88" fill="#204068" />
+                          <polygon points="8,44 66,14 124,44 66,74" fill="#f3efe6" />
+                          <circle cx="77" cy="75" r="1.8" fill={playing ? "#68d391" : "#d94f4a"} />
+                          <rect x="86" y="67.5" width="7" height="3.2" rx="1.6" fill="#f4b942" transform="rotate(-27 89.5 69)" />
+                          <circle cx="105" cy="61" r="2.6" fill="#d9d6cf" />
+                          <ellipse cx="58" cy="43" rx="34" ry="18.2" fill="#c9c3b8" />
+                          <ellipse cx="58" cy="41.2" rx="34" ry="18.2" fill="#dcd6ca" />
+                          <g transform="translate(58 40) scale(1 0.535)">
+                            <g
+                              className={playing ? "disc-spin" : ""}
+                              style={{ transformOrigin: "0px 0px", transformBox: "view-box" }}
+                            >
+                              <circle cx="0" cy="0" r="31" fill="#1e222a" />
+                              <circle cx="0" cy="0" r="26" stroke="rgba(255,255,255,0.09)" strokeWidth="0.9" />
+                              <circle cx="0" cy="0" r="21" stroke="rgba(255,255,255,0.08)" strokeWidth="0.8" />
+                              <circle cx="0" cy="0" r="16" stroke="rgba(255,255,255,0.09)" strokeWidth="0.8" />
+                              <path d="M 0 -30 A 30 30 0 0 1 25 -16 L 0 0 Z" fill="rgba(255,255,255,0.09)" />
+                              <path d="M 0 30 A 30 30 0 0 1 -25 16 L 0 0 Z" fill="rgba(255,255,255,0.08)" />
+                              <circle cx="0" cy="0" r="10.5" fill="#d94f4a" />
+                              <path d="M -9 0 A 9 9 0 0 1 9 0 Z" fill="#f4b942" />
+                              <circle cx="0" cy="0" r="2.2" fill="#f3efe6" />
+                            </g>
+                          </g>
+                          <ellipse cx="97" cy="34" rx="6.5" ry="3.8" fill="#45566b" />
+                          <ellipse cx="97" cy="32.5" rx="5.5" ry="3.1" fill="#c9c3b8" />
+                          <g
+                            style={{
+                              transformOrigin: "97px 32.5px",
+                              transform: playing ? "rotate(22deg)" : "rotate(0deg)",
+                              transition: "transform 420ms cubic-bezier(0.22, 1, 0.36, 1)",
+                            }}
+                          >
+                            <line x1="97" y1="32.5" x2="90" y2="54" stroke="#374352" strokeWidth="2.1" strokeLinecap="round" />
+                            <rect x="86.5" y="52.5" width="5.5" height="3.2" rx="0.8" fill="#1e222a" transform="rotate(18 89 54)" />
+                          </g>
+                        </svg>
                       </button>
 
-                      <div
-                        ref={progressBarRef}
-                        role="slider"
-                        tabIndex={0}
-                        aria-label="Seek track position"
-                        aria-valuemin={0}
-                        aria-valuemax={trackDurationSec}
-                        aria-valuenow={Math.round(elapsed)}
-                        onPointerDown={(e) => {
-                          scrubbingRef.current = true;
-                          e.currentTarget.setPointerCapture(e.pointerId);
-                          seekFromClientX(e.clientX, false);
-                        }}
-                        onPointerMove={(e) => {
-                          if (!scrubbingRef.current) return;
-                          seekFromClientX(e.clientX, false);
-                        }}
-                        onPointerUp={(e) => {
-                          scrubbingRef.current = false;
-                          seekFromClientX(e.clientX, true);
-                        }}
-                        onPointerCancel={() => {
-                          scrubbingRef.current = false;
-                          setEmbedStart(Math.floor(elapsedRef.current));
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === "ArrowRight") seekTo(elapsed + 5);
-                          if (e.key === "ArrowLeft") seekTo(elapsed - 5);
-                        }}
-                        className="relative flex-1 h-4 flex items-center cursor-pointer touch-none group"
-                      >
-                        <div className="relative h-[2px] w-full bg-[#111111]/12">
-                          <div className="h-full bg-[#111111]" style={{ width: `${progressPct}%` }} />
-                          <span
-                            style={{ left: `${progressPct}%` }}
-                            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#111111] transition-transform duration-150 group-hover:scale-125"
-                          />
-                        </div>
+                      <div className="space-y-1 min-w-0">
+                        <p className="text-[11px] tabular-nums text-[#111111]/40">
+                          {currentTrack.id} · {currentTrack.artist}
+                        </p>
+                        <h3 className="text-[20px] md:text-[22px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
+                          {currentTrack.title}
+                        </h3>
                       </div>
                     </div>
 
-                    <div className="pl-9 flex items-center justify-between text-[10px] tabular-nums text-[#111111]/38">
-                      <span>{formatTime(elapsed)}</span>
-                      <span>{currentTrack.duration}</span>
+                    {/* Play/pause toggle + hairline seekable progress bar */}
+                    <div className="flex flex-col gap-1 w-full">
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={togglePlay}
+                          aria-label={playing ? "Pause" : "Play"}
+                          className="shrink-0 w-6 h-6 rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:border-[#111111]/55 transition-colors"
+                        >
+                          {playing ? (
+                            <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true">
+                              <rect x="0" y="0" width="2.5" height="9" rx="0.6" />
+                              <rect x="5.5" y="0" width="2.5" height="9" rx="0.6" />
+                            </svg>
+                          ) : (
+                            <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true" className="translate-x-[0.5px]">
+                              <path d="M0.5 0.6L7.6 4.5L0.5 8.4V0.6Z" />
+                            </svg>
+                          )}
+                        </button>
+
+                        <div
+                          ref={progressBarRef}
+                          role="slider"
+                          tabIndex={0}
+                          aria-label="Seek track position"
+                          aria-valuemin={0}
+                          aria-valuemax={trackDurationSec}
+                          aria-valuenow={Math.round(elapsed)}
+                          onPointerDown={(e) => {
+                            scrubbingRef.current = true;
+                            e.currentTarget.setPointerCapture(e.pointerId);
+                            seekFromClientX(e.clientX, false);
+                          }}
+                          onPointerMove={(e) => {
+                            if (!scrubbingRef.current) return;
+                            seekFromClientX(e.clientX, false);
+                          }}
+                          onPointerUp={(e) => {
+                            scrubbingRef.current = false;
+                            seekFromClientX(e.clientX, true);
+                          }}
+                          onPointerCancel={() => {
+                            scrubbingRef.current = false;
+                            setEmbedStart(Math.floor(elapsedRef.current));
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === "ArrowRight") seekTo(elapsed + 5);
+                            if (e.key === "ArrowLeft") seekTo(elapsed - 5);
+                          }}
+                          className="relative flex-1 h-4 flex items-center cursor-pointer touch-none group"
+                        >
+                          <div className="relative h-[2px] w-full bg-[#111111]/12">
+                            <div className="h-full bg-[#111111]" style={{ width: `${progressPct}%` }} />
+                            <span
+                              style={{ left: `${progressPct}%` }}
+                              className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#111111] transition-transform duration-150 group-hover:scale-125"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="pl-9 flex items-center justify-between text-[10px] tabular-nums text-[#111111]/38">
+                        <span>{formatTime(elapsed)}</span>
+                        <span>{currentTrack.duration}</span>
+                      </div>
                     </div>
-                  </div>
 
-                  {activeLyric && (
-                    <p
-                      key={activeLyric}
-                      className="lightbox-fade-in text-[13px] italic leading-[1.5] text-[#111111]/60 min-h-[20px]"
-                    >
-                      {activeLyric}
-                    </p>
-                  )}
-                </article>
+                    {activeLyric && (
+                      <p
+                        key={activeLyric}
+                        className="lightbox-fade-in text-[13px] italic leading-[1.5] text-[#111111]/60 min-h-[20px]"
+                      >
+                        {activeLyric}
+                      </p>
+                    )}
+                  </article>
 
-                {/* Column 2: Centered essay + 19:6 photo after paragraph 1 */}
+                  {/* Tracklist directly beneath media player */}
+                  <ul className="space-y-0.5 text-[12px]">
+                    {TRACKS.map((t, idx) => (
+                      <li key={t.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setTrackIdx(idx);
+                            elapsedRef.current = 0;
+                            baseElapsedRef.current = 0;
+                            startedAtRef.current = Date.now();
+                            setElapsed(0);
+                            setEmbedStart(0);
+                            setPlaying(true);
+                          }}
+                          className={`w-full py-1.5 flex items-baseline justify-between gap-3 text-left transition-colors ${
+                            idx === trackIdx ? "text-[#111111]" : "text-[#111111]/35 hover:text-[#111111]/70"
+                          }`}
+                        >
+                          <span className="truncate">{t.title}</span>
+                          <span className="shrink-0 text-[11px] tabular-nums text-[#111111]/35">{t.duration}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Right column: Essay + 19:6 photo after paragraph 1 */}
                 <div className="flex flex-col gap-3 min-w-0">
                   {(() => {
                     const paragraphs = currentTrack.note ? currentTrack.note.split("\n\n") : [];
@@ -718,32 +746,6 @@ export function PersonalSpace() {
                     );
                   })()}
                 </div>
-
-                {/* Column 3: Tracklist */}
-                <ul className="space-y-0.5 text-[12px]">
-                  {TRACKS.map((t, idx) => (
-                    <li key={t.id}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setTrackIdx(idx);
-                          elapsedRef.current = 0;
-                          baseElapsedRef.current = 0;
-                          startedAtRef.current = Date.now();
-                          setElapsed(0);
-                          setEmbedStart(0);
-                          setPlaying(true);
-                        }}
-                        className={`w-full py-1.5 flex items-baseline justify-between gap-3 text-left transition-colors ${
-                          idx === trackIdx ? "text-[#111111]" : "text-[#111111]/35 hover:text-[#111111]/70"
-                        }`}
-                      >
-                        <span className="truncate">{t.title}</span>
-                        <span className="shrink-0 text-[11px] tabular-nums text-[#111111]/35">{t.duration}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </section>
