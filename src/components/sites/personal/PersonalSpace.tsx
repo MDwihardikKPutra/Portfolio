@@ -51,7 +51,7 @@ const BOOKS: BookItem[] = [
 ];
 
 const DUMMY_SONG_NOTE =
-  "Dummy paragraph one — there is something about the opening notes of this song that slows everything down almost immediately. It brings back a quiet afternoon where nothing felt urgent, just light shifting slowly across the room and the kind of silence that feels comfortable rather than empty. Writing this space as a placeholder until you replace it with the exact memory or moment you want tied to this track.\n\nDummy paragraph two — songs like this tend to stay attached to very specific seasons of life. Sometimes it is a late-night walk after everyone else went home, a long ride watching streetlights blur past the window, or a stretch of weeks where you kept replaying the same album because it understood your mood better than words could. Over time, the melody starts holding pieces of those ordinary days without even trying.\n\nDummy paragraph three — even after everything moves on, certain tracks remain worth keeping in one small corner of the internet. Not to explain everything neatly, just to mark that this song once mattered and still knows how to bring the same quiet feeling back whenever you press play again.";
+  "Dummy paragraph one — there is something about the opening notes of this song that slows everything down almost immediately. It brings back a quiet afternoon where nothing felt urgent, just light shifting slowly across the room and the kind of silence that feels comfortable rather than empty.\n\nDummy paragraph two — songs like this tend to stay attached to very specific seasons of life. Sometimes it is a late-night walk after everyone else went home, a long ride watching streetlights blur past the window, or a stretch of weeks where you kept replaying the same album.\n\nDummy paragraph three — even after everything moves on, certain tracks remain worth keeping in one small corner of the internet. Not to explain everything neatly, just to mark that this song once mattered and still brings back the same quiet feeling.\n\nDummy paragraph four — replace this with the smaller details you still remember: the weather outside, the time on the clock, or who you were thinking about when the chorus came in.\n\nDummy paragraph five — a closing note for this entry, simple and honest, left here so the page feels like a real magazine spread alongside the song playing in the background.";
 
 const TRACKS: TrackItem[] = [
   {
@@ -546,7 +546,7 @@ export function PersonalSpace() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr_220px] gap-10 lg:gap-12 items-start">
+              <div className="grid grid-cols-1 lg:grid-cols-[310px_1fr_290px] gap-10 lg:gap-12 items-start">
                 {/* Left column: Media player + tracklist underneath */}
                 <div className="flex flex-col gap-7">
                   <article className="flex flex-col gap-4">
@@ -718,12 +718,12 @@ export function PersonalSpace() {
                   </ul>
                 </div>
 
-                {/* Right column: Essay + 19:6 photo after paragraph 1 */}
+                {/* Column 2: Paragraphs 1-3 + 19:6 photo after paragraph 1 */}
                 <div className="flex flex-col gap-3 min-w-0">
                   {(() => {
                     const paragraphs = currentTrack.note ? currentTrack.note.split("\n\n") : [];
                     const first = paragraphs[0];
-                    const rest = paragraphs.slice(1);
+                    const mid = paragraphs.slice(1, 3);
                     return (
                       <>
                         {first && (
@@ -742,9 +742,9 @@ export function PersonalSpace() {
                             />
                           </div>
                         )}
-                        {rest.length > 0 && (
+                        {mid.length > 0 && (
                           <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 whitespace-pre-line">
-                            {rest.join("\n\n")}
+                            {mid.join("\n\n")}
                           </p>
                         )}
                       </>
@@ -752,13 +752,32 @@ export function PersonalSpace() {
                   })()}
                 </div>
 
-                {/* Right column: reserved 3rd editorial column */}
-                <aside className="flex flex-col gap-2 text-[11.5px] leading-[1.6] text-[#111111]/40">
-                  <span className="tabular-nums">
-                    {currentTrack.id} / {String(TRACKS.length).padStart(2, "0")}
-                  </span>
-                  <span>{currentTrack.artist}</span>
-                  <span className="tabular-nums">{currentTrack.duration}</span>
+                {/* Column 3: Paragraphs 4-5 + matching 19:6 photo underneath */}
+                <aside className="flex flex-col gap-3 min-w-0">
+                  {(() => {
+                    const paragraphs = currentTrack.note ? currentTrack.note.split("\n\n") : [];
+                    const tail = paragraphs.slice(3);
+                    return (
+                      <>
+                        {tail.length > 0 && (
+                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 whitespace-pre-line">
+                            {tail.join("\n\n")}
+                          </p>
+                        )}
+                        {currentTrack.noteImage && (
+                          <div className="relative w-full mx-auto aspect-[19/6] bg-[#f4f4f4] overflow-hidden">
+                            <Image
+                              src={currentTrack.noteImage}
+                              alt="Silhouette facing the ocean"
+                              fill
+                              unoptimized
+                              className="object-cover object-center"
+                            />
+                          </div>
+                        )}
+                      </>
+                    );
+                  })()}
                 </aside>
               </div>
             </div>
