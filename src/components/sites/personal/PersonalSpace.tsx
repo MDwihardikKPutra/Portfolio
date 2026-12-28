@@ -26,7 +26,7 @@ interface TrackItem {
   youtubeId?: string;
   timedLyrics?: TimedLyric[];
   note?: string;
-  noteImage?: string;
+  noteImages?: [string, string];
 }
 
 interface MovieItem {
@@ -61,7 +61,7 @@ const TRACKS: TrackItem[] = [
     duration: "5:36",
     youtubeId: "LM9Ron2I4h0",
     note: DUMMY_SONG_NOTE,
-    noteImage: "/images/personal/coast-01.jpg",
+    noteImages: ["/images/personal/coast-01.jpg", "/images/personal/moment-08.jpg"],
     timedLyrics: [
       { time: 221.8, text: "How can we get through it all?" },
       { time: 226.8, text: "With a long enough time" },
@@ -71,10 +71,42 @@ const TRACKS: TrackItem[] = [
       { time: 252.8, text: "" },
     ],
   },
-  { id: "02", title: "Never Meant", artist: "American Football", duration: "4:29", youtubeId: "_NfnXdXpjL0", note: DUMMY_SONG_NOTE, noteImage: "/images/personal/coast-01.jpg" },
-  { id: "03", title: "Solanin", artist: "ASIAN KUNG-FU GENERATION", duration: "4:35", youtubeId: "xZD1B1TskXs", note: DUMMY_SONG_NOTE, noteImage: "/images/personal/coast-01.jpg" },
-  { id: "04", title: "another night awake with you on my mind.", artist: "eleventwelfth", duration: "4:07", youtubeId: "dxUFzC0CRyI", note: DUMMY_SONG_NOTE, noteImage: "/images/personal/coast-01.jpg" },
-  { id: "05", title: "A Sorrowful Reunion", artist: "Reality Club", duration: "4:20", youtubeId: "zCxRCfUeAiI", note: DUMMY_SONG_NOTE, noteImage: "/images/personal/coast-01.jpg" },
+  {
+    id: "02",
+    title: "Never Meant",
+    artist: "American Football",
+    duration: "4:29",
+    youtubeId: "_NfnXdXpjL0",
+    note: DUMMY_SONG_NOTE,
+    noteImages: ["/images/personal/moment-04.jpg", "/images/personal/childhood-04.jpg"],
+  },
+  {
+    id: "03",
+    title: "Solanin",
+    artist: "ASIAN KUNG-FU GENERATION",
+    duration: "4:35",
+    youtubeId: "xZD1B1TskXs",
+    note: DUMMY_SONG_NOTE,
+    noteImages: ["/images/personal/stage-01.jpg", "/images/personal/moment-01.jpg"],
+  },
+  {
+    id: "04",
+    title: "another night awake with you on my mind.",
+    artist: "eleventwelfth",
+    duration: "4:07",
+    youtubeId: "dxUFzC0CRyI",
+    note: DUMMY_SONG_NOTE,
+    noteImages: ["/images/personal/moment-02.jpg", "/images/personal/moment-07.jpg"],
+  },
+  {
+    id: "05",
+    title: "A Sorrowful Reunion",
+    artist: "Reality Club",
+    duration: "4:20",
+    youtubeId: "zCxRCfUeAiI",
+    note: DUMMY_SONG_NOTE,
+    noteImages: ["/images/portfolio/photography/photo-10.webp", "/images/personal/moment-05.jpg"],
+  },
 ];
 
 const PERSONAL_PHOTOS = [
@@ -731,11 +763,11 @@ export function PersonalSpace() {
                             {first}
                           </p>
                         )}
-                        {currentTrack.noteImage && (
+                        {currentTrack.noteImages?.[0] && (
                           <div className="relative w-full mx-auto aspect-[19/6] bg-[#f4f4f4] overflow-hidden">
                             <Image
-                              src={currentTrack.noteImage}
-                              alt="Silhouette facing the ocean"
+                              src={currentTrack.noteImages[0]}
+                              alt={currentTrack.title}
                               fill
                               unoptimized
                               className="object-cover object-center"
@@ -764,11 +796,11 @@ export function PersonalSpace() {
                             {tail.join("\n\n")}
                           </p>
                         )}
-                        {currentTrack.noteImage && (
+                        {currentTrack.noteImages?.[1] && (
                           <div className="relative w-full mx-auto aspect-[19/6] bg-[#f4f4f4] overflow-hidden">
                             <Image
-                              src={currentTrack.noteImage}
-                              alt="Silhouette facing the ocean"
+                              src={currentTrack.noteImages[1]}
+                              alt={currentTrack.title}
                               fill
                               unoptimized
                               className="object-cover object-center"
