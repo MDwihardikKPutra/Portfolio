@@ -34,13 +34,20 @@ interface MovieItem {
   year: string;
   title: string;
   director: string;
+  image?: string;
   note: string;
 }
 
 // Placeholder lists — replace anytime with your real movies, books & tracks.
 const MOVIES: MovieItem[] = [
-  { id: "01", year: "2026", title: "Movie 01", director: "Director Name", note: "Add a favorite film and a short thought about why it stayed with you." },
-  { id: "02", year: "2026", title: "Movie 02", director: "Director Name", note: "Another movie worth revisiting on a quiet night." },
+  {
+    id: "01",
+    year: "2023",
+    title: "Jatuh Cinta Seperti Di Film-Film",
+    director: "Yandy Laurens",
+    image: "/images/personal/movie-01.jpg",
+    note: "A quiet, funny, painfully honest film about grief, second chances, and how real love rarely follows a clean screenplay. The decision to shoot in black and white makes every ordinary conversation—holding flowers, walking through empty corridors, learning to smile again—feel intimate without forcing sentimentality.",
+  },
 ];
 
 const BOOKS: BookItem[] = [
@@ -471,23 +478,35 @@ export function PersonalSpace() {
                   ))}
                 </ul>
 
-                <article className="flex items-start gap-5 max-w-[520px]">
-                  <div
-                    aria-hidden="true"
-                    className="shrink-0 w-[64px] h-[48px] rounded-[2px] border border-[#111111]/15 bg-[#fafafa] p-1 flex flex-col justify-between"
-                  >
-                    <div className="flex justify-between">
-                      {[0, 1, 2, 3, 4].map((p) => (
-                        <span key={p} className="w-[4px] h-[3px] bg-[#111111]/15" />
-                      ))}
+                <article className="flex flex-col gap-4 max-w-[520px]">
+                  {currentMovie.image ? (
+                    <div className="relative w-full aspect-[16/9] bg-[#f4f4f4] overflow-hidden">
+                      <Image
+                        src={currentMovie.image}
+                        alt={currentMovie.title}
+                        fill
+                        unoptimized
+                        className="object-cover object-center"
+                      />
                     </div>
-                    <div className="flex-1 my-1 border border-[#111111]/12 bg-[#111111]/[0.03]" />
-                    <div className="flex justify-between">
-                      {[0, 1, 2, 3, 4].map((p) => (
-                        <span key={p} className="w-[4px] h-[3px] bg-[#111111]/15" />
-                      ))}
+                  ) : (
+                    <div
+                      aria-hidden="true"
+                      className="shrink-0 w-[64px] h-[48px] rounded-[2px] border border-[#111111]/15 bg-[#fafafa] p-1 flex flex-col justify-between"
+                    >
+                      <div className="flex justify-between">
+                        {[0, 1, 2, 3, 4].map((p) => (
+                          <span key={p} className="w-[4px] h-[3px] bg-[#111111]/15" />
+                        ))}
+                      </div>
+                      <div className="flex-1 my-1 border border-[#111111]/12 bg-[#111111]/[0.03]" />
+                      <div className="flex justify-between">
+                        {[0, 1, 2, 3, 4].map((p) => (
+                          <span key={p} className="w-[4px] h-[3px] bg-[#111111]/15" />
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   <div className="space-y-2 min-w-0">
                     <p className="text-[11px] tabular-nums text-[#111111]/40">
@@ -496,7 +515,7 @@ export function PersonalSpace() {
                     <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
                       {currentMovie.title}
                     </h3>
-                    <p className="text-[13.5px] leading-[1.65] text-[#111111]/65 pt-1">
+                    <p className="text-[13px] leading-[1.65] text-[#111111]/60 text-justify pt-1">
                       {currentMovie.note}
                     </p>
                   </div>
