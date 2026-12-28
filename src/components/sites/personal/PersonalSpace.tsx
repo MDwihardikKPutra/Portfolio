@@ -67,10 +67,55 @@ const MOVIES: MovieItem[] = [
 ];
 
 const BOOKS: BookItem[] = [
-  { id: "01", title: "Add your current read", author: "Author Name", status: "Reading", note: "Replace with the book you are currently reading and a short note." },
-  { id: "02", title: "Favorite fiction title", author: "Author Name", status: "Finished", note: "A novel or piece of fiction that left a lasting impression." },
-  { id: "03", title: "A book that stayed", author: "Author Name", status: "Finished", note: "Essays, biography, or a book whose perspective stayed with you." },
-  { id: "04", title: "Next on the list", author: "Author Name", status: "Queued", note: "The next book waiting on your reading list." },
+  {
+    id: "01",
+    title: "Norwegian Wood",
+    author: "Haruki Murakami",
+    status: "Finished",
+    note: "A quiet coming-of-age novel steeped in memory, grief, and late-sixties Tokyo rain. Less about plot than the people who linger in your head long after you leave them behind.",
+  },
+  {
+    id: "02",
+    title: "Kafka on the Shore",
+    author: "Haruki Murakami",
+    status: "Finished",
+    note: "Two strangers wandering through parallel mysteries, talking cats, libraries, and rainstorms. Dreamlike and strange, yet grounded by loneliness and the search for a place to belong.",
+  },
+  {
+    id: "03",
+    title: "Kios Pasar Sore dan Cerita Orang-Orang Biasa Lainnya",
+    author: "Reda Gaudiamo",
+    status: "Finished",
+    note: "Small, warm short stories about ordinary people crossing paths in everyday corners of Indonesia—written with gentle observation and zero rush.",
+  },
+  {
+    id: "04",
+    title: "Hari Ini Aku Datang Kembali ke Toko Buku Kobayashi",
+    author: "Tetsuya Kawakami",
+    status: "Finished",
+    note: "An affectionate portrait of an independent bookshop and the quiet rituals that keep readers coming back to the same shelves.",
+  },
+  {
+    id: "05",
+    title: "Bonsai & Kehidupan Pribadi Pepohonan",
+    author: "Alejandro Zambra",
+    status: "Finished",
+    note: "Two brief, crystalline novellas about love, solitude, and caring for living things while waiting through uncertain nights.",
+  },
+  {
+    id: "06",
+    title: "Mirai",
+    author: "Mamoru Hosoda",
+    status: "Finished",
+    note: "A tender family story told through a young boy jealous of his newborn sister, weaving childhood imagination with the quiet weight of family history.",
+  },
+  {
+    id: "07",
+    title: "Seorang Pria yang Melalui Duka dengan Mencuci Piring",
+    author: "dr. Andreas Kurniawan, Sp.KJ",
+    status: "Finished",
+    note: "Grounded, honest reflections on carrying grief one ordinary chore at a time—reminding you that healing rarely looks neat or heroic.",
+  },
 ];
 
 const TRACKS: TrackItem[] = [
