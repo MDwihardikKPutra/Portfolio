@@ -18,6 +18,7 @@ interface TrackItem {
   title: string;
   artist: string;
   duration: string;
+  youtubeId?: string;
 }
 
 interface NoteItem {
@@ -41,7 +42,7 @@ const BOOKS: BookItem[] = [
 ];
 
 const TRACKS: TrackItem[] = [
-  { id: "01", title: "Graduation Song", artist: "Murphy Radio", duration: "4:12" },
+  { id: "01", title: "Graduation Song", artist: "Murphy Radio", duration: "4:12", youtubeId: "LM9Ron2I4h0" },
   { id: "02", title: "Track 02 · Morning Coffee", artist: "Replace with artist", duration: "4:10" },
   { id: "03", title: "Track 03 · Rainy Drive", artist: "Replace with artist", duration: "3:56" },
   { id: "04", title: "Track 04 · On Repeat", artist: "Replace with artist", duration: "3:18" },
@@ -482,7 +483,7 @@ export function PersonalSpace() {
                     <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
                       {currentTrack.title}
                     </h3>
-                    <div className="pt-1">
+                    <div className="pt-1 flex items-center gap-4">
                       <button
                         type="button"
                         onClick={() => setPlaying((p) => !p)}
@@ -490,6 +491,16 @@ export function PersonalSpace() {
                       >
                         {playing ? "pause" : "play"}
                       </button>
+                      {currentTrack.youtubeId && (
+                        <a
+                          href={`https://www.youtube.com/watch?v=${currentTrack.youtubeId}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[11px] text-[#111111]/35 hover:text-[#111111]/70 transition-colors"
+                        >
+                          youtube
+                        </a>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -498,6 +509,17 @@ export function PersonalSpace() {
           </section>
         )}
       </main>
+
+      {/* Hidden YouTube audio player synced to play/pause */}
+      {playing && currentTrack.youtubeId && (
+        <iframe
+          key={currentTrack.youtubeId}
+          src={`https://www.youtube.com/embed/${currentTrack.youtubeId}?autoplay=1&loop=1&playlist=${currentTrack.youtubeId}`}
+          title={`${currentTrack.artist} - ${currentTrack.title}`}
+          allow="autoplay; encrypted-media"
+          className="fixed w-[1px] h-[1px] opacity-0 pointer-events-none"
+        />
+      )}
 
       {/* Lightbox (minimal: swipe left/right to navigate, tap empty space to close) */}
       {lightboxIdx !== null && (
