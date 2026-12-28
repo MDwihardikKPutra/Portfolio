@@ -761,7 +761,7 @@ export function PersonalSpace() {
                     return (
                       <>
                         {first && (
-                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55">
+                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 text-justify">
                             {first}
                           </p>
                         )}
@@ -777,7 +777,7 @@ export function PersonalSpace() {
                           </div>
                         )}
                         {mid.length > 0 && (
-                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 whitespace-pre-line">
+                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 text-justify whitespace-pre-line">
                             {mid.join("\n\n")}
                           </p>
                         )}
@@ -794,7 +794,7 @@ export function PersonalSpace() {
                     return (
                       <>
                         {tail.length > 0 && (
-                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 whitespace-pre-line">
+                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 text-justify whitespace-pre-line">
                             {tail.join("\n\n")}
                           </p>
                         )}
