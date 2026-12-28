@@ -474,16 +474,13 @@ export function PersonalSpace() {
           }}
           className="fixed inset-0 z-50 bg-[#ffffff] p-6 md:p-12 flex items-center justify-center touch-pan-y select-none cursor-pointer"
         >
-          <div className="relative w-full h-full max-w-[92vw] max-h-[88dvh]">
-            <Image
-              src={PERSONAL_PHOTOS[lightboxIdx].src}
-              alt={PERSONAL_PHOTOS[lightboxIdx].alt}
-              fill
-              unoptimized
-              onClick={(e) => e.stopPropagation()}
-              className="object-contain cursor-default"
-            />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={PERSONAL_PHOTOS[lightboxIdx].src}
+            alt={PERSONAL_PHOTOS[lightboxIdx].alt}
+            onClick={(e) => e.stopPropagation()}
+            className="max-w-[92vw] max-h-[88dvh] w-auto h-auto object-contain cursor-default"
+          />
         </div>
       )}
     </div>
