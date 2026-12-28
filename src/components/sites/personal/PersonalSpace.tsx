@@ -330,16 +330,31 @@ export function PersonalSpace() {
                   ))}
                 </ul>
 
-                <article className="space-y-2 max-w-[460px]">
-                  <p className="text-[11px] tabular-nums text-[#111111]/40">
-                    {currentNote.id} · {currentNote.date}
-                  </p>
-                  <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
-                    {currentNote.title}
-                  </h3>
-                  <p className="text-[13.5px] leading-[1.65] text-[#111111]/65 pt-1">
-                    {currentNote.body}
-                  </p>
+                <article className="flex items-start gap-5 max-w-[520px]">
+                  <div
+                    aria-hidden="true"
+                    className="shrink-0 w-[64px] h-[64px] rounded-[2px] border border-[#111111]/12 bg-[#fafafa] p-2.5 flex flex-col justify-between"
+                  >
+                    <div className="space-y-1.5">
+                      <span className="block h-[1px] w-full bg-[#111111]/18" />
+                      <span className="block h-[1px] w-4/5 bg-[#111111]/12" />
+                      <span className="block h-[1px] w-full bg-[#111111]/12" />
+                      <span className="block h-[1px] w-3/5 bg-[#111111]/12" />
+                    </div>
+                    <span className="text-[8px] tabular-nums text-[#111111]/30">{currentNote.id}</span>
+                  </div>
+
+                  <div className="space-y-2 min-w-0">
+                    <p className="text-[11px] tabular-nums text-[#111111]/40">
+                      {currentNote.id} · {currentNote.date}
+                    </p>
+                    <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
+                      {currentNote.title}
+                    </h3>
+                    <p className="text-[13.5px] leading-[1.65] text-[#111111]/65 pt-1">
+                      {currentNote.body}
+                    </p>
+                  </div>
                 </article>
               </div>
             </div>
@@ -377,16 +392,31 @@ export function PersonalSpace() {
                   ))}
                 </ul>
 
-                <article className="space-y-2 max-w-[460px]">
-                  <p className="text-[11px] tabular-nums text-[#111111]/40">
-                    {currentBook.status.toLowerCase()} · {currentBook.author}
-                  </p>
-                  <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
-                    {currentBook.title}
-                  </h3>
-                  <p className="text-[13.5px] leading-[1.65] text-[#111111]/65 pt-1">
-                    {currentBook.note}
-                  </p>
+                <article className="flex items-start gap-5 max-w-[520px]">
+                  <div
+                    aria-hidden="true"
+                    className="shrink-0 w-[64px] h-[64px] flex items-center justify-center"
+                  >
+                    <div className="w-[46px] h-[62px] rounded-[2px] border border-[#111111]/15 bg-[#fafafa] flex overflow-hidden">
+                      <span className="w-[7px] h-full border-r border-[#111111]/12 bg-[#111111]/[0.04]" />
+                      <div className="flex-1 p-1.5 flex flex-col justify-between">
+                        <span className="block h-[1px] w-full bg-[#111111]/18" />
+                        <span className="text-[8px] tabular-nums text-[#111111]/30">{currentBook.id}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 min-w-0">
+                    <p className="text-[11px] tabular-nums text-[#111111]/40">
+                      {currentBook.status.toLowerCase()} · {currentBook.author}
+                    </p>
+                    <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
+                      {currentBook.title}
+                    </h3>
+                    <p className="text-[13.5px] leading-[1.65] text-[#111111]/65 pt-1">
+                      {currentBook.note}
+                    </p>
+                  </div>
                 </article>
               </div>
             </div>
@@ -427,21 +457,40 @@ export function PersonalSpace() {
                   ))}
                 </ul>
 
-                <article className="space-y-2 max-w-[460px]">
-                  <p className="text-[11px] tabular-nums text-[#111111]/40">
-                    {playing ? "playing" : "paused"} · {currentTrack.id} · {currentTrack.artist}
-                  </p>
-                  <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
-                    {currentTrack.title}
-                  </h3>
-                  <div className="pt-1">
-                    <button
-                      type="button"
-                      onClick={() => setPlaying((p) => !p)}
-                      className="text-[12px] text-[#111111]/60 hover:text-[#111111] transition-colors"
-                    >
-                      {playing ? "pause" : "play"}
-                    </button>
+                <article className="flex items-start gap-5 max-w-[520px]">
+                  <button
+                    type="button"
+                    onClick={() => setPlaying((p) => !p)}
+                    aria-label={playing ? "Pause disc" : "Play disc"}
+                    className={`shrink-0 relative w-[64px] h-[64px] rounded-full border border-[#111111]/18 bg-[#fafafa] flex items-center justify-center ${
+                      playing ? "disc-spin" : ""
+                    }`}
+                    style={{
+                      backgroundImage:
+                        "conic-gradient(from 0deg, transparent 0deg, rgba(17,17,17,0.06) 45deg, transparent 90deg, rgba(17,17,17,0.06) 210deg, transparent 270deg)",
+                    }}
+                  >
+                    <span className="w-[42px] h-[42px] rounded-full border border-[#111111]/8 flex items-center justify-center">
+                      <span className="w-[14px] h-[14px] rounded-full border border-[#111111]/18 bg-[#ffffff]" />
+                    </span>
+                  </button>
+
+                  <div className="space-y-2 min-w-0">
+                    <p className="text-[11px] tabular-nums text-[#111111]/40">
+                      {playing ? "playing" : "paused"} · {currentTrack.id} · {currentTrack.artist}
+                    </p>
+                    <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
+                      {currentTrack.title}
+                    </h3>
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setPlaying((p) => !p)}
+                        className="text-[12px] text-[#111111]/60 hover:text-[#111111] transition-colors"
+                      >
+                        {playing ? "pause" : "play"}
+                      </button>
+                    </div>
                   </div>
                 </article>
               </div>

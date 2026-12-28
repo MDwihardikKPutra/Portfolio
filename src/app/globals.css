@@ -94,6 +94,19 @@ a {
   animation: lightboxFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes discSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.disc-spin {
+  animation: discSpin 6s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html,
   body {
