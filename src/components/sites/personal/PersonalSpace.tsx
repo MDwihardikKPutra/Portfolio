@@ -50,7 +50,7 @@ const BOOKS: BookItem[] = [
 ];
 
 const DUMMY_SONG_NOTE =
-  "Dummy paragraph one — write how this song felt the first time you heard it, where you were, and what stayed with you afterward.\n\nDummy paragraph two — a short memory tied to the melody, late nights, or a quiet drive that keeps pulling you back whenever it plays.\n\nDummy paragraph three — why this track still belongs on this archive, long after the season it came from has passed.";
+  "Dummy paragraph one — there is something about the opening notes of this song that slows everything down almost immediately. It brings back a quiet afternoon where nothing felt urgent, just light shifting slowly across the room and the kind of silence that feels comfortable rather than empty. Writing this space as a placeholder until you replace it with the exact memory or moment you want tied to this track.\n\nDummy paragraph two — songs like this tend to stay attached to very specific seasons of life. Sometimes it is a late-night walk after everyone else went home, a long ride watching streetlights blur past the window, or a stretch of weeks where you kept replaying the same album because it understood your mood better than words could. Over time, the melody starts holding pieces of those ordinary days without even trying.\n\nDummy paragraph three — even after everything moves on, certain tracks remain worth keeping in one small corner of the internet. Not to explain everything neatly, just to mark that this song once mattered and still knows how to bring the same quiet feeling back whenever you press play again.";
 
 const TRACKS: TrackItem[] = [
   {
@@ -543,7 +543,7 @@ export function PersonalSpace() {
 
               <div className="grid grid-cols-1 md:grid-cols-[1fr_290px] gap-8 md:gap-12 items-start">
                 {/* Left: Now Playing (turntable + title stacked above play/pause & seek bar) */}
-                <article className="flex flex-col gap-4 max-w-[380px]">
+                <article className="flex flex-col gap-4 max-w-[460px]">
                   <div className="flex items-center gap-5">
                     <button
                       type="button"
