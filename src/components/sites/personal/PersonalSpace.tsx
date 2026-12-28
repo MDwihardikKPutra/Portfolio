@@ -534,22 +534,22 @@ export function PersonalSpace() {
             key="music"
             className="tab-panel-enter absolute inset-0 overflow-y-auto px-6 md:px-10 pt-10 pb-24 flex flex-col [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
+            <div className="w-full max-w-[1160px] mx-auto my-auto flex flex-col gap-6">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-[28px] md:text-[32px] font-normal leading-none tracking-[-0.03em] text-[#111111]">
                   music
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-[1fr_290px] gap-8 md:gap-12 items-start">
-                {/* Left: Now Playing (turntable + title stacked above play/pause & seek bar) */}
-                <article className="flex flex-col gap-4 max-w-[460px]">
-                  <div className="flex items-center gap-5">
+              <div className="grid grid-cols-1 lg:grid-cols-[290px_1fr_260px] gap-8 lg:gap-10 items-center">
+                {/* Column 1: Player */}
+                <article className="flex flex-col gap-4">
+                  <div className="flex items-center gap-4">
                     <button
                       type="button"
                       onClick={togglePlay}
                       aria-label={playing ? "Pause vinyl player" : "Play vinyl player"}
-                      className="shrink-0 w-[112px] h-[86px] flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
+                      className="shrink-0 w-[104px] h-[80px] flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-[1.03] active:scale-[0.98]"
                     >
                       <svg
                         viewBox="0 0 132 100"
@@ -601,13 +601,13 @@ export function PersonalSpace() {
                       <p className="text-[11px] tabular-nums text-[#111111]/40">
                         {currentTrack.id} · {currentTrack.artist}
                       </p>
-                      <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
+                      <h3 className="text-[20px] md:text-[22px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
                         {currentTrack.title}
                       </h3>
                     </div>
                   </div>
 
-                  {/* Below media player: play/pause toggle + hairline seekable progress bar */}
+                  {/* Play/pause toggle + hairline seekable progress bar */}
                   <div className="flex flex-col gap-1 w-full">
                     <div className="flex items-center gap-3">
                       <button
@@ -678,12 +678,15 @@ export function PersonalSpace() {
                   {activeLyric && (
                     <p
                       key={activeLyric}
-                      className="lightbox-fade-in text-[13px] italic leading-[1.5] text-[#111111]/60 min-h-[22px]"
+                      className="lightbox-fade-in text-[13px] italic leading-[1.5] text-[#111111]/60 min-h-[20px]"
                     >
                       {activeLyric}
                     </p>
                   )}
+                </article>
 
+                {/* Column 2: Centered essay + 19:6 photo after paragraph 1 */}
+                <div className="flex flex-col gap-3 min-w-0">
                   {(() => {
                     const paragraphs = currentTrack.note ? currentTrack.note.split("\n\n") : [];
                     const first = paragraphs[0];
@@ -691,12 +694,12 @@ export function PersonalSpace() {
                     return (
                       <>
                         {first && (
-                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55 pt-1">
+                          <p className="text-[12.5px] leading-[1.65] text-[#111111]/55">
                             {first}
                           </p>
                         )}
                         {currentTrack.noteImage && (
-                          <div className="relative w-full mx-auto aspect-[19/4] bg-[#f4f4f4] overflow-hidden my-1">
+                          <div className="relative w-full mx-auto aspect-[19/6] bg-[#f4f4f4] overflow-hidden">
                             <Image
                               src={currentTrack.noteImage}
                               alt="Silhouette facing the ocean"
@@ -714,9 +717,9 @@ export function PersonalSpace() {
                       </>
                     );
                   })()}
-                </article>
+                </div>
 
-                {/* Right: Tracklist */}
+                {/* Column 3: Tracklist */}
                 <ul className="space-y-0.5 text-[12px]">
                   {TRACKS.map((t, idx) => (
                     <li key={t.id}>
