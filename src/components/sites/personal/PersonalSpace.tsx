@@ -19,6 +19,7 @@ interface TrackItem {
   artist: string;
   duration: string;
   youtubeId?: string;
+  lyrics?: string;
 }
 
 interface NoteItem {
@@ -42,7 +43,15 @@ const BOOKS: BookItem[] = [
 ];
 
 const TRACKS: TrackItem[] = [
-  { id: "01", title: "Graduation Song", artist: "Murphy Radio", duration: "4:12", youtubeId: "LM9Ron2I4h0" },
+  {
+    id: "01",
+    title: "Graduation Song",
+    artist: "Murphy Radio",
+    duration: "4:12",
+    youtubeId: "LM9Ron2I4h0",
+    lyrics:
+      "How can we get through it all\nWith a long enough time?\nNo one can refuse a separation!\nAnd whatever will happen now, or hereafter,\nDon't close your eyes!",
+  },
   { id: "02", title: "Track 02 · Morning Coffee", artist: "Replace with artist", duration: "4:10" },
   { id: "03", title: "Track 03 · Rainy Drive", artist: "Replace with artist", duration: "3:56" },
   { id: "04", title: "Track 04 · On Repeat", artist: "Replace with artist", duration: "3:18" },
@@ -542,6 +551,11 @@ export function PersonalSpace() {
                     <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
                       {currentTrack.title}
                     </h3>
+                    {currentTrack.lyrics && (
+                      <p className="text-[13px] italic leading-[1.65] text-[#111111]/55 whitespace-pre-line pt-1">
+                        {currentTrack.lyrics}
+                      </p>
+                    )}
                   </div>
                 </article>
               </div>
