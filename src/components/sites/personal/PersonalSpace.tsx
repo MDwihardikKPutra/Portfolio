@@ -95,6 +95,18 @@ const TABS: { key: TabKey; label: string }[] = [
   { key: "music", label: "music" },
 ];
 
+function parseDuration(mmss: string): number {
+  const [m, s] = mmss.split(":").map(Number);
+  return (m || 0) * 60 + (s || 0);
+}
+
+function formatTime(sec: number): string {
+  const total = Math.max(0, Math.floor(sec));
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
 export function PersonalSpace() {
   const [tab, setTab] = useState<TabKey>("archivio");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
@@ -122,6 +134,8 @@ export function PersonalSpace() {
   const currentNote = PERSONAL_NOTES[noteIdx] ?? PERSONAL_NOTES[0];
   const currentBook = BOOKS[bookIdx] ?? BOOKS[0];
   const currentTrack = TRACKS[trackIdx] ?? TRACKS[0];
+  const trackDurationSec = parseDuration(currentTrack.duration);
+  const progressPct = trackDurationSec > 0 ? Math.min(100, (elapsed / trackDurationSec) * 100) : 0;
 
   const activeLyric =
     playing && currentTrack.timedLyrics
@@ -574,13 +588,48 @@ export function PersonalSpace() {
                     </svg>
                   </button>
 
-                  <div className="space-y-1.5 min-w-0 pt-2">
+                  <div className="space-y-2 min-w-0 flex-1 pt-1">
                     <p className="text-[11px] tabular-nums text-[#111111]/40">
                       {currentTrack.id} · {currentTrack.artist}
                     </p>
                     <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
                       {currentTrack.title}
                     </h3>
+
+                    {/* Minimal play/pause toggle + hairline progress bar */}
+                    <div className="flex items-center gap-3 pt-1 max-w-[260px]">
+                      <button
+                        type="button"
+                        onClick={() => setPlaying((p) => !p)}
+                        aria-label={playing ? "Pause" : "Play"}
+                        className="shrink-0 w-6 h-6 rounded-full border border-[#111111]/20 flex items-center justify-center text-[#111111] hover:border-[#111111]/55 transition-colors"
+                      >
+                        {playing ? (
+                          <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true">
+                            <rect x="0" y="0" width="2.5" height="9" rx="0.6" />
+                            <rect x="5.5" y="0" width="2.5" height="9" rx="0.6" />
+                          </svg>
+                        ) : (
+                          <svg width="8" height="9" viewBox="0 0 8 9" fill="currentColor" aria-hidden="true" className="translate-x-[0.5px]">
+                            <path d="M0.5 0.6L7.6 4.5L0.5 8.4V0.6Z" />
+                          </svg>
+                        )}
+                      </button>
+
+                      <div className="flex-1 flex flex-col gap-1">
+                        <div className="h-[2px] w-full bg-[#111111]/12 overflow-hidden">
+                          <div
+                            className="h-full bg-[#111111] transition-[width] duration-200 ease-linear"
+                            style={{ width: `${progressPct}%` }}
+                          />
+                        </div>
+                        <div className="flex items-center justify-between text-[10px] tabular-nums text-[#111111]/38">
+                          <span>{formatTime(elapsed)}</span>
+                          <span>{currentTrack.duration}</span>
+                        </div>
+                      </div>
+                    </div>
+
                     {activeLyric && (
                       <p
                         key={activeLyric}
