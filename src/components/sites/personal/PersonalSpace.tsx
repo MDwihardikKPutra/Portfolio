@@ -251,6 +251,7 @@ export function PersonalSpace() {
   const touchingRef = useRef(false);
   const didSwipeRef = useRef(false);
   const lightboxTouchRef = useRef<{ startX: number; moved: boolean }>({ startX: 0, moved: false });
+  const itemSwipeRef = useRef<number>(0);
 
   useEffect(() => {
     lightboxOpenRef.current = lightboxIdx !== null;
@@ -523,7 +524,7 @@ export function PersonalSpace() {
           >
             <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
               <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start">
-                <ul className="space-y-0.5 text-[12px]">
+                <ul className="order-2 md:order-1 space-y-0.5 text-[12px]">
                   {MOVIES.map((m, idx) => (
                     <li key={m.id}>
                       <button
@@ -540,7 +541,22 @@ export function PersonalSpace() {
                   ))}
                 </ul>
 
-                <article className="flex flex-col gap-4 max-w-[520px]">
+                <article
+                  key={currentMovie.id}
+                  onTouchStart={(e) => {
+                    if (e.touches.length === 1) itemSwipeRef.current = e.touches[0].clientX;
+                  }}
+                  onTouchEnd={(e) => {
+                    if (e.changedTouches.length !== 1) return;
+                    const dx = itemSwipeRef.current - e.changedTouches[0].clientX;
+                    if (Math.abs(dx) > 48) {
+                      setMovieIdx((i) =>
+                        dx > 0 ? (i + 1) % MOVIES.length : (i - 1 + MOVIES.length) % MOVIES.length,
+                      );
+                    }
+                  }}
+                  className="lightbox-fade-in order-1 md:order-2 flex flex-col gap-4 max-w-[520px] touch-pan-y"
+                >
                   {currentMovie.image ? (
                     <div className="relative w-full aspect-[19/8] bg-[#f4f4f4] overflow-hidden">
                       <Image
@@ -591,7 +607,7 @@ export function PersonalSpace() {
           >
             <div className="w-full max-w-[920px] mx-auto my-auto flex flex-col gap-6">
               <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start">
-                <ul className="space-y-0.5 text-[12px]">
+                <ul className="order-2 md:order-1 space-y-0.5 text-[12px]">
                   {BOOKS.map((b, idx) => (
                     <li key={b.id}>
                       <button
@@ -608,7 +624,22 @@ export function PersonalSpace() {
                   ))}
                 </ul>
 
-                <article className="flex items-start gap-6 max-w-[540px]">
+                <article
+                  key={currentBook.id}
+                  onTouchStart={(e) => {
+                    if (e.touches.length === 1) itemSwipeRef.current = e.touches[0].clientX;
+                  }}
+                  onTouchEnd={(e) => {
+                    if (e.changedTouches.length !== 1) return;
+                    const dx = itemSwipeRef.current - e.changedTouches[0].clientX;
+                    if (Math.abs(dx) > 48) {
+                      setBookIdx((i) =>
+                        dx > 0 ? (i + 1) % BOOKS.length : (i - 1 + BOOKS.length) % BOOKS.length,
+                      );
+                    }
+                  }}
+                  className="lightbox-fade-in order-1 md:order-2 flex items-start gap-6 max-w-[540px] touch-pan-y"
+                >
                   {currentBook.cover ? (
                     <div className="relative shrink-0 w-[110px] sm:w-[126px] aspect-[2/3] bg-[#f4f4f4] overflow-hidden shadow-[0_6px_18px_rgba(0,0,0,0.08)]">
                       <Image
