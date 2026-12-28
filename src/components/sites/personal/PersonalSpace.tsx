@@ -460,7 +460,7 @@ export function PersonalSpace() {
                 <span className="text-[11px] text-[#111111]/40">watched</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start md:items-center">
+              <div className="grid grid-cols-1 md:grid-cols-[290px_1fr] gap-8 md:gap-12 items-start">
                 <ul className="space-y-0.5 text-[12px]">
                   {MOVIES.map((m, idx) => (
                     <li key={m.id}>
@@ -509,9 +509,6 @@ export function PersonalSpace() {
                   )}
 
                   <div className="space-y-2 min-w-0">
-                    <p className="text-[11px] tabular-nums text-[#111111]/40">
-                      {currentMovie.id} · {currentMovie.year} · {currentMovie.director}
-                    </p>
                     <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
                       {currentMovie.title}
                     </h3>
