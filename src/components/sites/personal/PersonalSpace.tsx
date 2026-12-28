@@ -13,13 +13,18 @@ interface BookItem {
   note: string;
 }
 
+interface TimedLyric {
+  time: number;
+  text: string;
+}
+
 interface TrackItem {
   id: string;
   title: string;
   artist: string;
   duration: string;
   youtubeId?: string;
-  lyrics?: string;
+  timedLyrics?: TimedLyric[];
 }
 
 interface NoteItem {
@@ -47,10 +52,16 @@ const TRACKS: TrackItem[] = [
     id: "01",
     title: "Graduation Song",
     artist: "Murphy Radio",
-    duration: "4:12",
+    duration: "5:36",
     youtubeId: "LM9Ron2I4h0",
-    lyrics:
-      "How can we get through it all\nWith a long enough time?\nNo one can refuse a separation!\nAnd whatever will happen now, or hereafter,\nDon't close your eyes!",
+    timedLyrics: [
+      { time: 221, text: "How can we get through it all?" },
+      { time: 226, text: "With a long enough time" },
+      { time: 230, text: "No one can refuse a separation" },
+      { time: 236, text: "And whatever will happen now or hereafter," },
+      { time: 241, text: "Don't close your eyes!" },
+      { time: 252, text: "" },
+    ],
   },
   { id: "02", title: "Track 02 · Morning Coffee", artist: "Replace with artist", duration: "4:10" },
   { id: "03", title: "Track 03 · Rainy Drive", artist: "Replace with artist", duration: "3:56" },
@@ -91,6 +102,7 @@ export function PersonalSpace() {
   const [bookIdx, setBookIdx] = useState(0);
   const [trackIdx, setTrackIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [elapsed, setElapsed] = useState(0);
 
   const stageRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -110,6 +122,24 @@ export function PersonalSpace() {
   const currentNote = PERSONAL_NOTES[noteIdx] ?? PERSONAL_NOTES[0];
   const currentBook = BOOKS[bookIdx] ?? BOOKS[0];
   const currentTrack = TRACKS[trackIdx] ?? TRACKS[0];
+
+  const activeLyric =
+    playing && currentTrack.timedLyrics
+      ? currentTrack.timedLyrics.reduce<string>((acc, line) => (elapsed >= line.time ? line.text : acc), "")
+      : "";
+
+  // Track elapsed playback time for synced lyric lines
+  useEffect(() => {
+    if (!playing) {
+      const raf = requestAnimationFrame(() => setElapsed(0));
+      return () => cancelAnimationFrame(raf);
+    }
+    const start = Date.now();
+    const id = window.setInterval(() => {
+      setElapsed((Date.now() - start) / 1000);
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [playing, trackIdx]);
 
   // Infinite horizontal loop with slow ambient auto-drift, wheel scroll & touch swipe
   useEffect(() => {
@@ -551,9 +581,12 @@ export function PersonalSpace() {
                     <h3 className="text-[22px] md:text-[24px] font-normal leading-[1.2] tracking-[-0.02em] text-[#111111]">
                       {currentTrack.title}
                     </h3>
-                    {currentTrack.lyrics && (
-                      <p className="text-[13px] italic leading-[1.65] text-[#111111]/55 whitespace-pre-line pt-1">
-                        {currentTrack.lyrics}
+                    {activeLyric && (
+                      <p
+                        key={activeLyric}
+                        className="lightbox-fade-in text-[13px] italic leading-[1.5] text-[#111111]/60 pt-1 min-h-[22px]"
+                      >
+                        {activeLyric}
                       </p>
                     )}
                   </div>
