@@ -56,6 +56,14 @@ const MOVIES: MovieItem[] = [
     image: "/images/personal/movie-02.jpg",
     note: "Standing on a quiet riverbank in your twenties, unsure whether to chase the thing you love or settle into a safer routine—Solanin captures that exact hesitation without dressing it up. When loss interrupts the ordinary, the film stays gentle, trusting silence and one final song to carry everything words can't.",
   },
+  {
+    id: "03",
+    year: "2022",
+    title: "The Last 10 Years",
+    director: "Michihito Fujii",
+    image: "/images/personal/movie-03.jpg",
+    note: "It would have been easy for this story to drown in melodrama, yet it quietly chooses small seasons instead—rain under clear umbrellas, cherry blossoms returning without asking permission, and ordinary afternoons made heavier by knowing they are numbered. It stays with you long after the credits because it makes time feel painfully visible.",
+  },
 ];
 
 const BOOKS: BookItem[] = [
